@@ -2,8 +2,8 @@
 /**
  * Plugin Name: PSCORE Substack Importer
  * Description: Imports PSCORE Substack articles as WordPress posts or newsletters.
- * Version: 1.1.0
- * Requires at least: 7.1
+ * Version: 1.4.0
+ * Requires at least: 6.0
  * Requires PHP: 8.1
  * Author: PSCORE
  * Text Domain: pscore-substack-importer
@@ -12,8 +12,8 @@
 defined( 'ABSPATH' ) || exit;
 
 final class PSCORE_Substack_Importer {
-	private const VERSION = '1.1.0';
-	private const FEED_URL = 'https://pscore.substack.com/feed';
+	private const VERSION = '1.4.0';
+	private const DEFAULT_FEED_URL = 'https://pscore.substack.com/feed';
 	private const DEFAULT_POST_TYPE = 'post';
 	private const NEWSLETTER_POST_TYPE = 'newsletter';
 	private const CRON_HOOK = 'pscore_substack_import_cron';
@@ -78,10 +78,6 @@ final class PSCORE_Substack_Importer {
 				<div class="notice notice-error is-dismissible"><p><?php esc_html_e( 'The import failed. See the last import result below.', 'pscore-substack-importer' ); ?></p></div>
 			<?php endif; ?>
 
-			<p>
-				<?php esc_html_e( 'Source feed:', 'pscore-substack-importer' ); ?>
-				<a href="<?php echo esc_url( self::FEED_URL ); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html( self::FEED_URL ); ?></a>
-			</p>
 			<p><?php esc_html_e( 'Regular articles are imported as WordPress posts. Titles containing “newsletter” are imported as the registered newsletter post type. Existing imported content is never overwritten.', 'pscore-substack-importer' ); ?></p>
 
 			<h2><?php esc_html_e( 'Import settings', 'pscore-substack-importer' ); ?></h2>
@@ -89,6 +85,13 @@ final class PSCORE_Substack_Importer {
 				<input type="hidden" name="action" value="pscore_substack_save_settings">
 				<?php wp_nonce_field( 'pscore_substack_save_settings' ); ?>
 				<table class="form-table" role="presentation">
+					<tr>
+						<th scope="row"><label for="pscore-substack-feed-url"><?php esc_html_e( 'Substack feed URL', 'pscore-substack-importer' ); ?></label></th>
+						<td>
+							<input id="pscore-substack-feed-url" class="regular-text code" type="url" name="feed_url" value="<?php echo esc_attr( $settings['feed_url'] ); ?>" required>
+							<p class="description"><?php esc_html_e( 'Enter the complete RSS feed URL, for example https://example.substack.com/feed.', 'pscore-substack-importer' ); ?></p>
+						</td>
+					</tr>
 					<tr>
 						<th scope="row"><label for="pscore-substack-status"><?php esc_html_e( 'Status for new articles', 'pscore-substack-importer' ); ?></label></th>
 						<td>
@@ -147,7 +150,7 @@ final class PSCORE_Substack_Importer {
 						<a href="<?php echo esc_url( $preview_url ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Open original', 'pscore-substack-importer' ); ?></a>
 					</p>
 					<hr>
-					<div><?php echo self::sanitize_content( (string) $preview_item->get_content(), $preview_url ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></div>
+					<div><?php echo do_blocks( self::build_post_content( $preview_item, $preview_title ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></div>
 				</div>
 			<?php elseif ( '' !== $preview_key ) : ?>
 				<div class="notice notice-warning inline"><p><?php esc_html_e( 'The selected preview is no longer available in the current feed.', 'pscore-substack-importer' ); ?></p></div>
@@ -232,6 +235,7 @@ final class PSCORE_Substack_Importer {
 		$frequency = isset( $_POST['frequency'] ) ? sanitize_key( wp_unslash( $_POST['frequency'] ) ) : 'twicedaily';
 		$author_id = isset( $_POST['author_id'] ) ? absint( $_POST['author_id'] ) : get_current_user_id();
 		$automatic_import = isset( $_POST['automatic_import'] );
+		$feed_url = isset( $_POST['feed_url'] ) ? esc_url_raw( trim( wp_unslash( $_POST['feed_url'] ) ) ) : self::DEFAULT_FEED_URL;
 
 		if ( ! in_array( $status, [ 'draft', 'publish' ], true ) ) {
 			$status = 'draft';
@@ -242,6 +246,9 @@ final class PSCORE_Substack_Importer {
 		if ( ! get_user_by( 'id', $author_id ) ) {
 			$author_id = get_current_user_id();
 		}
+		if ( ! wp_http_validate_url( $feed_url ) ) {
+			$feed_url = self::DEFAULT_FEED_URL;
+		}
 
 		update_option(
 			self::OPTION_SETTINGS,
@@ -250,6 +257,7 @@ final class PSCORE_Substack_Importer {
 				'author_id' => $author_id,
 				'frequency' => $frequency,
 				'automatic_import' => $automatic_import,
+				'feed_url' => $feed_url,
 			],
 			false,
 		);
@@ -334,7 +342,8 @@ final class PSCORE_Substack_Importer {
 	private static function get_feed_items() {
 		require_once ABSPATH . WPINC . '/feed.php';
 
-		$feed = fetch_feed( self::FEED_URL );
+		$settings = self::get_settings();
+		$feed = fetch_feed( $settings['feed_url'] );
 		if ( is_wp_error( $feed ) ) {
 			return $feed;
 		}
@@ -365,8 +374,9 @@ final class PSCORE_Substack_Importer {
 		}
 
 		$title = wp_strip_all_tags( (string) $item->get_title() );
-		$content = self::sanitize_content( (string) $item->get_content(), $source_url );
-		$description = wp_strip_all_tags( (string) $item->get_description(), true );
+		$subtitle = self::get_subtitle( $item, $title );
+		$content = self::build_post_content( $item, $title );
+		$description = '' !== $subtitle ? $subtitle : wp_strip_all_tags( (string) $item->get_description(), true );
 		$timestamp = (int) $item->get_date( 'U' );
 		$settings = self::get_settings();
 
@@ -455,27 +465,290 @@ final class PSCORE_Substack_Importer {
 		return sanitize_title( $source_slug );
 	}
 
-	private static function sanitize_content( string $content, string $source_url ): string {
-		$content = preg_replace( '#<(script|style|form|button)[^>]*>.*?</\1>#is', '', $content ) ?? $content;
-		$content = wp_kses_post( $content );
-		$content .= sprintf(
-			'<p class="pscore-substack-source"><em>%s <a href="%s" target="_blank" rel="noopener noreferrer">%s</a></em></p>',
-			esc_html__( 'Originally published on', 'pscore-substack-importer' ),
-			esc_url( $source_url ),
-			esc_html__( 'PSCORE on Substack', 'pscore-substack-importer' ),
-		);
+	private static function build_post_content( $item, string $title ): string {
+		$subtitle = self::get_subtitle( $item, $title );
+		$content = self::convert_html_to_blocks( (string) $item->get_content() );
+		if ( '' !== $subtitle ) {
+			$content = '<!-- wp:heading {"level":3} -->' . "\n"
+				. '<h3 class="wp-block-heading">' . esc_html( $subtitle ) . '</h3>' . "\n"
+				. '<!-- /wp:heading -->' . "\n\n" . $content;
+		}
 		return $content;
 	}
 
-	private static function get_featured_image_url( $item ): string {
-		$enclosure = $item->get_enclosure();
-		if ( $enclosure && $enclosure->get_link() ) {
-			return esc_url_raw( (string) $enclosure->get_link() );
+	private static function convert_html_to_blocks( string $html ): string {
+		$html = preg_replace( '#<(script|style|form)[^>]*>.*?</\1>#is', '', $html ) ?? $html;
+		$html = wp_kses_post( $html );
+		if ( '' === trim( $html ) ) {
+			return '';
+		}
+		if ( ! class_exists( 'DOMDocument' ) ) {
+			$text = trim( wp_strip_all_tags( $html ) );
+			return '' === $text ? '' : self::paragraph_block( esc_html( $text ) );
 		}
 
+		$document = new DOMDocument( '1.0', 'UTF-8' );
+		$previous = libxml_use_internal_errors( true );
+		$loaded = $document->loadHTML(
+			'<?xml encoding="UTF-8"><div id="pscore-substack-root">' . $html . '</div>',
+			LIBXML_HTML_NOIMPLIED | LIBXML_HTML_NODEFDTD
+		);
+		libxml_clear_errors();
+		libxml_use_internal_errors( $previous );
+		if ( ! $loaded ) {
+			return self::paragraph_block( esc_html( trim( wp_strip_all_tags( $html ) ) ) );
+		}
+
+		$xpath = new DOMXPath( $document );
+		$roots = $xpath->query( '//*[@id="pscore-substack-root"]' );
+		$root = $roots && $roots->length ? $roots->item( 0 ) : $document->documentElement;
+		return trim( self::convert_child_nodes_to_blocks( $root ) );
+	}
+
+	private static function convert_child_nodes_to_blocks( $parent ): string {
+		$nodes = [];
+		foreach ( $parent->childNodes as $child ) {
+			$nodes[] = $child;
+		}
+
+		$blocks = [];
+		$count = count( $nodes );
+		for ( $index = 0; $index < $count; $index++ ) {
+			$node = $nodes[ $index ];
+			if ( XML_TEXT_NODE === $node->nodeType ) {
+				$text = trim( $node->textContent );
+				if ( '' !== $text ) {
+					$blocks[] = self::paragraph_block( esc_html( $text ) );
+				}
+				continue;
+			}
+			if ( XML_ELEMENT_NODE !== $node->nodeType ) {
+				continue;
+			}
+
+			if ( self::is_image_container( $node ) ) {
+				$caption = self::get_embedded_caption( $node );
+				$caption_index = self::next_element_index( $nodes, $index + 1 );
+				if ( null !== $caption_index && self::is_image_credit_node( $nodes[ $caption_index ] ) ) {
+					$caption = trim( $nodes[ $caption_index ]->textContent );
+					$index = $caption_index;
+				}
+				$image_block = self::image_block_from_node( $node, $caption );
+				if ( '' !== $image_block ) {
+					$blocks[] = $image_block;
+				}
+				continue;
+			}
+
+			$block = self::convert_node_to_blocks( $node );
+			if ( '' !== $block ) {
+				$blocks[] = $block;
+			}
+		}
+		return implode( "\n\n", $blocks );
+	}
+
+	private static function convert_node_to_blocks( $node ): string {
+		$tag = strtolower( $node->nodeName );
+		$class = $node->hasAttribute( 'class' ) ? $node->getAttribute( 'class' ) : '';
+		if ( preg_match( '/(^|\s)callout-block(\s|$)/', $class ) ) {
+			$text = trim( preg_replace( '/\s+/u', ' ', $node->textContent ) ?? $node->textContent );
+			return '' === $text ? '' : self::paragraph_block( '<em>' . esc_html( $text ) . '</em>', 'center' );
+		}
+
+		if ( 'p' === $tag ) {
+			$inner = self::clean_inline_html( self::inner_html( $node ) );
+			if ( '' === trim( wp_strip_all_tags( $inner ) ) && false === stripos( $inner, '<a ' ) ) {
+				return '';
+			}
+			$align = self::node_alignment( $node );
+			return self::paragraph_block( $inner, $align );
+		}
+
+		if ( preg_match( '/^h([1-6])$/', $tag, $matches ) ) {
+			$level = (int) $matches[1];
+			$inner = self::clean_inline_html( self::inner_html( $node ) );
+			$attributes = 2 === $level ? '' : ' {"level":' . $level . '}';
+			return '<!-- wp:heading' . $attributes . ' -->' . "\n"
+				. '<h' . $level . ' class="wp-block-heading">' . $inner . '</h' . $level . '>' . "\n"
+				. '<!-- /wp:heading -->';
+		}
+
+		if ( in_array( $tag, [ 'ul', 'ol' ], true ) ) {
+			$list = self::clean_list_html( $node );
+			$ordered = 'ol' === $tag;
+			return '<!-- wp:list' . ( $ordered ? ' {"ordered":true}' : '' ) . ' -->' . "\n"
+				. $list . "\n<!-- /wp:list -->";
+		}
+
+		if ( 'blockquote' === $tag ) {
+			$inner_blocks = self::convert_child_nodes_to_blocks( $node );
+			if ( '' === $inner_blocks ) {
+				$inner_blocks = '<p>' . esc_html( trim( $node->textContent ) ) . '</p>';
+			} else {
+				$inner_blocks = preg_replace( '/<!--\s*\/?wp:paragraph[^>]*-->\s*/', '', $inner_blocks ) ?? $inner_blocks;
+			}
+			return '<!-- wp:quote -->' . "\n<blockquote class=\"wp-block-quote\">" . $inner_blocks . "</blockquote>\n<!-- /wp:quote -->";
+		}
+
+		if ( 'hr' === $tag ) {
+			return "<!-- wp:separator -->\n<hr class=\"wp-block-separator has-alpha-channel-opacity\"/>\n<!-- /wp:separator -->";
+		}
+
+		if ( 'table' === $tag ) {
+			$table = wp_kses_post( $node->ownerDocument->saveHTML( $node ) );
+			return "<!-- wp:table -->\n<figure class=\"wp-block-table\">{$table}</figure>\n<!-- /wp:table -->";
+		}
+
+		if ( 'iframe' === $tag && $node->hasAttribute( 'src' ) ) {
+			$url = esc_url( $node->getAttribute( 'src' ) );
+			return '' === $url ? '' : self::paragraph_block( '<a href="' . $url . '">' . esc_html( $url ) . '</a>' );
+		}
+
+		if ( in_array( $tag, [ 'a', 'button' ], true ) ) {
+			return self::paragraph_block( self::clean_inline_html( $node->ownerDocument->saveHTML( $node ) ) );
+		}
+
+		return self::convert_child_nodes_to_blocks( $node );
+	}
+
+	private static function paragraph_block( string $inner_html, string $align = '' ): string {
+		if ( 'center' === $align || 'right' === $align || 'left' === $align ) {
+			return '<!-- wp:paragraph {"align":"' . $align . '"} -->' . "\n"
+				. '<p class="has-text-align-' . $align . '">' . $inner_html . '</p>' . "\n"
+				. '<!-- /wp:paragraph -->';
+		}
+		return "<!-- wp:paragraph -->\n<p>{$inner_html}</p>\n<!-- /wp:paragraph -->";
+	}
+
+	private static function inner_html( $node ): string {
+		$html = '';
+		foreach ( $node->childNodes as $child ) {
+			$html .= $node->ownerDocument->saveHTML( $child );
+		}
+		return $html;
+	}
+
+	private static function clean_inline_html( string $html ): string {
+		$html = preg_replace( '#</?span\b[^>]*>#i', '', $html ) ?? $html;
+		$allowed = [
+			'a' => [ 'href' => true, 'target' => true, 'rel' => true, 'title' => true ],
+			'br' => [],
+			'code' => [],
+			'em' => [],
+			's' => [],
+			'strong' => [],
+			'sub' => [],
+			'sup' => [],
+		];
+		return trim( wp_kses( $html, $allowed ) );
+	}
+
+	private static function node_alignment( $node ): string {
+		$style = $node->hasAttribute( 'style' ) ? $node->getAttribute( 'style' ) : '';
+		if ( preg_match( '/text-align\s*:\s*(left|center|right)/i', $style, $matches ) ) {
+			return strtolower( $matches[1] );
+		}
+		return '';
+	}
+
+	private static function is_image_container( $node ): bool {
+		$tag = strtolower( $node->nodeName );
+		if ( in_array( $tag, [ 'img', 'picture', 'figure' ], true ) ) {
+			return null !== self::find_first_image( $node );
+		}
+		$class = $node->hasAttribute( 'class' ) ? $node->getAttribute( 'class' ) : '';
+		if ( preg_match( '/(^|\s)(captioned-image-container|image-link|image2-inset)(\s|$)/', $class ) ) {
+			return null !== self::find_first_image( $node );
+		}
+		return false;
+	}
+
+	private static function find_first_image( $node ) {
+		if ( XML_ELEMENT_NODE === $node->nodeType && 'img' === strtolower( $node->nodeName ) ) {
+			return $node;
+		}
+		foreach ( $node->getElementsByTagName( 'img' ) as $image ) {
+			return $image;
+		}
+		return null;
+	}
+
+	private static function image_block_from_node( $node, string $caption = '' ): string {
+		$image = self::find_first_image( $node );
+		if ( ! $image || ! $image->hasAttribute( 'src' ) ) {
+			return '';
+		}
+		$src = esc_url( html_entity_decode( $image->getAttribute( 'src' ), ENT_QUOTES | ENT_HTML5, 'UTF-8' ) );
+		if ( '' === $src ) {
+			return '';
+		}
+		$alt = $image->hasAttribute( 'alt' ) ? $image->getAttribute( 'alt' ) : '';
+		$img = '<img src="' . $src . '" alt="' . esc_attr( $alt ) . '"/>';
+		$caption_html = '' !== trim( $caption )
+			? '<figcaption class="wp-element-caption">' . esc_html( trim( $caption ) ) . '</figcaption>'
+			: '';
+		return '<!-- wp:image {"align":"center","sizeSlug":"full"} -->' . "\n"
+			. '<figure class="wp-block-image aligncenter size-full">' . $img . $caption_html . '</figure>' . "\n"
+			. '<!-- /wp:image -->';
+	}
+
+	private static function get_embedded_caption( $node ): string {
+		foreach ( $node->getElementsByTagName( 'figcaption' ) as $caption ) {
+			return trim( $caption->textContent );
+		}
+		return '';
+	}
+
+	private static function is_image_credit_node( $node ): bool {
+		if ( XML_ELEMENT_NODE !== $node->nodeType || 'p' !== strtolower( $node->nodeName ) ) {
+			return false;
+		}
+		$text = trim( preg_replace( '/\s+/u', ' ', $node->textContent ) ?? $node->textContent );
+		return 1 === preg_match( '/^(?:image|photo|picture)?\s*(?:source|credit|credits)\s*[:：\-]|^(?:image|photo)\s+by\b|^©/iu', $text );
+	}
+
+	private static function next_element_index( array $nodes, int $start ): ?int {
+		$count = count( $nodes );
+		for ( $index = $start; $index < $count; $index++ ) {
+			if ( XML_TEXT_NODE === $nodes[ $index ]->nodeType && '' === trim( $nodes[ $index ]->textContent ) ) {
+				continue;
+			}
+			return XML_ELEMENT_NODE === $nodes[ $index ]->nodeType ? $index : null;
+		}
+		return null;
+	}
+
+	private static function clean_list_html( $node ): string {
+		$tag = 'ol' === strtolower( $node->nodeName ) ? 'ol' : 'ul';
+		$items = [];
+		foreach ( $node->childNodes as $child ) {
+			if ( XML_ELEMENT_NODE === $child->nodeType && 'li' === strtolower( $child->nodeName ) ) {
+				$items[] = '<li>' . self::clean_inline_html( self::inner_html( $child ) ) . '</li>';
+			}
+		}
+		return '<' . $tag . ' class="wp-block-list">' . implode( '', $items ) . '</' . $tag . '>';
+	}
+
+	private static function get_subtitle( $item, string $title ): string {
+		$subtitle = html_entity_decode(
+			wp_strip_all_tags( (string) $item->get_description(), true ),
+			ENT_QUOTES | ENT_HTML5,
+			get_bloginfo( 'charset' ) ?: 'UTF-8'
+		);
+		$subtitle = trim( preg_replace( '/\s+/u', ' ', $subtitle ) ?? $subtitle );
+		return 0 === strcasecmp( $subtitle, trim( $title ) ) ? '' : $subtitle;
+	}
+
+	private static function get_featured_image_url( $item ): string {
 		$content = (string) $item->get_content();
 		if ( preg_match( '/<img[^>]+src=["\']([^"\']+)["\']/i', $content, $matches ) ) {
 			return esc_url_raw( html_entity_decode( $matches[1], ENT_QUOTES | ENT_HTML5, 'UTF-8' ) );
+		}
+
+		$enclosure = $item->get_enclosure();
+		if ( $enclosure && $enclosure->get_link() ) {
+			return esc_url_raw( (string) $enclosure->get_link() );
 		}
 		return '';
 	}
@@ -498,6 +771,7 @@ final class PSCORE_Substack_Importer {
 			'author_id' => self::default_author_id(),
 			'frequency' => 'twicedaily',
 			'automatic_import' => false,
+			'feed_url' => self::DEFAULT_FEED_URL,
 		];
 		$settings = get_option( self::OPTION_SETTINGS, [] );
 		return wp_parse_args( is_array( $settings ) ? $settings : [], $defaults );

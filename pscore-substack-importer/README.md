@@ -39,3 +39,12 @@ Imports articles from `https://pscore.substack.com/feed` into WordPress.
 
 If WP-Cron is disabled, make sure an external service continues to request `wp-cron.php` regularly.
 
+## Tests
+
+The standalone Gutenberg conversion test is stored in `tests/test-substack-blocks.php`.
+Run it from the plugin directory with PHP 8.1 or newer:
+
+```bash
+php tests/test-substack-blocks.php
+```
+

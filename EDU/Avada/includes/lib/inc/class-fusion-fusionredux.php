@@ -50,6 +50,16 @@ class Fusion_FusionRedux {
 	protected $media_fields = [];
 
 	/**
+	 * The option sections used to build the Redux configuration.
+	 *
+	 * Declared explicitly for PHP 8.2+ compatibility.
+	 *
+	 * @access protected
+	 * @var object|null
+	 */
+	protected $fusion_sections = null;
+
+	/**
 	 * Facilitates copying options to 3rd-party option-tables in the db.
 	 *
 	 * @static

@@ -25,13 +25,28 @@
 
 			public $parent = null;
 
-			public function __construct() {
+			public $filesystem = null;
+
+			public $killswitch = false;
+
+			private $notice_added = false;
+
+			public function __construct( $parent = null ) {
+				$this->set_parent( $parent );
+			}
+
+			private function set_parent( $parent ) {
+				$this->parent = $parent;
+				if ( $this->notice_added || ! is_object( $this->parent ) || ! isset( $this->parent->admin_notices ) || ! is_array( $this->parent->admin_notices ) ) {
+					return;
+				}
 				$this->parent->admin_notices[] = array(
 					'type'    => 'error',
 					'msg'     => '<strong>' . __( 'File Permission Issues', 'fusion-builder' ) . '</strong><br/>' . sprintf( __( 'We were unable to modify required files. Please check your permissions, or modify your wp-config.php file to contain your FTP login credentials as <a href="%s" target="_blank">outlined here</a>.', 'fusion-builder' ), 'https://codex.wordpress.org/Editing_wp-config.php#WordPress_Upgrade_Constants' ),
 					'id'      => 'fusionredux-wp-login',
 					'dismiss' => false,
 				);
+				$this->notice_added = true;
 			}
 
 			/**
@@ -44,11 +59,11 @@
 
 				// If the single instance hasn't been set, set it now.
 				if ( null == self::$instance ) {
-					self::$instance = new self;
+					self::$instance = new self( $parent );
 				}
 
 				if ( $parent !== null ) {
-					self::$instance->parent = $parent;
+					self::$instance->set_parent( $parent );
 				}
 
 				return self::$instance;

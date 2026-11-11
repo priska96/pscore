@@ -37,11 +37,11 @@
 var first_real_estate_editor = {
 	locale:'<?php echo get_locale()?>',
 	board_id:'<?php echo intval($board->id)?>',
-	permalink:'<?php echo get_permalink()?>',
+	permalink:<?php echo wp_json_encode(admin_url('admin-ajax.php'))?>,
 	map_lat:'<?php echo $content->option->map_location_lat ? esc_js($content->option->map_location_lat) : esc_js(apply_filters('kboard_first_real_estate_editor_map_lat', '37.497913', $content, $board))?>',
 	map_lng:'<?php echo $content->option->map_location_lng ? esc_js($content->option->map_location_lng) : esc_js(apply_filters('kboard_first_real_estate_editor_map_lng', '127.027574', $content, $board))?>',
 	tile_url:'<?php echo esc_js(apply_filters('kboard_first_real_estate_tile_url', 'https://tile.openstreetmap.org/{z}/{x}/{y}.png', $board))?>',
-	tile_attribution:'<?php echo esc_js('&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors')?>',
+	tile_attribution:<?php echo wp_json_encode('&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors')?>,
 	security:'<?php echo wp_create_nonce('kboard_first_real_estate_geocode')?>'
 }
 </script>

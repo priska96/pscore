@@ -70,9 +70,9 @@
 		var pageid = results.pageid;
 		var page = results.page || pageid;
 
-		if (String(kboard_current.board_id) === '1') {
+		if (String(first_real_estate.board_id) === '1') {
 			$('#kboard-first-real-estate-wrap .kboard-total-count').text(first_real_estate_list_lang.number_of_teachers_matching + results.total_all + first_real_estate_list_lang.people);
-		} else if (String(kboard_current.board_id) === '6') {
+		} else if (String(first_real_estate.board_id) === '6') {
 			$('#kboard-first-real-estate-wrap .kboard-total-count').text(first_real_estate_list_lang.number_of_students_matching + results.total_all + first_real_estate_list_lang.people);
 		}
 
@@ -148,9 +148,13 @@
 		var center = map.getCenter();
 		var southWest = map.getBounds().getSouthWest();
 
-		$.post(first_real_estate.request_uri, {
+		$.ajax({
+			url: first_real_estate.request_uri,
+			method: 'POST',
+			dataType: 'json',
+			data: {
 			action: first_real_estate.gps_action || 'kboard_first_real_estate_get_gps_list',
-			board_id: kboard_current.board_id,
+			board_id: first_real_estate.board_id,
 			search_option: searchOptions || {},
 			lat: center.lat,
 			lng: center.lng,
@@ -159,11 +163,14 @@
 			rpp: first_real_estate.rpp,
 			pageid: first_real_estate.pageid || 1,
 			security: first_real_estate.security
+			}
 		}).done(function (results) {
 			if (first_real_estate.kboard_mod === 'list') {
 				updateResultList(results);
 			}
 			addMarkers(results.list);
+		}).fail(function (xhr, status, error) {
+			console.error('Could not load map markers:', status, error, xhr.responseText);
 		}).always(function () {
 			loading = false;
 		});

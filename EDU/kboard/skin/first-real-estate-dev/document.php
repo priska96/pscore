@@ -396,7 +396,7 @@
 <script>
 var first_real_estate = {
 	board_id:'<?php echo intval($board->id)?>',
-	request_uri:'<?php echo $_SERVER['REQUEST_URI']?>',
+	request_uri:<?php echo wp_json_encode(admin_url('admin-ajax.php'))?>,
 	kboard_mod:'<?php echo kboard_mod('document')?>',
 	rpp:'<?php echo intval($board->page_rpp)?>',
 	map_location_lat:'<?php echo esc_js($content->option->map_location_lat)?>',
@@ -407,7 +407,7 @@ var first_real_estate = {
 	security:'<?php echo wp_create_nonce('kboard_first_real_estate_get_gps_list')?>'
 	,gps_action:'kboard_first_real_estate_get_gps_list'
 	,tile_url:'<?php echo esc_js(apply_filters('kboard_first_real_estate_tile_url', 'https://tile.openstreetmap.org/{z}/{x}/{y}.png', $board))?>'
-	,tile_attribution:'<?php echo esc_js('&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors')?>'
+	,tile_attribution:<?php echo wp_json_encode('&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors')?>
 }
 </script>
 <?php

@@ -404,7 +404,7 @@
 <script>
 var first_real_estate = {
 	board_id:'<?php echo intval($board->id)?>',
-	request_uri:'<?php echo $_SERVER['REQUEST_URI']?>',
+	request_uri:<?php echo wp_json_encode(admin_url('admin-ajax.php'))?>,
 	kboard_mod:'<?php echo kboard_mod('list')?>',
 	rpp:'<?php echo intval($board->page_rpp)?>',
 	pageid:'<?php echo intval(kboard_pageid())?>',
@@ -415,9 +415,9 @@ var first_real_estate = {
 	,gps_action:'kboard_first_real_estate_admin_get_gps_list'
 	,geocode_action:'kboard_first_real_estate_admin_geocode'
 	,geocode_security:'<?php echo wp_create_nonce('kboard_first_real_estate_admin_geocode')?>'
-	,geocode_url:'<?php echo esc_url(get_permalink())?>'
+	,geocode_url:<?php echo wp_json_encode(admin_url('admin-ajax.php'))?>
 	,tile_url:'<?php echo esc_js(apply_filters('kboard_first_real_estate_tile_url', 'https://tile.openstreetmap.org/{z}/{x}/{y}.png', $board))?>'
-	,tile_attribution:'<?php echo esc_js('&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors')?>'
+	,tile_attribution:<?php echo wp_json_encode('&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors')?>
 	,address_not_found:'<?php echo esc_js(__('Address could not be found.', 'kboard-first-real-estate-admin'))?>'
 }
 </script>

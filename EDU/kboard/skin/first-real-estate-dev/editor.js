@@ -1,0 +1,287 @@
+/**
+ * @author http://www.cosmosfarm.com/
+ */
+
+function kboard_editor_execute(form){
+	jQuery.fn.exists = function(){
+		return this.length>0;
+	};
+	
+	/*
+	 * 잠시만 기다려주세요.
+	 */
+	if(jQuery(form).data('submitted')){
+		alert(kboard_localize_strings.please_wait);
+		return false;
+	}
+	
+	/*
+	 * 폼 유효성 검사
+	 */
+	var validation = '';
+	kboard_fields_validation(form, function(fields){
+		if(fields){
+			validation = fields;
+			jQuery(fields).focus();
+		}
+	});
+	
+	if(!validation){
+		if(parseInt(jQuery('input[name=user_id]', form).val()) > 0){
+			// 로그인 사용자의 경우 비밀글 체크시에만 비밀번호를 필수로 입력합니다.
+			if(jQuery('input[name=secret]', form).prop('checked') && !jQuery('input[name=password]', form).val()){
+				alert(kboard_localize_strings.please_enter_the_password);
+				jQuery('input[name=password]', form).focus();
+				return false;
+			}
+		}
+		else{
+			// 비로그인 사용자는 반드시 비밀번호를 입력해야 합니다.
+			if(!jQuery('input[name=password]', form).val()){
+				alert(kboard_localize_strings.please_enter_the_password);
+				jQuery('input[name=password]', form).focus();
+				return false;
+			}
+		}
+		if(jQuery('input[name=captcha]', form).exists() && !jQuery('input[name=captcha]', form).val()){
+			// 캡차 필드가 있을 경우 필수로 입력합니다.
+			alert(kboard_localize_strings.please_enter_the_CAPTCHA);
+			jQuery('input[name=captcha]', form).focus();
+			return false;
+		}
+		
+		jQuery(form).data('validation', 'ok');
+	}
+	
+	if(jQuery(form).data('validation') == 'ok'){
+		jQuery(form).data('submitted', 'submitted');
+		jQuery('[type=submit]', form).text(kboard_localize_strings.please_wait);
+		jQuery('[type=submit]', form).val(kboard_localize_strings.please_wait);
+		return true;
+	}
+	
+	return false;
+}
+
+function kboard_toggle_password_field(checkbox){
+	var form = jQuery(checkbox).parents('.kboard-form');
+	if(jQuery(checkbox).prop('checked')){
+		jQuery('.secret-password-row', form).show();
+		setTimeout(function(){
+			jQuery('.secret-password-row input[name=password]', form).focus();
+		}, 0);
+	}
+	else{
+		jQuery('.secret-password-row', form).hide();
+		jQuery('.secret-password-row input[name=password]', form).val('');
+	}
+}
+
+function kboard_first_real_estate_postcode_address_search(){
+	var width = 500;
+	var height = 600;
+	new daum.Postcode({
+		width: width,
+		height: height,
+		oncomplete: function(data){
+			var address = '';
+			if(data.bname1){
+				address = data.sido + ' ' + data.sigungu + ' ' + data.bname1 + ' ' + data.bname;
+			}
+			else{
+				address = data.sido + ' ' + data.sigungu + ' ' + data.bname;
+			}
+			
+			jQuery('#kboard_option_address').val(address);
+			jQuery('#map_address').val(data.roadAddress);
+			var form = jQuery('.kboard-form', '#kboard-first-real-estate-editor');
+			// Geocode only the district/neighbourhood, not the member's exact address.
+			kboard_first_real_estate_address_to_gps(form, address);
+			
+			setTimeout(function(){
+				jQuery('#map_address').focus();
+			});
+		}
+	}).open({
+		left: (screen.availWidth-width)*0.5,
+		top: (screen.availHeight-height)*0.5
+	});
+}
+
+var map;
+var markers = [];
+function kboard_first_real_estate_init_map(){
+	var map_div = jQuery('#kboard-first-real-estate-canvas')[0];
+	if(!map_div || !window.L){
+		return;
+	}
+	jQuery('#kboard-first-real-estate-wrap').addClass('active');
+	var lat = parseFloat(first_real_estate_editor.map_lat);
+	var lng = parseFloat(first_real_estate_editor.map_lng);
+	map = L.map(map_div, {center:[lat, lng], zoom:16, maxZoom:19, scrollWheelZoom:true});
+	L.tileLayer(first_real_estate_editor.tile_url, {maxZoom:19, attribution:first_real_estate_editor.tile_attribution}).addTo(map);
+	
+	if(jQuery('input[name="uid"]', '#kboard-first-real-estate-editor .kboard-form').val()){
+		var marker = L.marker([lat, lng]).addTo(map);
+		markers.push(marker);
+	}
+	
+	map.on('click', function(event){
+		kboard_first_real_estate_remove_all_markers();
+		
+		var event_lat = event.latlng.lat;
+		var event_lng = event.latlng.lng;
+		var marker = L.marker([event_lat, event_lng]).addTo(map);
+		
+		markers.push(marker);
+		
+		var form = jQuery('.kboard-form', '#kboard-first-real-estate-editor');
+		jQuery('input[name=kboard_option_map_location_lat]', form).val(event_lat);
+		jQuery('input[name=kboard_option_map_location_lng]', form).val(event_lng);
+	});
+}
+
+function kboard_first_real_estate_remove_all_markers(){
+	for(var i=0; i<markers.length; i++){
+		map.removeLayer(markers[i]);
+    }
+	markers = [];
+}
+
+function kboard_first_real_estate_address_to_gps(form, address){
+	if(address){
+		jQuery.get(first_real_estate_editor.permalink, {action:'kboard_first_real_estate_geocode', board_id:first_real_estate_editor.board_id, address:address, security:first_real_estate_editor.security}, function(res){
+			if(res.result == 'success' && res.data[0]){
+				var lat = parseFloat(res.data[0].lat);
+				var lng = parseFloat(res.data[0].lng);
+				jQuery('input[name=kboard_option_map_location_lat]', form).val(lat);
+				jQuery('input[name=kboard_option_map_location_lng]', form).val(lng);
+
+				kboard_first_real_estate_remove_all_markers();
+				
+				var marker = L.marker([lat, lng]).addTo(map);
+				markers.push(marker);
+				map.setView([lat, lng], 16);
+			}
+		});
+	}
+	else{
+		alert('지도 표시 주소를 입력해주세요.');
+		jQuery('input[name=kboard_option_map_address]', form).focus();
+	}
+}
+
+jQuery(kboard_first_real_estate_init_map);
+
+function kboard_first_real_estate_auto_fill_square_meter(event, meta_key){
+	var key_code = (event.which) ? event.which : event.keyCode;
+	
+	if((key_code >= 48 && key_code <= 57) || (key_code >= 96 && key_code <= 105) ||
+		key_code == 8 || key_code == 46 ||
+		key_code == 38 || key_code == 40 || key_code == 37 || key_code == 39){
+		var pyeong = 3.305785;
+		var target = parseFloat(jQuery('#kboard_option_'+meta_key+'1').val());
+		var value = (target * pyeong).toFixed(2);
+	
+		if(target){
+			jQuery('#kboard_option_'+meta_key).val(value);
+		}
+	}
+}
+
+function kboard_first_real_estate_auto_fill_pyeong(event, meta_key){
+	var key_code = (event.which) ? event.which : event.keyCode;
+	
+	if((key_code >= 48 && key_code <= 57) || (key_code >= 96 && key_code <= 105) ||
+		key_code == 8 || key_code == 46 ||
+		key_code == 38 || key_code == 40 || key_code == 37 || key_code == 39){
+		var pyeong = 3.305785;
+		var target = parseFloat(jQuery('#kboard_option_'+meta_key).val());
+		
+		jQuery('#kboard_option_'+meta_key).val(target);
+		
+		if(target){
+			jQuery('#kboard_option_'+meta_key+'1').val(parseInt(target / pyeong));
+		}
+	}
+}
+
+function kboard_radio_reset(obj){
+	jQuery(obj).parents('.kboard-attr-row').find('input[type=radio]').each(function(){
+		jQuery(this).prop('checked',false);
+	});
+	jQuery(obj).parents('.kboard-attr-row').find('input[type=text]').each(function(){
+		jQuery(this).val('');
+	});
+	jQuery(obj).parents('.kboard-attr-row').find('input[type=number]').each(function(){
+		jQuery(this).val('');
+	});
+}
+
+function kboard_first_real_estate_hide_field(obj){
+	if(!jQuery(obj).val()){
+		jQuery('#kboard_option_floor_number').show();
+	}
+	else{
+		jQuery('#kboard_option_floor_number').hide();
+	}
+}
+
+jQuery(window).bind('beforeunload',function(e){
+	e = e || window.event;
+	if(jQuery('.kboard-form').data('submitted') != 'submitted'){
+		var dialogText = kboard_localize_strings.changes_you_made_may_not_be_saved;
+		e.returnValue = dialogText;
+		return dialogText;
+	}
+});
+
+function kboard_first_real_estate_required_price(){
+	var contract = jQuery('input[name="kboard_option_contract"]:checked').val();
+	
+	jQuery('.kboard-first-real-estate-price-information', '#kboard-first-real-estate-editor').removeClass('required');
+	
+	switch(contract){
+		case '전세': jQuery('#kboard_option_price').addClass('required'); break;
+		case '월세': jQuery('#kboard_option_monthly_price').addClass('required'); break;
+		case '매매': jQuery('#kboard_option_selling_price').addClass('required'); break;
+		case '단기임대': jQuery('#kboard_option_monthly_price').addClass('required'); break;
+	}
+}
+
+jQuery(document).ready(function(){
+	kboard_first_real_estate_required_price();
+	
+	jQuery('input[name="kboard_option_contract"]', '#kboard-first-real-estate-editor').on('click', function(){
+		kboard_first_real_estate_required_price();
+	});
+	
+	if(first_real_estate_editor.locale == 'ko_KR'){
+		jQuery('.datepicker').datepicker({
+			closeText : '닫기',
+			prevText : '이전달',
+			nextText : '다음달',
+			currentText : '오늘',
+			monthNames : [ '1월', '2월', '3월', '4월', '5월', '6월', '7월', '8월', '9월', '10월', '11월', '12월' ],
+			monthNamesShort : [ '1월', '2월', '3월', '4월', '5월', '6월', '7월', '8월', '9월', '10월', '11월', '12월' ],
+			dayNames : [ '일', '월', '화', '수', '목', '금', '토' ],
+			dayNamesShort : [ '일', '월', '화', '수', '목', '금', '토' ],
+			dayNamesMin : [ '일', '월', '화', '수', '목', '금', '토' ],
+			weekHeader : 'Wk',
+			dateFormat: "yy년 mm월 dd일",
+			changeMonth: true,
+			changeYear: true,
+			firstDay : 0,
+			isRTL : false,
+			duration : 0,
+			showAnim : 'show',
+			showMonthAfterYear : true,
+			yearSuffix : '년'
+		});
+		
+		jQuery('#kboard_option_complete_date').datepicker('option', 'yearRange', '1900:+10');
+	}
+	else{
+		jQuery('.datepicker').datepicker();
+	}
+});

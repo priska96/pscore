@@ -51,5 +51,4 @@ wp_enqueue_script('kboard-first-real-estate-admin-editor', "{$skin_path}/editor.
 wp_enqueue_script('kboard-first-real-estate-admin-google-maps', 'https://maps.googleapis.com/maps/api/js?key='.kboard_first_real_estate_admin_google_maps_api_key($board).'&language='.get_locale().'&libraries=places&callback=kboard_first_real_estate_admin_init_map', array(), KBOARD_VERSION, true);
 wp_enqueue_script('jquery-ui-datepicker');
 wp_enqueue_style('jquery-flick-style', KBOARD_URL_PATH.'/template/css/jquery-ui.css', array(), '1.12.1');
-wp_enqueue_script('daum-postcode', 'https://spi.maps.daum.net/imap/map_js_init/postcode.v2.js', array(), '', true);
-?>
+wp_enqueue_script('daum-postcode', 'https://t1.daumcdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js', array(), null, true);?>

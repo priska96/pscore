@@ -154,7 +154,7 @@ function cosmosfarm_members_scripts(){
 	wp_register_script('lg-zoom', COSMOSFARM_MEMBERS_URL . "/assets/lightgallery/js/lg-zoom.min.js", array(), '1.1.0', true);
 	
 	// 스크립트 등록
-	wp_register_script('daum-postcode', 'https://t1.daumcdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js', array('jquery'), null, true);
+	wp_register_script('daum-postcode', 'https://t1.kakaocdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js', array('jquery'), null, true);
 	wp_register_script('iamport-payment', 'https://cdn.iamport.kr/js/iamport.payment-1.1.7.js', array('jquery'), '1.1.7');
 	wp_register_script('cosmosfarm-members-subscription', COSMOSFARM_MEMBERS_URL . '/assets/js/subscription.js', array('iamport-payment'), COSMOSFARM_MEMBERS_VERSION, true);
 	

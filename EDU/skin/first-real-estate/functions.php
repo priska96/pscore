@@ -2,7 +2,7 @@
 if(!defined('ABSPATH')) exit;
 
 if(!defined('KBOARD_FIRST_REAL_ESTATE_VERSION')){
-	define('KBOARD_FIRST_REAL_ESTATE_VERSION', '1.0');
+	define('KBOARD_FIRST_REAL_ESTATE_VERSION', '2.0.0');
 }
 
 load_plugin_textdomain('kboard-first-real-estate', false, dirname(plugin_basename(__FILE__)) . '/languages');
@@ -22,22 +22,60 @@ if(!function_exists('kboard_first_real_estate_geocode')){
 
 			check_ajax_referer('kboard_first_real_estate_geocode', 'security');
 
-			$board = new KBoard($board_id);
-			$google_geocoding_api_key = kboard_first_real_estate_google_geocoding_api_key($board);
+			$cache_key = 'kboard_fre_geo_' . md5(strtolower(trim($address)) . '|' . get_locale());
+			$cached = get_transient($cache_key);
+			if(is_array($cached)){
+				wp_send_json(array('result'=>'success', 'data'=>$cached));
+			}
 
-			$args = array();
-			$args['method'] = 'GET';
-			$response = wp_remote_request("https://maps.googleapis.com/maps/api/geocode/json?key={$google_geocoding_api_key}&address={$address}&language=".get_locale(), $args);
+			// The public Nominatim service permits at most one request per second.
+			if(get_transient('kboard_fre_geocode_lock')){
+				wp_send_json(array('result'=>'error', 'message'=>'잠시 후 다시 검색해주세요.'), 429);
+			}
+			set_transient('kboard_fre_geocode_lock', '1', 1);
 
-			if(!is_wp_error($response) && $response['body']){
-				$data = json_decode(wp_remote_retrieve_body($response));
-				if($data->results){
-					wp_send_json(array('result'=>'success', 'data'=>$data->results));
+			$endpoint = apply_filters('kboard_first_real_estate_nominatim_endpoint', 'https://nominatim.openstreetmap.org/search');
+			$query = add_query_arg(array(
+				'q' => $address,
+				'format' => 'jsonv2',
+				'limit' => 1,
+				'countrycodes' => 'kr',
+				'addressdetails' => 1,
+			), $endpoint);
+			$response = wp_safe_remote_get($query, array(
+				'timeout' => 10,
+				'redirection' => 2,
+				'headers' => array(
+					'Accept-Language' => str_replace('_', '-', get_locale()),
+					'User-Agent' => 'PSCORE-Education-Map/2.0 (+'.home_url('/').'; contact: '.get_option('admin_email').')',
+				),
+			));
+
+			if(!is_wp_error($response) && wp_remote_retrieve_response_code($response) === 200){
+				$data = json_decode(wp_remote_retrieve_body($response), true);
+				if(is_array($data) && isset($data[0]['lat'], $data[0]['lon'])){
+					$result = array(array(
+						'lat' => (float) $data[0]['lat'],
+						'lng' => (float) $data[0]['lon'],
+						'display_name' => isset($data[0]['display_name']) ? sanitize_text_field($data[0]['display_name']) : $address,
+					));
+					set_transient($cache_key, $result, MONTH_IN_SECONDS);
+					wp_send_json(array('result'=>'success', 'data'=>$result));
 				}
 			}
 
-			wp_send_json(array('result'=>'error'));
+			wp_send_json(array('result'=>'error', 'message'=>'주소를 찾을 수 없습니다.'), 404);
 		}
+	}
+}
+
+if(!function_exists('kboard_first_real_estate_enqueue_leaflet')){
+	function kboard_first_real_estate_enqueue_leaflet($skin_path){
+		wp_enqueue_style('kboard-first-real-estate-leaflet', "{$skin_path}/vendor/leaflet/leaflet.css", array(), '1.9.4');
+		wp_enqueue_style('kboard-first-real-estate-leaflet-cluster', "{$skin_path}/vendor/leaflet-markercluster/MarkerCluster.css", array('kboard-first-real-estate-leaflet'), '1.5.3');
+		wp_enqueue_style('kboard-first-real-estate-leaflet-cluster-default', "{$skin_path}/vendor/leaflet-markercluster/MarkerCluster.Default.css", array('kboard-first-real-estate-leaflet-cluster'), '1.5.3');
+		wp_enqueue_script('kboard-first-real-estate-leaflet', "{$skin_path}/vendor/leaflet/leaflet.js", array(), '1.9.4', true);
+		wp_enqueue_script('kboard-first-real-estate-leaflet-cluster', "{$skin_path}/vendor/leaflet-markercluster/leaflet.markercluster.js", array('kboard-first-real-estate-leaflet'), '1.5.3', true);
 	}
 }
 
@@ -286,20 +324,6 @@ if(!function_exists('kboard_first_real_estate_pagination')){
 	}
 }
 
-if(!function_exists('kboard_first_real_estate_google_maps_api_key')){
-	function kboard_first_real_estate_google_maps_api_key($board){
-		$google_maps_api_key = $board->meta->google_maps_api_key ? $board->meta->google_maps_api_key : get_option('kboard_google_api_key');
-		return apply_filters('kboard_first_real_estate_google_maps_api_key', $google_maps_api_key);
-	}
-}
-
-if(!function_exists('kboard_first_real_estate_google_geocoding_api_key')){
-	function kboard_first_real_estate_google_geocoding_api_key($board){
-		$google_geocoding_api_key = $board->meta->google_geocoding_api_key;
-		return apply_filters('kboard_first_real_estate_google_geocoding_api_key', $google_geocoding_api_key);
-	}
-}
-
 if(!function_exists('kboard_first_real_estate_default_location')){
 	function kboard_first_real_estate_default_location($board=''){
 		$default_location = '37.530391533467366, 126.98207408191591';//지도 중심 설정
@@ -323,23 +347,11 @@ if(!function_exists('kboard_first_real_estate_default_zoom')){
 if(!function_exists('kboard_first_real_estate_extends_setting')){
 	add_filter('kboard_'.$first_real_estate_skin_dir_name.'_extends_setting', 'kboard_first_real_estate_extends_setting', 10, 3);
 	function kboard_first_real_estate_extends_setting($html, $meta, $board_id){
-		$board = new KBoard($board_id);
-
 		echo '<table class="form-table"><tbody>';
-
 		echo '<tr valign="top">';
-		echo '<th scope="row">구글 지도 자바스크립트 API 키</th><td>';
-		echo '<input type="text" class="regular-text" name="google_maps_api_key" value="'.$board->meta->google_maps_api_key.'" placeholder="Maps JavaScript API">';
-		echo '<p class="description">구글 지도 표시를 위해 사용됩니다.</p>';
-		echo '<p class="description"><a href="https://blog.cosmosfarm.com/?p=389" onclick="window.open(this.href);return false;" title="구글 지도 API 키 발급 받는 방법 (Maps JavaScript API)">구글 지도 API 키 발급 받는 방법 (Maps JavaScript API)</a></p>';
-		echo '</td></tr>';
-
-		echo '<tr valign="top">';
-		echo '<th scope="row">구글 지오코딩 API 키</th><td>';
-		echo '<input type="text" class="regular-text" name="google_geocoding_api_key" value="'.$board->meta->google_geocoding_api_key.'" placeholder="Geocoding API">';
-		echo '<p class="description">지표 표시용 주소와 GPS 자표 변환을 위해 사용됩니다.</p>';
-		echo '<p class="description">서버 IP 주소 : <code>' . $_SERVER['REMOTE_ADDR'] . '</code></p>';
-		echo '<p class="description"><a href="https://blog.cosmosfarm.com/?p=414" onclick="window.open(this.href);return false;" title="구글 지오코딩 API 키 발급 받는 방법 (Geocoding API)">구글 지오코딩 API 키 발급 받는 방법 (Geocoding API)</a></p>';
+		echo '<th scope="row">지도 및 주소 검색</th><td>';
+		echo '<p>Leaflet, OpenStreetMap 및 Nominatim을 사용하며 Google API 키는 필요하지 않습니다.</p>';
+		echo '<p class="description">주소 검색은 사용자가 직접 검색할 때만 실행되며 결과는 한 달 동안 캐시됩니다.</p>';
 		echo '</td></tr>';
 
 		echo '</tbody></table>';
@@ -351,8 +363,7 @@ if(!function_exists('kboard_first_real_estate_extends_setting')){
 if(!function_exists('kboard_first_real_estate_extends_setting_update')){
 	add_filter('kboard_'.$first_real_estate_skin_dir_name.'_extends_setting_update', 'kboard_first_real_estate_extends_setting_update', 10, 2);
 	function kboard_first_real_estate_extends_setting_update($board_meta, $board_id){
-		$board_meta->google_maps_api_key = isset($_POST['google_maps_api_key']) ? sanitize_text_field($_POST['google_maps_api_key']) : '';
-		$board_meta->google_geocoding_api_key = isset($_POST['google_geocoding_api_key']) ? sanitize_text_field($_POST['google_geocoding_api_key']) : '';
+		// No external map API key is required.
 	}
 }
 
@@ -1137,16 +1148,6 @@ if(!function_exists('kboard_first_real_estate_subject_name_count')){
 	}
 }
 
-if(!function_exists('kboard_first_real_estate_wp_head')){
-	add_action('wp_head', 'kboard_first_real_estate_wp_head', 999);
-	function kboard_first_real_estate_wp_head(){
-		if(is_front_page()){
-			$board = new KBoard(1);
-			wp_enqueue_script('kboard-first-real-estate-google-maps', 'https://maps.googleapis.com/maps/api/js?key='.kboard_first_real_estate_google_maps_api_key($board).'&language='.get_locale().'&libraries=places', array(), KBOARD_VERSION, true);
-		}
-	}
-}
-
 if(!function_exists('kboard_first_real_estate_wp_footer')){
 	add_action('wp_footer', 'kboard_first_real_estate_wp_footer', 999);
 	function kboard_first_real_estate_wp_footer(){
@@ -1176,11 +1177,6 @@ if(!function_exists('kboard_first_real_estate_wp_footer')){
 					}
 				});
 
-				var keyword1 = jQuery('input[name="keyword"]', '.whole-search')[0];
-				new google.maps.places.Autocomplete(keyword1);
-
-				var keyword2 = jQuery('input[name="keyword"]', '.whole-search')[1];
-				new google.maps.places.Autocomplete(keyword2);
 			});
 			</script>
 			<?php

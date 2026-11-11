@@ -512,3 +512,12 @@ body.page-id-4659 #kboard-first-real-estate-list { position: inherit; }
 	#kboard-first-real-estate-document .kboard-first-real-estate-option-field .kboard-document-add-option-value-wrap .kboard-document-add-option { width: 100%; }
 	#kboard-first-real-estate-document .kboard-content .content-view { padding: 10px 5px; }
 }
+/* Leaflet replacement for the former Google Maps markers. */
+.kboard-leaflet-marker-wrap { background: transparent; border: 0; }
+.kboard-leaflet-marker { position: absolute; z-index: 2; display: block; width: 48px; height: 48px; border-radius: 50%; background: #5a7cdd; color: #fff; font: 700 15px/48px Arial, sans-serif; text-align: center; box-shadow: 0 1px 4px rgba(0, 0, 0, .3); }
+.kboard-leaflet-marker.is-matched { background: #222; color: #5a7cdd; }
+.kboard-leaflet-marker-label { position: absolute; z-index: 1; top: 8px; left: 40px; min-width: 80px; height: 30px; padding: 0 12px; border: 1px solid #b9b9b9; border-radius: 0 19px 19px 0; background: #fff; color: #333; font: 700 15px/30px Arial, sans-serif; text-align: center; white-space: nowrap; }
+.kboard-leaflet-cluster { border-radius: 50%; background: rgba(90, 124, 221, .25); }
+.kboard-leaflet-cluster span { display: block; width: 38px; height: 38px; margin: 5px; border-radius: 50%; background: #5a7cdd; color: #fff; font: 700 15px/38px Arial, sans-serif; text-align: center; }
+.kboard-map .leaflet-control-attribution,
+.kboard-editor-map .leaflet-control-attribution { font-size: 10px; }

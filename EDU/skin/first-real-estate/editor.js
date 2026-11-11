@@ -116,7 +116,6 @@ function kboard_first_real_estate_postcode_address_search(){
 		height: height,
 		oncomplete: function(data){
 			var address = '';
-			var jibunAddress = data.autoJibunAddress ? data.autoJibunAddress : data.jibunAddress;
 			if(data.bname1){
 				address = data.sido + ' ' + data.sigungu + ' ' + data.bname1 + ' ' + data.bname;
 			}
@@ -127,7 +126,8 @@ function kboard_first_real_estate_postcode_address_search(){
 			jQuery('#kboard_option_address').val(address);
 			jQuery('#map_address').val(data.roadAddress);
 			var form = jQuery('.kboard-form', '#kboard-first-real-estate-editor');
-			kboard_first_real_estate_address_to_gps(form, jibunAddress);
+			// Geocode only the district/neighbourhood, not the member's exact address.
+			kboard_first_real_estate_address_to_gps(form, address);
 			
 			setTimeout(function(){
 				jQuery('#map_address').focus();
@@ -142,72 +142,56 @@ function kboard_first_real_estate_postcode_address_search(){
 var map;
 var markers = [];
 function kboard_first_real_estate_init_map(){
-	var map_div;
-	var map_option = {
-		zoom : 16,
-		mapTypeControl : true,
-		mapTypeId : google.maps.MapTypeId.ROADMAP,
-		scrollwheel : true,
-		gestureHandling : 'greedy'
-	};
-	var marker;
-	
-	map_div = jQuery('#kboard-first-real-estate-canvas')[0];
+	var map_div = jQuery('#kboard-first-real-estate-canvas')[0];
+	if(!map_div || !window.L){
+		return;
+	}
 	jQuery('#kboard-first-real-estate-wrap').addClass('active');
-	
-	map_option.center = {lat: parseFloat(first_real_estate_editor.google_map_lat), lng: parseFloat(first_real_estate_editor.google_map_lng)};
-	map_option.zoom = 16;
-
-	map = new google.maps.Map(map_div, map_option);
+	var lat = parseFloat(first_real_estate_editor.map_lat);
+	var lng = parseFloat(first_real_estate_editor.map_lng);
+	map = L.map(map_div, {center:[lat, lng], zoom:16, maxZoom:19, scrollWheelZoom:true});
+	L.tileLayer(first_real_estate_editor.tile_url, {
+		maxZoom: 19,
+		attribution: first_real_estate_editor.tile_attribution
+	}).addTo(map);
 	
 	if(jQuery('input[name="uid"]', '#kboard-first-real-estate-editor .kboard-form').val()){
-		marker = new google.maps.Marker({
-			position: {lat: parseFloat(first_real_estate_editor.google_map_lat), lng: parseFloat(first_real_estate_editor.google_map_lng)},
-			map: map
-		});
+		var marker = L.marker([lat, lng]).addTo(map);
 		markers.push(marker);
 	}
 	
-	google.maps.event.addListener(map, 'click', function(event){
+	map.on('click', function(event){
 		kboard_first_real_estate_remove_all_markers();
-		
-		var event_lat = event.latLng.lat();
-		var event_lng = event.latLng.lng();
-		
-		marker = new google.maps.Marker({
-			position: {lat: event_lat, lng: event_lng},
-			map: map
-		});
-		
+		var event_lat = event.latlng.lat;
+		var event_lng = event.latlng.lng;
+		var marker = L.marker([event_lat, event_lng]).addTo(map);
 		markers.push(marker);
-		
 		var form = jQuery('.kboard-form', '#kboard-first-real-estate-editor');
-		jQuery('input[name=kboard_option_map_location_lat]', form).val(event.latLng.lat());
-		jQuery('input[name=kboard_option_map_location_lng]', form).val(event.latLng.lng());
+		jQuery('input[name=kboard_option_map_location_lat]', form).val(event_lat);
+		jQuery('input[name=kboard_option_map_location_lng]', form).val(event_lng);
 	});
 }
 
 function kboard_first_real_estate_remove_all_markers(){
-	for(i=0; i<markers.length; i++){
-		markers[i].setMap(null);
+	for(var i=0; i<markers.length; i++){
+		map.removeLayer(markers[i]);
     }
+	markers = [];
 }
 
 function kboard_first_real_estate_address_to_gps(form, address){
 	if(address){
 		jQuery.get(first_real_estate_editor.permalink, {action:'kboard_first_real_estate_geocode', board_id:first_real_estate_editor.board_id, address:address, security:first_real_estate_editor.security}, function(res){
-			if(res.result == 'success'){
-				jQuery('input[name=kboard_option_map_location_lat]', form).val(res.data[0].geometry.location.lat);
-				jQuery('input[name=kboard_option_map_location_lng]', form).val(res.data[0].geometry.location.lng);
+			if(res.result == 'success' && res.data[0]){
+				var lat = parseFloat(res.data[0].lat);
+				var lng = parseFloat(res.data[0].lng);
+				jQuery('input[name=kboard_option_map_location_lat]', form).val(lat);
+				jQuery('input[name=kboard_option_map_location_lng]', form).val(lng);
 
 				kboard_first_real_estate_remove_all_markers();
-				
-				var marker = new google.maps.Marker({
-					position: {lat: res.data[0].geometry.location.lat, lng: res.data[0].geometry.location.lng},
-					map: map
-				});
+				var marker = L.marker([lat, lng]).addTo(map);
 				markers.push(marker);
-				map.setCenter({lat: res.data[0].geometry.location.lat, lng: res.data[0].geometry.location.lng});
+				map.setView([lat, lng], 16);
 			}
 		});
 	}
@@ -216,6 +200,8 @@ function kboard_first_real_estate_address_to_gps(form, address){
 		jQuery('input[name=kboard_option_map_address]', form).focus();
 	}
 }
+
+jQuery(kboard_first_real_estate_init_map);
 
 function kboard_first_real_estate_auto_fill_square_meter(event, meta_key){
 	var key_code = (event.which) ? event.which : event.keyCode;

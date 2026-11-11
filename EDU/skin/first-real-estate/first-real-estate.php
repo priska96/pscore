@@ -3,7 +3,7 @@
 Plugin Name: KBoard 퍼스트 부동산 스킨
 Plugin URI: https://www.cosmosfarm.com/wpstore/product/kboard-first-real-estate-skin
 Description: KBoard 퍼스트 부동산 스킨입니다.
-Version: 1.0
+Version: 2.0.0
 Author: 코스모스팜 - Cosmosfarm
 Author URI: https://www.cosmosfarm.com
 */

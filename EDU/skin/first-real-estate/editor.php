@@ -50,14 +50,16 @@ var first_real_estate_editor = {
 	locale:'<?php echo get_locale()?>',
 	board_id:'<?php echo intval($board->id)?>',
 	permalink:'<?php echo get_permalink()?>',
-	google_map_lat:'<?php echo $content->option->map_location_lat ? esc_js($content->option->map_location_lat) : esc_js(apply_filters('kboard_first_real_estate_editor_google_map_lat', '37.497913', $content, $board))?>',
-	google_map_lng:'<?php echo $content->option->map_location_lng ? esc_js($content->option->map_location_lng) : esc_js(apply_filters('kboard_first_real_estate_editor_google_map_lng', '127.027574', $content, $board))?>',
+	map_lat:'<?php echo $content->option->map_location_lat ? esc_js($content->option->map_location_lat) : esc_js(apply_filters('kboard_first_real_estate_editor_map_lat', '37.497913', $content, $board))?>',
+	map_lng:'<?php echo $content->option->map_location_lng ? esc_js($content->option->map_location_lng) : esc_js(apply_filters('kboard_first_real_estate_editor_map_lng', '127.027574', $content, $board))?>',
+	tile_url:'<?php echo esc_js(apply_filters('kboard_first_real_estate_tile_url', 'https://tile.openstreetmap.org/{z}/{x}/{y}.png', $board))?>',
+	tile_attribution:'<?php echo esc_js('&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors')?>',
 	security:'<?php echo wp_create_nonce('kboard_first_real_estate_geocode')?>'
 }
 </script>
 <?php
-wp_enqueue_script('kboard-first-real-estate-editor', "{$skin_path}/editor.js", array(), KBOARD_VERSION, true);
-wp_enqueue_script('kboard-first-real-estate-google-maps', 'https://maps.googleapis.com/maps/api/js?key='.kboard_first_real_estate_google_maps_api_key($board).'&language='.get_locale().'&libraries=places&callback=kboard_first_real_estate_init_map', array(), KBOARD_VERSION, true);
+kboard_first_real_estate_enqueue_leaflet($skin_path);
+wp_enqueue_script('kboard-first-real-estate-editor', "{$skin_path}/editor.js", array('jquery', 'kboard-first-real-estate-leaflet'), KBOARD_VERSION, true);
 wp_enqueue_script('jquery-ui-datepicker');
 wp_enqueue_style('jquery-flick-style', KBOARD_URL_PATH.'/template/css/jquery-ui.css', array(), '1.12.1');
-wp_enqueue_script('daum-postcode', 'https://t1.daumcdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js', array(), null, true);?>
+wp_enqueue_script('kakao-postcode', 'https://t1.kakaocdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js', array(), null, true);?>

@@ -1,15 +1,4 @@
 <div id="kboard-first-real-estate-list">
-	<?php if($board->isAdmin() && (!kboard_first_real_estate_google_maps_api_key($board) || !kboard_first_real_estate_google_geocoding_api_key($board))):?>
-	<div class="kboard-first-real-estate-google-api-key">
-		<div class="kboard-first-real-estate-google-api-key-alert">
-		<h3>구글 API 키가 등록되어 있지 않습니다.</h3>
-		<p>구글 지도 자바스크립트 API, 구글 지오코딩 API 를 사용할 수 있어야 합니다.</p>
-		<p>워드프레스 관리자 > KBoard > 게시판 목록 > 게시판 선택 > 확장설정 페이지에서 구글 API 키를 등록해주세요.</p>
-		<p>또는 <code>kboard_first_real_estate_google_maps_api_key</code>, <code>kboard_first_real_estate_google_geocoding_api_key</code> 필터를 사용해서 구글 API 키를 입력하거나 편집할 수 있습니다.</p>
-		</div>
-	</div>
-	<?php endif?>
-
 	<?php if(kboard_mod() != 'document'):?>
 	<div class="kboard-first-real-estate-canvas-wrap">
 		<div class="map-info" style="display:none;">
@@ -337,6 +326,11 @@ var first_real_estate = {
 	default_zoom:'<?php echo esc_js(kboard_first_real_estate_default_zoom($board, 'list'))?>',
 	skin_path: '<?php echo $skin_path?>',
 	security:'<?php echo wp_create_nonce('kboard_first_real_estate_get_gps_list')?>'
+	,geocode_security:'<?php echo wp_create_nonce('kboard_first_real_estate_geocode')?>'
+	,geocode_url:'<?php echo esc_url(get_permalink())?>'
+	,tile_url:'<?php echo esc_js(apply_filters('kboard_first_real_estate_tile_url', 'https://tile.openstreetmap.org/{z}/{x}/{y}.png', $board))?>'
+	,tile_attribution:'<?php echo esc_js('&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors')?>'
+	,address_not_found:'<?php echo esc_js(__('Address could not be found.', 'kboard-first-real-estate'))?>'
 }
 var first_real_estate_list_lang = {
 	number_of_teachers_matching:'<?php echo __('Number of teachers matching: ', 'kboard-first-real-estate')?>',
@@ -350,7 +344,6 @@ var first_real_estate_list_lang = {
 wp_enqueue_script('jquery-touch-punch');
 wp_enqueue_script('jquery-ui-slider');
 wp_enqueue_script('kboard-first-real-estate-list', "{$skin_path}/list.js", array(), KBOARD_VERSION, true);
-wp_enqueue_script('kboard-first-real-estate-marker-clusterer', "{$skin_path}/markerclusterer.js", array(), '1.0.3', true);
-wp_enqueue_script('kboard-first-real-estate-script', "{$skin_path}/google-maps.js", array(), KBOARD_VERSION, true);
-wp_enqueue_script('kboard-first-real-estate-google-maps', 'https://maps.googleapis.com/maps/api/js?key='.kboard_first_real_estate_google_maps_api_key($board).'&language='.get_locale().'&libraries=places&callback=kboard_first_real_estate_init_map', array(), KBOARD_VERSION, true);
+kboard_first_real_estate_enqueue_leaflet($skin_path);
+wp_enqueue_script('kboard-first-real-estate-map', "{$skin_path}/leaflet-map.js", array('jquery', 'kboard-first-real-estate-leaflet-cluster'), KBOARD_VERSION, true);
 ?>

@@ -19,11 +19,12 @@
 					<div class="detail-value"><?php echo $content->option->{'tutor'}?></div>
 				</div>
 				<?php
-				$share_title = htmlspecialchars($content->title);
+				$share_title = esc_attr(wp_strip_all_tags($content->title));
 				$share_title = str_replace('[', '&#91;', $share_title);
 				$share_title = str_replace(']', '&#93;', $share_title);
+				$share_url = esc_url($url->getDocumentRedirect($content->uid));
 				?>
-				<?php echo do_shortcode(sprintf('[cosmosfarm_share_buttons url="%s" title="%s" align="left"]', $url->getDocumentRedirect($content->uid), $content->title))?>
+				<?php echo do_shortcode(sprintf('[pscore_share_buttons url="%s" title="%s" align="left"]', $share_url, $share_title))?>
 				<div class="detail-attr print-btn">
 				<button type="button" class="kboard-button-action kboard-button-print" onclick="kboard_document_print('<?php echo $url->getDocumentPrint($content->uid)?>')" title="<?php echo __('Print', 'kboard')?>"><img src="<?php echo $skin_path?>/images/print.png" /></button>
 				</div>

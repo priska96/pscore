@@ -1,0 +1,1909 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: cosmosfarm-members-registration-main\n"
+"POT-Creation-Date: 2020-06-05 21:28+0900\n"
+"PO-Revision-Date: 2020-06-05 21:31+0900\n"
+"Last-Translator: Cosmosfarm <support@cosmosfarm.com>\n"
+"Language-Team: \n"
+"Language: ko_KR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Poedit 2.3.1\n"
+"X-Poedit-KeywordsList: _;__;gettext;gettext_noop\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Poedit-Basepath: ..\n"
+"X-Poedit-SourceCharset: UTF-8\n"
+"X-Poedit-SearchPath-0: .\n"
+"X-Poedit-SearchPathExcluded-0: ../kboard-comments\n"
+
+#: template/common.php:3 template/user-edit-common.php:3
+msgid "Common input"
+msgstr "공통입력"
+
+#: template/common.php:8 template/student.php:243 template/teacher.php:8
+#: template/user-edit-common.php:8
+msgid "Gender"
+msgstr "성별"
+
+#: template/common.php:11 template/common.php:21 template/student.php:160
+#: template/teacher.php:51
+msgid "Choose"
+msgstr "선택해주세요"
+
+#: template/common.php:12 template/student.php:246 template/teacher.php:11
+#: template/user-edit-common.php:11
+msgid "Male"
+msgstr "남"
+
+#: template/common.php:13 template/student.php:247 template/teacher.php:12
+#: template/user-edit-common.php:12
+msgid "Female"
+msgstr "여"
+
+#: template/common.php:18 template/user-edit-common.php:17
+msgid "Job"
+msgstr "직업"
+
+#: template/common.php:22 template/user-edit-common.php:20
+msgid "University student"
+msgstr "대학생"
+
+#: template/common.php:23 template/user-edit-common.php:21
+msgid "Graduate student"
+msgstr "대학원생"
+
+#: template/common.php:24 template/user-edit-common.php:22
+msgid "Teacher"
+msgstr "교사"
+
+#: template/common.php:25 template/user-edit-common.php:23
+msgid "Office worker"
+msgstr "직장인"
+
+#: template/common.php:26 template/common.php:54 template/student.php:132
+#: template/user-edit-common.php:24 template/user-edit-common.php:68
+msgid "Other"
+msgstr "기타"
+
+#: template/common.php:31 template/user-edit-common.php:29
+msgid "School"
+msgstr "학교"
+
+#: template/common.php:35 template/user-edit-common.php:33
+msgid "Birth date"
+msgstr "생년월일"
+
+#: template/common.php:39 template/user-edit-common.php:37
+msgid "Preferred Subject"
+msgstr "희망과외과목"
+
+#: template/common.php:41 template/student.php:13
+#: template/user-edit-common.php:55
+msgid "English"
+msgstr "영어"
+
+#: template/common.php:42 template/user-edit-common.php:56
+msgid "English (Speaking)"
+msgstr "영어(회화)"
+
+#: template/common.php:43 template/user-edit-common.php:57
+msgid "English (Grammar)"
+msgstr "영어(문법)"
+
+#: template/common.php:44 template/user-edit-common.php:58
+msgid "English (Reading)"
+msgstr "영어(읽기)"
+
+#: template/common.php:45 template/user-edit-common.php:59
+msgid "English (Writing)"
+msgstr "영어(쓰기)"
+
+#: template/common.php:46 template/user-edit-common.php:60
+msgid "English (TOEIC)"
+msgstr "영어(토익)"
+
+#: template/common.php:47 template/user-edit-common.php:61
+msgid "English (TOEFL)"
+msgstr "영어(토플)"
+
+#: template/common.php:48 template/student.php:77
+#: template/user-edit-common.php:62
+msgid "Science"
+msgstr "과학"
+
+#: template/common.php:49 template/student.php:86
+#: template/user-edit-common.php:63
+msgid "Essay Writing"
+msgstr "논술"
+
+#: template/common.php:50 template/student.php:95
+#: template/user-edit-common.php:64
+msgid "Computer"
+msgstr "컴퓨터"
+
+#: template/common.php:51 template/student.php:105
+#: template/user-edit-common.php:65
+msgid "Mathematics"
+msgstr "수학"
+
+#: template/common.php:52 template/student.php:114
+#: template/user-edit-common.php:66
+msgid "Korean"
+msgstr "국어"
+
+#: template/common.php:53 template/student.php:123
+#: template/user-edit-common.php:67
+msgid "Chinese"
+msgstr "중국어"
+
+#: template/common.php:58 template/user-edit-common.php:72
+msgid "Preferred Days"
+msgstr "희망요일"
+
+#: template/common.php:60 template/user-edit-common.php:74
+msgid "Monday"
+msgstr "월"
+
+#: template/common.php:61 template/user-edit-common.php:75
+msgid "Tuesday"
+msgstr "화"
+
+#: template/common.php:62 template/user-edit-common.php:76
+msgid "Wednesday"
+msgstr "수"
+
+#: template/common.php:63 template/user-edit-common.php:77
+msgid "Thursday"
+msgstr "목"
+
+#: template/common.php:64 template/user-edit-common.php:78
+msgid "Friday"
+msgstr "금"
+
+#: template/common.php:65 template/user-edit-common.php:79
+msgid "Saturday"
+msgstr "토"
+
+#: template/common.php:66 template/user-edit-common.php:80
+msgid "Sunday"
+msgstr "일"
+
+#: template/common.php:70 template/user-edit-common.php:84
+msgid "Possible Time"
+msgstr "수업가능시간"
+
+#: template/common.php:72 template/common.php:78
+#: template/user-edit-common.php:86 template/user-edit-common.php:92
+msgid "From"
+msgstr "시 부터"
+
+#: template/common.php:79 template/common.php:85
+#: template/user-edit-common.php:93 template/user-edit-common.php:99
+msgid "To"
+msgstr "시 까지"
+
+#: template/common.php:86 template/user-edit-common.php:100
+msgid "Can be negotiated"
+msgstr "협의가능"
+
+#: template/common.php:90 template/user-edit-common.php:104
+msgid "Preferred Area"
+msgstr "희망과외지역"
+
+#: template/common.php:92 template/common.php:93 template/common.php:94
+#: template/common.php:95 template/user-edit-common.php:106
+#: template/user-edit-common.php:107 template/user-edit-common.php:108
+#: template/user-edit-common.php:109
+msgid "Delete"
+msgstr "삭제"
+
+#: template/layout.php:2
+msgid "User Agreement"
+msgstr "이용약관"
+
+#: template/layout.php:152
+msgid ""
+"I agree to the user agreement. (if under 14, agree upon the approval of the "
+"legal guardian)"
+msgstr ""
+"이용약관에 동의 합니다. (14세 미만의 경우 법적대리인의 동의 하에 이용약관에 "
+"동의합니다)"
+
+#: template/layout.php:157
+msgid "Volunteer teacher"
+msgstr "자원봉사교사"
+
+#: template/layout.php:158
+msgid "North Korean defector student"
+msgstr "탈북학생"
+
+#: template/layout.php:159
+msgid "General"
+msgstr "일반"
+
+#: template/layout.php:163
+msgid "Next"
+msgstr "다음"
+
+#: template/layout.php:188
+msgid "Previous"
+msgstr "이전"
+
+#: template/layout.php:189
+msgid "Register Complete"
+msgstr "회원가입완료"
+
+#: template/normal.php:3 template/user-edit-normal.php:3
+msgid "Basic information"
+msgstr "기본정보"
+
+#: template/normal.php:4 template/user-edit-normal.php:4
+msgid "is mandatory"
+msgstr "표시는 필수 입력 사항입니다"
+
+#: template/normal.php:8 template/user-edit-normal.php:8
+msgid "ID"
+msgstr "아이디"
+
+#: template/normal.php:11
+msgid "Only English and numeric combinations are allowed"
+msgstr "영문과 숫자 조합만 허용됩니다"
+
+#: template/normal.php:13 template/normal.php:36
+#: template/user-edit-normal.php:21
+msgid "Duplication check"
+msgstr "중복확인"
+
+#: template/normal.php:19
+msgid "Password"
+msgstr "비밀번호"
+
+#: template/normal.php:23
+msgid "Confirm Password"
+msgstr "비밀번호 확인"
+
+#: template/normal.php:27 template/user-edit-normal.php:12
+msgid "Name"
+msgstr "이름"
+
+#: template/normal.php:31 template/user-edit-normal.php:16
+msgid "Nickname"
+msgstr "별명"
+
+#: template/normal.php:35 template/user-edit-normal.php:20
+msgid "E-mail"
+msgstr "이메일"
+
+#: template/normal.php:39 template/user-edit-normal.php:24
+msgid "Newsletter"
+msgstr "메일링 가입"
+
+#: template/normal.php:40 template/user-edit-normal.php:25
+msgid ""
+"Subscribe to our e-mail newsletter, if this is not checked, you will not "
+"receive our group e-mails"
+msgstr "메일링 가입이 체크되지 않으면 단체메일 발송시 메일을 받지 않습니다."
+
+#: template/normal.php:43 template/user-edit-normal.php:28
+msgid "Phone Number"
+msgstr "휴대전화"
+
+#: template/student.php:6
+msgid "Student Infomation"
+msgstr "학생정보"
+
+#: template/student.php:10
+msgid "Self-level"
+msgstr "본인수준"
+
+#: template/student.php:15 template/student.php:24 template/student.php:33
+#: template/student.php:42 template/student.php:51 template/student.php:61
+#: template/student.php:70 template/student.php:79 template/student.php:88
+#: template/student.php:97 template/student.php:107 template/student.php:116
+#: template/student.php:125 template/student.php:134 template/student.php:230
+#: template/student.php:245 template/teacher.php:10 template/teacher.php:16
+#: template/teacher.php:23
+msgid "N/A"
+msgstr "무관"
+
+#: template/student.php:16 template/student.php:25 template/student.php:34
+#: template/student.php:43 template/student.php:52 template/student.php:62
+#: template/student.php:71 template/student.php:80 template/student.php:89
+#: template/student.php:98 template/student.php:108 template/student.php:117
+#: template/student.php:126 template/student.php:135 template/teacher.php:17
+msgid "High"
+msgstr "상"
+
+#: template/student.php:17 template/student.php:26 template/student.php:35
+#: template/student.php:44 template/student.php:53 template/student.php:63
+#: template/student.php:72 template/student.php:81 template/student.php:90
+#: template/student.php:99 template/student.php:109 template/student.php:118
+#: template/student.php:127 template/student.php:136 template/teacher.php:18
+msgid "Medium"
+msgstr "중"
+
+#: template/student.php:18 template/student.php:27 template/student.php:36
+#: template/student.php:45 template/student.php:54 template/student.php:64
+#: template/student.php:73 template/student.php:82 template/student.php:91
+#: template/student.php:100 template/student.php:110 template/student.php:119
+#: template/student.php:128 template/student.php:137 template/teacher.php:19
+msgid "Low"
+msgstr "하"
+
+#: template/student.php:22
+msgid "Speaking"
+msgstr "회화"
+
+#: template/student.php:31
+msgid "Grammar"
+msgstr "문법"
+
+#: template/student.php:40
+msgid "Reading"
+msgstr "읽기"
+
+#: template/student.php:49
+msgid "Writing"
+msgstr "쓰기"
+
+#: template/student.php:59
+msgid "TOEIC"
+msgstr "토익"
+
+#: template/student.php:68
+msgid "TOEFL"
+msgstr "토플"
+
+#: template/student.php:143
+msgid "Preferred Region"
+msgstr "희망하는 과외 장소"
+
+#: template/student.php:147
+msgid "Class period"
+msgstr "수업 원하는 기간"
+
+#: template/student.php:149 template/teacher.php:41
+msgid "2month"
+msgstr "2개월"
+
+#: template/student.php:150 template/teacher.php:42
+msgid "4month"
+msgstr "4개월"
+
+#: template/student.php:151 template/teacher.php:43
+msgid "6month"
+msgstr "6개월"
+
+#: template/student.php:152 template/teacher.php:44
+msgid "More than 6month"
+msgstr "6개월 이상"
+
+#: template/student.php:156
+msgid "Preferred Teacher"
+msgstr "희망하는교사"
+
+#: template/student.php:158 template/teacher.php:48
+msgid "Nationality"
+msgstr "국적"
+
+#: template/student.php:161 template/teacher.php:52
+msgid "United States"
+msgstr "미국"
+
+#: template/student.php:162 template/teacher.php:53
+msgid "United Kingdom"
+msgstr "영국"
+
+#: template/student.php:163 template/teacher.php:54
+msgid "Canada"
+msgstr "캐나다"
+
+#: template/student.php:164 template/teacher.php:55
+msgid "Australia"
+msgstr "호주"
+
+#: template/student.php:165 template/teacher.php:56
+msgid "New zealand"
+msgstr "뉴질랜드"
+
+#: template/student.php:166 template/teacher.php:57
+msgid "Ireland"
+msgstr "아일랜드"
+
+#: template/student.php:167 template/teacher.php:58
+msgid "South Africa"
+msgstr "남아프리카공화국"
+
+#: template/student.php:168 template/teacher.php:59
+msgid "Korea"
+msgstr "한국"
+
+#: template/student.php:169 template/teacher.php:60
+msgid "Aruba"
+msgstr "아루바섬"
+
+#: template/student.php:170 template/teacher.php:61
+msgid "Austria"
+msgstr "오스트리아"
+
+#: template/student.php:171 template/teacher.php:62
+msgid "Bahamas"
+msgstr "바하마"
+
+#: template/student.php:172 template/teacher.php:63
+msgid "Barbados"
+msgstr "바베이도스"
+
+#: template/student.php:173 template/teacher.php:64
+msgid "Belgium"
+msgstr "벨기에"
+
+#: template/student.php:174 template/student.php:175 template/teacher.php:66
+msgid "Brazil"
+msgstr "브라질"
+
+#: template/student.php:176 template/teacher.php:67
+msgid "Cayman Islands"
+msgstr "케이맨 제도"
+
+#: template/student.php:177 template/teacher.php:68
+msgid "Chile"
+msgstr "칠레"
+
+#: template/student.php:178 template/teacher.php:69
+msgid "China"
+msgstr "중국"
+
+#: template/student.php:179 template/teacher.php:70
+msgid "Costa Rica"
+msgstr "코스타리카"
+
+#: template/student.php:180 template/teacher.php:71
+msgid "Cyprus"
+msgstr "키프로스"
+
+#: template/student.php:181 template/teacher.php:72
+msgid "Denmark"
+msgstr "덴마크"
+
+#: template/student.php:182 template/teacher.php:73
+msgid "Egypt"
+msgstr "이집트"
+
+#: template/student.php:183 template/teacher.php:74
+msgid "Fiji"
+msgstr "피지"
+
+#: template/student.php:184 template/teacher.php:75
+msgid "Finland"
+msgstr "핀란드"
+
+#: template/student.php:185 template/teacher.php:76
+msgid "France"
+msgstr "프랑스"
+
+#: template/student.php:186 template/teacher.php:77
+msgid "Germany"
+msgstr "독일"
+
+#: template/student.php:187 template/teacher.php:78
+msgid "Greece"
+msgstr "그리스"
+
+#: template/student.php:188 template/teacher.php:79
+msgid "Greenland"
+msgstr "그린란드"
+
+#: template/student.php:189 template/teacher.php:80
+msgid "Guam"
+msgstr "괌"
+
+#: template/student.php:190 template/teacher.php:81
+msgid "Guatmale"
+msgstr "과테말라"
+
+#: template/student.php:191 template/teacher.php:82
+msgid "Hong Kong"
+msgstr "홍콩"
+
+#: template/student.php:192 template/teacher.php:83
+msgid "Iceland"
+msgstr "아이슬란드"
+
+#: template/student.php:193 template/teacher.php:84
+msgid "Isreal"
+msgstr "이스라엘"
+
+#: template/student.php:194 template/teacher.php:85
+msgid "Italy"
+msgstr "이탈리아"
+
+#: template/student.php:195 template/teacher.php:86
+msgid "Japan"
+msgstr "일본"
+
+#: template/student.php:196 template/teacher.php:87
+msgid "Kuwait"
+msgstr "쿠웨이트"
+
+#: template/student.php:197 template/teacher.php:88
+msgid "Luxumbourg"
+msgstr "룩셈부르크"
+
+#: template/student.php:198 template/teacher.php:89
+msgid "Macau"
+msgstr "마카오"
+
+#: template/student.php:199 template/teacher.php:90
+msgid "Malawi"
+msgstr "말라위"
+
+#: template/student.php:200 template/teacher.php:91
+msgid "Monaco"
+msgstr "모나코"
+
+#: template/student.php:201 template/teacher.php:92
+msgid "netherlands"
+msgstr "네덜란드"
+
+#: template/student.php:202 template/teacher.php:93
+msgid "Netherlands Antilles"
+msgstr "네덜란드령 안틸제도"
+
+#: template/student.php:203 template/teacher.php:94
+msgid "New Caledonia"
+msgstr "뉴칼레도니아"
+
+#: template/student.php:204 template/teacher.php:95
+msgid "Nor folk Island"
+msgstr "노퍽섬"
+
+#: template/student.php:205 template/teacher.php:96
+msgid "Nor way"
+msgstr "노르웨이"
+
+#: template/student.php:206 template/teacher.php:97
+msgid "Panama"
+msgstr "파나마"
+
+#: template/student.php:207 template/teacher.php:98
+msgid "Papua New Guinea"
+msgstr "파푸아뉴기니"
+
+#: template/student.php:208 template/teacher.php:99
+msgid "Peru"
+msgstr "페루"
+
+#: template/student.php:209 template/teacher.php:100
+msgid "Philippines"
+msgstr "필리핀"
+
+#: template/student.php:210 template/teacher.php:101
+msgid "Poland"
+msgstr "폴란드"
+
+#: template/student.php:211 template/teacher.php:102
+msgid "Portugal"
+msgstr "포르투갈"
+
+#: template/student.php:212 template/teacher.php:103
+msgid "Puerto Rico"
+msgstr "푸에르토리코"
+
+#: template/student.php:213 template/teacher.php:104
+msgid "Saudi Arabia"
+msgstr "사우디아라비아"
+
+#: template/student.php:214 template/teacher.php:105
+msgid "Singapare"
+msgstr "싱가포르"
+
+#: template/student.php:215 template/teacher.php:106
+msgid "Spain"
+msgstr "스페인"
+
+#: template/student.php:216 template/teacher.php:107
+msgid "Sweden"
+msgstr "스웨덴"
+
+#: template/student.php:217 template/teacher.php:108
+msgid "Switzerland"
+msgstr "스위스"
+
+#: template/student.php:218 template/teacher.php:109
+msgid "Taiwan"
+msgstr "대만"
+
+#: template/student.php:219 template/teacher.php:110
+msgid "Thailand"
+msgstr "태국"
+
+#: template/student.php:220 template/teacher.php:111
+msgid "Trinidad and Tobago"
+msgstr "트리니다드토바고"
+
+#: template/student.php:221 template/teacher.php:112
+msgid "Turkey"
+msgstr "터키"
+
+#: template/student.php:222 template/teacher.php:113
+msgid "US Minor Outlying Islands"
+msgstr "미국령 제도"
+
+#: template/student.php:223 template/teacher.php:114
+msgid "United Arab Emirates"
+msgstr "아랍에미리트 연합국"
+
+#: template/student.php:224 template/teacher.php:115
+msgid "Venezuela"
+msgstr "베네수엘라"
+
+#: template/student.php:225 template/teacher.php:116
+msgid "Virgin Islands(U.S.)"
+msgstr "미국령 버진 제도"
+
+#: template/student.php:226 template/teacher.php:117
+msgid "Other Not Shown"
+msgstr "기타"
+
+#: template/student.php:228 template/teacher.php:21
+msgid "Age"
+msgstr "나이"
+
+#: template/student.php:231 template/teacher.php:24
+msgid "Early 20s"
+msgstr "20대 초반"
+
+#: template/student.php:232 template/teacher.php:25
+msgid "Mid 20s"
+msgstr "20대 중반"
+
+#: template/student.php:233 template/teacher.php:26
+msgid "Late 20s"
+msgstr "20대 후반"
+
+#: template/student.php:234 template/teacher.php:27
+msgid "Early 30s"
+msgstr "30대 초반"
+
+#: template/student.php:235 template/teacher.php:28
+msgid "Mid 30s"
+msgstr "30대 중반"
+
+#: template/student.php:236 template/teacher.php:29
+msgid "Late 30s"
+msgstr "30대 후반"
+
+#: template/student.php:237 template/teacher.php:30
+msgid "Early 40s"
+msgstr "40대 초반"
+
+#: template/student.php:238 template/teacher.php:31
+msgid "Mid 40s"
+msgstr "40대 중반"
+
+#: template/student.php:239 template/teacher.php:32
+msgid "Late 40s"
+msgstr "40대 후반"
+
+#: template/student.php:240 template/teacher.php:33
+msgid "Younger than yourself"
+msgstr "본인보다 적은나이"
+
+#: template/student.php:241 template/teacher.php:34
+msgid "Older than yourself"
+msgstr "본인보다 많은나이"
+
+#: template/teacher.php:3
+msgid "Teacher Infomation"
+msgstr "선생님 입력"
+
+#: template/teacher.php:7
+msgid "Preferred Student"
+msgstr "희망과외대상자"
+
+#: template/teacher.php:14
+msgid "Level"
+msgstr "수준"
+
+#: template/teacher.php:39
+msgid "Education availability period"
+msgstr "교육제공기간"
+
+#: template/teacher.php:65
+msgid "Bermuda"
+msgstr "버뮤다"
+
+#: template/user-edit-layout.php:21
+msgid "Edit Membership Info"
+msgstr "회원정보수정"
+
+#~ msgid "※ Your password is incorrect."
+#~ msgstr "※ 비밀번호가 올바르지 않습니다."
+
+#~ msgid "Document"
+#~ msgstr "본문보기"
+
+#~ msgid "List"
+#~ msgstr "목록보기"
+
+#~ msgid "Password confirm"
+#~ msgstr "비밀번호 확인"
+
+#~ msgid "Views"
+#~ msgstr "조회"
+
+#~ msgid "Author"
+#~ msgstr "작성자"
+
+#~ msgid "Print"
+#~ msgstr "인쇄"
+
+#, php-format
+#~ msgid "Download %s"
+#~ msgstr "다운로드 %s"
+
+#~ msgid "Edit"
+#~ msgstr "글수정"
+
+#~ msgid "Are you sure you want to delete?"
+#~ msgstr "삭제 하시겠습니까?"
+
+#~ msgid "CAPTCHA"
+#~ msgstr "CAPTCHA"
+
+#~ msgid "Delete file"
+#~ msgstr "파일 삭제"
+
+#~ msgid "Category"
+#~ msgstr "카테고리"
+
+#~ msgid "Select"
+#~ msgstr "선택"
+
+#~ msgid "Secret"
+#~ msgstr "비밀글"
+
+#~ msgid "Notice"
+#~ msgstr "공지사항"
+
+#~ msgid "KBoard Add Media"
+#~ msgstr "KBoard 미디어 추가"
+
+#~ msgid "Public"
+#~ msgstr "제목과 내용 검색허용"
+
+#~ msgid "Only title (secret document)"
+#~ msgstr "제목만 검색허용 (비밀글)"
+
+#~ msgid "Exclusion"
+#~ msgstr "통합검색 제외"
+
+#~ msgid "Reset"
+#~ msgstr "초기화"
+
+#~ msgid "Back"
+#~ msgstr "돌아가기"
+
+#~ msgid "Save"
+#~ msgstr "저장하기"
+
+#~ msgid "All"
+#~ msgstr "전체"
+
+#~ msgid "Number"
+#~ msgstr "번호"
+
+#~ msgid "Student"
+#~ msgstr "학생"
+
+#~ msgid "Tutor"
+#~ msgstr "교사"
+
+#~ msgid "Subject"
+#~ msgstr "과목"
+
+#~ msgid "Date"
+#~ msgstr "날짜"
+
+#~ msgid "Session"
+#~ msgstr "회차"
+
+#~ msgid "Place"
+#~ msgstr "장소"
+
+#~ msgid "Time"
+#~ msgstr "과외시간"
+
+#~ msgid "Detail"
+#~ msgstr "보기"
+
+#~ msgid "New"
+#~ msgstr "글쓰기"
+
+#~ msgid "Votes"
+#~ msgstr "추천"
+
+#~ msgid "KBoard 게시판 포인트"
+#~ msgstr "KBoard 게시판 포인트"
+
+#~ msgid "KBoard 게시판의 활동 포인트를 관리합니다."
+#~ msgstr "KBoard 게시판의 활동 포인트를 관리합니다."
+
+#~ msgid "KBoard 댓글 포인트"
+#~ msgstr "KBoard 댓글 포인트"
+
+#~ msgid "KBoard 댓글 포인트를 관리합니다."
+#~ msgstr "KBoard 댓글 포인트를 관리합니다."
+
+#~ msgid "You do not have permission."
+#~ msgstr "권한이 없습니다."
+
+#~ msgid "복원파일의 데이터로 복구 되었습니다."
+#~ msgstr "복원파일의 데이터로 복구 되었습니다."
+
+#~ msgid "올바른 복원파일이 아닙니다."
+#~ msgstr "올바른 복원파일이 아닙니다."
+
+#~ msgid "파일 업로드에 실패 했습니다."
+#~ msgstr "파일 업로드에 실패 했습니다."
+
+#, php-format
+#~ msgid "&#91;Pending&#93; %s"
+#~ msgstr "&#91;승인대기&#93; %s"
+
+#, php-format
+#~ msgid "<p>&#91;Waiting for administrator Approval.&#93;</p>%s"
+#~ msgstr "<p>&#91;관리자의 승인을 기다리고 있습니다.&#93;</p>%s"
+
+#~ msgid "&#91;Pending&#93; Waiting for administrator Approval."
+#~ msgstr "&#91;승인대기&#93; 관리자의 승인을 기다리고 있습니다."
+
+#~ msgid "&#91;Waiting for administrator Approval.&#93;"
+#~ msgstr "&#91;관리자의 승인을 기다리고 있습니다.&#93;"
+
+#~ msgid "CAPTCHA is invalid."
+#~ msgstr "CAPTCHA가 올바르지 않습니다."
+
+#~ msgid "KBoard new document"
+#~ msgstr "KBoard 신규등록"
+
+#~ msgid "Go to Homepage"
+#~ msgstr "홈페이지로 이동"
+
+#~ msgid "Anonymous"
+#~ msgstr "익명"
+
+#~ msgid "No upload path. Please enter board ID and initialize."
+#~ msgstr "업로드 경로가 없습니다. 게시판 ID를 입력하고 초기화 해주세요."
+
+#~ msgid "Deleted increment points"
+#~ msgstr "글삭제 증가 포인트"
+
+#~ msgid "Deleted decrease points"
+#~ msgstr "글삭제 감소 포인트"
+
+#~ msgid "Published"
+#~ msgstr "발행됨"
+
+#~ msgid "Pending approval"
+#~ msgstr "승인 대기중"
+
+#~ msgid "Trash"
+#~ msgstr "휴지통"
+
+#~ msgid "No documents found."
+#~ msgstr "게시글이 없습니다."
+
+#~ msgid "Forum"
+#~ msgstr "게시판"
+
+#~ msgid "Title"
+#~ msgstr "제목"
+
+#~ msgid "Status"
+#~ msgstr "상태"
+
+#~ msgid "Restore"
+#~ msgstr "복구"
+
+#~ msgid "Delete Permanently"
+#~ msgstr "영구적으로 삭제하기"
+
+#~ msgid "Move to Trash"
+#~ msgstr "휴지통으로 이동"
+
+#~ msgid "Filter"
+#~ msgstr "필터"
+
+#~ msgid "The reply."
+#~ msgstr "댓글입니다."
+
+#~ msgid "Yes"
+#~ msgstr "예"
+
+#~ msgid "No"
+#~ msgstr "아니요"
+
+#~ msgid "Update"
+#~ msgstr "업데이트"
+
+#~ msgid "Please enter the title."
+#~ msgstr "제목을 입력해주세요."
+
+#~ msgid "Please enter the password."
+#~ msgstr "비밀번호를 입력해주세요."
+
+#, php-format
+#~ msgid "%s is not available."
+#~ msgstr "%s는 사용할 수 없습니다."
+
+#~ msgid "You have not enough points."
+#~ msgstr "포인트가 부족합니다."
+
+#~ msgid "Writing decrease points"
+#~ msgstr "글쓰기 감소 포인트"
+
+#~ msgid "An unexpected problem has occurred."
+#~ msgstr "예상하지 못한 문제가 발생했습니다."
+
+#~ msgid "Writing increase points"
+#~ msgstr "글쓰기 증가 포인트"
+
+#~ msgid "This page is restricted from external access."
+#~ msgstr "이 페이지는 외부에서의 접근을 제한하고 있습니다."
+
+#~ msgid "File does not exist."
+#~ msgstr "파일이 없습니다."
+
+#~ msgid "Attachment download decrease points"
+#~ msgstr "첨부파일 다운로드 감소 포인트"
+
+#~ msgid "Payment has been cancelled."
+#~ msgstr "결제가 취소되었습니다."
+
+#~ msgid "Point payment"
+#~ msgstr "포인트 결제"
+
+#~ msgid "Your point is not enough."
+#~ msgstr "포인트가 부족합니다."
+
+#~ msgid "Not enough points."
+#~ msgstr "포인트가 부족합니다."
+
+#~ msgid "Order information has been changed."
+#~ msgstr "주문정보가 변경되었습니다."
+
+#~ msgid "Cancel point payment"
+#~ msgstr "포인트 결제 취소"
+
+#~ msgid "Your order has been cancelled."
+#~ msgstr "주문이 취소되었습니다."
+
+#~ msgid "You have already voted."
+#~ msgstr "이미 투표했습니다."
+
+#~ msgid "Please Log in to continue."
+#~ msgstr "로그인 하셔야 사용할 수 있습니다."
+
+#, php-format
+#~ msgid "%s 파일이 올바르게 업로드되지 않았습니다."
+#~ msgstr "%s 파일이 올바르게 업로드되지 않았습니다."
+
+#, php-format
+#~ msgid "%s 파일은 업로드 가능한 파일 형식이 아닙니다."
+#~ msgstr "%s 파일은 업로드 가능한 파일 형식이 아닙니다."
+
+#, php-format
+#~ msgid "%s 파일의 용량이 너무 큽니다."
+#~ msgstr "%s 파일의 용량이 너무 큽니다."
+
+#, php-format
+#~ msgid "%s 파일 업로드 중 오류가 발생했습니다."
+#~ msgstr "%s 파일 업로드 중 오류가 발생했습니다."
+
+#~ msgid "No latestview found."
+#~ msgstr "최신글 뷰가 없습니다."
+
+#~ msgid "이름"
+#~ msgstr "이름"
+
+#~ msgid "스킨"
+#~ msgstr "스킨"
+
+#~ msgid "게시글 표시 수"
+#~ msgstr "게시글 표시 수"
+
+#~ msgid "정렬 순서"
+#~ msgstr "정렬 순서"
+
+#~ msgid "생성일"
+#~ msgstr "생성일"
+
+#~ msgid "Add rewards points"
+#~ msgstr "구매 적립"
+
+#~ msgid "Cancel rewards points"
+#~ msgstr "구매 적립 취소"
+
+#~ msgid "Go home"
+#~ msgstr "홈으로"
+
+#~ msgid "Go back"
+#~ msgstr "뒤로가기"
+
+#~ msgid "It is an invalid access."
+#~ msgstr "잘못된 접근입니다."
+
+#~ msgid "Integration feed"
+#~ msgstr "통합 피드"
+
+#~ msgid ""
+#~ "Unable to connect to the update server, Cosmosfarm account please connect "
+#~ "again."
+#~ msgstr ""
+#~ "업데이트 서버에 연결할 수 없습니다, 코스모스팜 계정에 다시 연결하세요."
+
+#~ msgid "No document."
+#~ msgstr "글이 없습니다."
+
+#~ msgid "Invalid URL address."
+#~ msgstr "잘못된 URL 주소입니다."
+
+#~ msgid "This post has been removed."
+#~ msgstr "이 게시글은 삭제되었습니다."
+
+#~ msgid "This post has been moved."
+#~ msgstr "이 게시글은 이동되었습니다."
+
+#~ msgid "This post can only be read by the owner."
+#~ msgstr "이 게시글은 본인만 읽을 수 있습니다."
+
+#~ msgid "Reading decrease points"
+#~ msgstr "글읽기 감소 포인트"
+
+#~ msgid "Please enter your password."
+#~ msgstr "비밀번호를 입력해주세요."
+
+#~ msgid "Options"
+#~ msgstr "옵션"
+
+#~ msgid "Tree Category"
+#~ msgstr "계층형 카테고리"
+
+#~ msgid "Captcha"
+#~ msgstr "캡차 (보안코드)"
+
+#~ msgid "Content"
+#~ msgstr "내용"
+
+#~ msgid "Photos"
+#~ msgstr "사진"
+
+#~ msgid "Thumbnail"
+#~ msgstr "썸네일"
+
+#~ msgid "Attachment"
+#~ msgstr "첨부파일"
+
+#~ msgid "WP Search"
+#~ msgstr "통합검색"
+
+#~ msgid "IP Address"
+#~ msgstr "IP 주소"
+
+#~ msgid "Text/Hidden"
+#~ msgstr "텍스트/숨김"
+
+#~ msgid "Select Box"
+#~ msgstr "셀렉트 박스"
+
+#~ msgid "Radio Button"
+#~ msgstr "라디오 버튼"
+
+#~ msgid "Checkbox"
+#~ msgstr "체크박스"
+
+#~ msgid "Textarea"
+#~ msgstr "텍스트 에어리어"
+
+#~ msgid "File"
+#~ msgstr "파일"
+
+#~ msgid "WP Editor"
+#~ msgstr "워드프레스 내장 에디터"
+
+#~ msgid "No forum found."
+#~ msgstr "게시판이 없습니다."
+
+#~ msgid "썸네일"
+#~ msgstr "썸네일"
+
+#~ msgid "게시판 이름"
+#~ msgstr "게시판 이름"
+
+#~ msgid "설치된 페이지"
+#~ msgstr "설치된 페이지"
+
+#~ msgid "읽기권한"
+#~ msgstr "읽기권한"
+
+#~ msgid "쓰기권한"
+#~ msgstr "쓰기권한"
+
+#~ msgid "댓글쓰기권한"
+#~ msgstr "댓글쓰기권한"
+
+#~ msgid "편집"
+#~ msgstr "편집"
+
+#~ msgid "페이지 보기"
+#~ msgstr "페이지 보기"
+
+#~ msgid "페이지 연결 없음"
+#~ msgstr "페이지 연결 없음"
+
+#, php-format
+#~ msgid "%s file does not exist."
+#~ msgstr "%s 파일이 없습니다."
+
+#~ msgid "제한없음"
+#~ msgstr "제한없음"
+
+#~ msgid "로그인 사용자"
+#~ msgstr "로그인 사용자"
+
+#~ msgid "선택된 관리자"
+#~ msgstr "선택된 관리자"
+
+#~ msgid "최고관리자"
+#~ msgstr "최고관리자"
+
+#~ msgid "본인의 댓글만 보기"
+#~ msgstr "본인의 댓글만 보기"
+
+#~ msgid "직접선택"
+#~ msgstr "직접선택"
+
+#~ msgid "First"
+#~ msgstr "처음"
+
+#~ msgid "Last"
+#~ msgstr "마지막"
+
+#~ msgid "KBoard : 게시판"
+#~ msgstr "KBoard : 게시판"
+
+#~ msgid "New Forum"
+#~ msgstr "게시판 생성"
+
+#~ msgid "대시보드"
+#~ msgstr "대시보드"
+
+#~ msgid "게시판 목록 및 관리"
+#~ msgstr "게시판 목록 및 관리"
+
+#~ msgid "게시판 생성"
+#~ msgstr "게시판 생성"
+
+#~ msgid "최신글 모아보기"
+#~ msgstr "최신글 모아보기"
+
+#~ msgid "최신글 모아보기 생성"
+#~ msgstr "최신글 모아보기 생성"
+
+#~ msgid "백업 및 복구"
+#~ msgstr "백업 및 복구"
+
+#~ msgid "업데이트"
+#~ msgstr "업데이트"
+
+#~ msgid "스토어"
+#~ msgstr "스토어"
+
+#~ msgid "전체 게시글"
+#~ msgstr "전체 게시글"
+
+#~ msgid "전체 댓글"
+#~ msgstr "전체 댓글"
+
+#, php-format
+#~ msgid "%s is required."
+#~ msgstr "%s은(는) 필수입니다."
+
+#~ msgid "Please enter the author."
+#~ msgstr "작성자를 입력해주세요."
+
+#~ msgid "Please enter the CAPTCHA."
+#~ msgstr "옆에 보이는 보안코드를 입력해주세요."
+
+#~ msgid "Please enter the name."
+#~ msgstr "이름을 입력해주세요."
+
+#~ msgid "Please enter the email."
+#~ msgstr "이메일을 입력해주세요."
+
+#~ msgid "Please wait."
+#~ msgstr "기다려주세요."
+
+#~ msgid "Newest"
+#~ msgstr "최신순"
+
+#~ msgid "Best"
+#~ msgstr "추천순"
+
+#~ msgid "Updated"
+#~ msgstr "업데이트순"
+
+#~ msgid "Viewed"
+#~ msgstr "조회순"
+
+#~ msgid "Did it help?"
+#~ msgstr "도움이 되었나요?"
+
+#~ msgid "Hashtag"
+#~ msgstr "해시태그"
+
+#~ msgid "Tag"
+#~ msgstr "태그"
+
+#~ msgid "Add a Tag"
+#~ msgstr "태그 추가"
+
+#~ msgid "Removing tag"
+#~ msgstr "태그 삭제"
+
+#~ msgid "Changes you made may not be saved."
+#~ msgstr "변경사항이 저장되지 않을 수 있습니다."
+
+#~ msgid "Address"
+#~ msgstr "주소"
+
+#~ msgid "Postcode"
+#~ msgstr "우편번호"
+
+#~ msgid "Mobile phone"
+#~ msgstr "휴대폰번호"
+
+#~ msgid "Phone"
+#~ msgstr "휴대폰번호"
+
+#~ msgid "Company name"
+#~ msgstr "회사명"
+
+#~ msgid "VAT number"
+#~ msgstr "사업자등록번호"
+
+#~ msgid "Bank account"
+#~ msgstr "은행계좌"
+
+#~ msgid "Name of deposit"
+#~ msgstr "입금자명"
+
+#~ msgid "Find"
+#~ msgstr "찾기"
+
+#~ msgid "Rate"
+#~ msgstr "등급"
+
+#~ msgid "Ratings"
+#~ msgstr "등급"
+
+#~ msgid "Question"
+#~ msgstr "질문"
+
+#~ msgid "Answer"
+#~ msgstr "답변"
+
+#~ msgid "Notify me of new comments via email"
+#~ msgstr "이메일로 새로운 댓글 알림 받기"
+
+#~ msgid "Ask Question"
+#~ msgstr "질문하기"
+
+#~ msgid "Categories"
+#~ msgstr "카테고리"
+
+#~ msgid "Pages"
+#~ msgstr "페이지"
+
+#~ msgid "All Products"
+#~ msgstr "전체상품"
+
+#~ msgid "Your Orders"
+#~ msgstr "주문조회"
+
+#~ msgid "Your Sales"
+#~ msgstr "판매조회"
+
+#~ msgid "My Orders"
+#~ msgstr "주문조회"
+
+#~ msgid "My Sales"
+#~ msgstr "판매조회"
+
+#~ msgid "New Product"
+#~ msgstr "상품등록"
+
+#~ msgid "Edit Product"
+#~ msgstr "상품수정"
+
+#~ msgid "Delete Product"
+#~ msgstr "상품삭제"
+
+#~ msgid "Seller"
+#~ msgstr "판매자"
+
+#~ msgid "Period"
+#~ msgstr "기간"
+
+#~ msgid "Period of use"
+#~ msgstr "사용기간"
+
+#~ msgid "Last updated"
+#~ msgstr "업데이트 날짜"
+
+#~ msgid "List price"
+#~ msgstr "정상가격"
+
+#~ msgid "Price"
+#~ msgstr "판매가격"
+
+#~ msgid "Total price"
+#~ msgstr "총 가격"
+
+#~ msgid "Amount"
+#~ msgstr "결제금액"
+
+#~ msgid "Quantity"
+#~ msgstr "수량"
+
+#~ msgid "Use points"
+#~ msgstr "포인트 사용"
+
+#~ msgid "My points"
+#~ msgstr "내 포인트"
+
+#~ msgid "Available points"
+#~ msgstr "사용 가능 포인트"
+
+#~ msgid "Apply points"
+#~ msgstr "포인트 사용"
+
+#~ msgid "Buy It Now"
+#~ msgstr "구매하기"
+
+#~ msgid "Sold Out"
+#~ msgstr "품절"
+
+#~ msgid "For free"
+#~ msgstr "무료"
+
+#, php-format
+#~ msgid "Pay %s"
+#~ msgstr "%s 결제"
+
+#~ msgid "Payment method"
+#~ msgstr "결제수단"
+
+#~ msgid "Credit card"
+#~ msgstr "신용카드"
+
+#~ msgid "Make a deposit"
+#~ msgstr "무통장입금"
+
+#~ msgid "Reward point"
+#~ msgstr "적립 포인트"
+
+#~ msgid "Download expiry"
+#~ msgstr "다운로드 기간"
+
+#~ msgid "Checkout"
+#~ msgstr "주문정보확인"
+
+#~ msgid "Applying cash receipts"
+#~ msgstr "현금영수증 신청"
+
+#~ msgid "Applying cash receipt"
+#~ msgstr "현금영수증 신청"
+
+#~ msgid "Cash receipt"
+#~ msgstr "현금영수증"
+
+#~ msgid "Privacy policy"
+#~ msgstr "개인 정보 정책"
+
+#~ msgid "I agree to the privacy policy."
+#~ msgstr "개인 정보 정책에 동의합니다."
+
+#~ msgid ""
+#~ "I confirm the terms of the transaction and agree to the payment process."
+#~ msgstr "거래조건을 확인했으며 결제진행에 동의합니다."
+
+#~ msgid "Today"
+#~ msgstr "오늘"
+
+#~ msgid "Yesterday"
+#~ msgstr "어제"
+
+#~ msgid "Last month"
+#~ msgstr "지난달"
+
+#~ msgid "Last 30 days"
+#~ msgstr "최근30일"
+
+#~ msgid "Disagree"
+#~ msgstr "반대"
+
+#~ msgid "Opinion"
+#~ msgstr "의견"
+
+#~ msgid "Comment"
+#~ msgstr "댓글"
+
+#~ msgid "Comments"
+#~ msgstr "댓글"
+
+#~ msgid "PayPal"
+#~ msgstr "페이팔"
+
+#~ msgid "Point"
+#~ msgstr "포인트"
+
+#~ msgid "Zip Code"
+#~ msgstr "우편번호"
+
+#~ msgid "This year"
+#~ msgstr "올해"
+
+#~ msgid "Last year"
+#~ msgstr "작년"
+
+#~ msgid "Period total"
+#~ msgstr "기간 합계"
+
+#~ msgid "Total revenue"
+#~ msgstr "전체 수익"
+
+#~ msgid "Terms of service"
+#~ msgstr "이용약관"
+
+#~ msgid "I agree to the terms of service."
+#~ msgstr "이용약관에 동의합니다."
+
+#~ msgid "KBoard Forum Settings"
+#~ msgstr "KBoard 게시판 관리"
+
+#~ msgid "Home"
+#~ msgstr "홈페이지"
+
+#~ msgid "Support"
+#~ msgstr "고객지원"
+
+#~ msgid "Blog"
+#~ msgstr "블로그"
+
+#~ msgid "KBoard : 백업 및 복구"
+#~ msgstr "KBoard : 백업 및 복구"
+
+#~ msgid "백업파일 다운로드"
+#~ msgstr "백업파일 다운로드"
+
+#~ msgid ""
+#~ "백업파일을 다운로드 받습니다. 파일은 xml 파일이며 복구하기를 통해 백업된 "
+#~ "상태로 되돌릴 수 있습니다."
+#~ msgstr ""
+#~ "백업파일을 다운로드 받습니다. 파일은 xml 파일이며 복구하기를 통해 백업된 "
+#~ "상태로 되돌릴 수 있습니다."
+
+#~ msgid "백업파일 선택"
+#~ msgstr "백업파일 선택"
+
+#~ msgid "복구하기"
+#~ msgstr "복구하기"
+
+#~ msgid ""
+#~ "xml 파일을 선택하고 복구하기 버튼을 누르세요. 지금까지의 데이터는 삭제되"
+#~ "고 복원파일 데이터를 입력합니다."
+#~ msgstr ""
+#~ "xml 파일을 선택하고 복구하기 버튼을 누르세요. 지금까지의 데이터는 삭제되"
+#~ "고 복원파일 데이터를 입력합니다."
+
+#~ msgid "Attachments"
+#~ msgstr "첨부 파일"
+
+#~ msgid ""
+#~ "<code>/wp-content/uploads/kboard_attached</code> 이 경로의 모든 파일을 FTP"
+#~ "를 사용해서 다운로드받아 옮겨주세요."
+#~ msgstr ""
+#~ "<code>/wp-content/uploads/kboard_attached</code> 이 경로의 모든 파일을 FTP"
+#~ "를 사용해서 다운로드받아 옮겨주세요."
+
+#~ msgid "KBoard : 전체 게시글"
+#~ msgstr "KBoard : 전체 게시글"
+
+#~ msgid "Search"
+#~ msgstr "검색"
+
+#~ msgid "KBoard : 대시보드"
+#~ msgstr "KBoard : 대시보드"
+
+#~ msgid "시스템 설정"
+#~ msgstr "시스템 설정"
+
+#~ msgid "커뮤니티로 이동"
+#~ msgstr "커뮤니티로 이동"
+
+#~ msgid "KBoard : 최신글 뷰"
+#~ msgstr "KBoard : 최신글 뷰"
+
+#~ msgid "KBoard : 최신글 뷰 관리"
+#~ msgstr "KBoard : 최신글 뷰 관리"
+
+#~ msgid "변경 사항 저장"
+#~ msgstr "변경 사항 저장"
+
+#~ msgid "KBoard : 게시판 목록"
+#~ msgstr "KBoard : 게시판 목록"
+
+#~ msgid "KBoard : 게시판 관리"
+#~ msgstr "KBoard : 게시판 관리"
+
+#~ msgid "기본설정"
+#~ msgstr "기본설정"
+
+#~ msgid "권한설정"
+#~ msgstr "권한설정"
+
+#~ msgid "입력필드 설정"
+#~ msgstr "입력필드 설정"
+
+#~ msgid "계층형 카테고리"
+#~ msgstr "계층형 카테고리"
+
+#~ msgid "고급설정"
+#~ msgstr "고급설정"
+
+#~ msgid "소셜댓글"
+#~ msgstr "소셜댓글"
+
+#~ msgid "포인트설정"
+#~ msgstr "포인트설정"
+
+#~ msgid "대량관리"
+#~ msgstr "대량관리"
+
+#~ msgid "확장설정"
+#~ msgstr "확장설정"
+
+#~ msgid "Remove"
+#~ msgstr "삭제"
+
+#~ msgid "Please enter only numbers"
+#~ msgstr "숫자만 입력해주세요"
+
+#~ msgid "Writing comment increase points"
+#~ msgstr "댓글쓰기 증가 포인트"
+
+#~ msgid "Writing comment decrease points"
+#~ msgstr "댓글쓰기 감소 포인트"
+
+#~ msgid "Deleted comment increment points"
+#~ msgstr "댓글삭제 증가 포인트"
+
+#~ msgid "Deleted comment decrease points"
+#~ msgstr "댓글삭제 감소 포인트"
+
+#~ msgid "Download"
+#~ msgstr "다운로드"
+
+#~ msgid "Upload"
+#~ msgstr "업로드"
+
+#~ msgid "KBoard : 스토어"
+#~ msgstr "KBoard : 스토어"
+
+#~ msgid "로그인"
+#~ msgstr "로그인"
+
+#~ msgid "KBoard : 업데이트"
+#~ msgstr "KBoard : 업데이트"
+
+#~ msgid "코스모스팜 대시보드 입니다."
+#~ msgstr "코스모스팜 대시보드 입니다."
+
+#~ msgid "최신버전 확인 및 운영관련 기능을 사용할 수 있습니다."
+#~ msgstr "최신버전 확인 및 운영관련 기능을 사용할 수 있습니다."
+
+#~ msgid "Events and News"
+#~ msgstr "이벤트 및 뉴스"
+
+#~ msgid "KBoard 버전"
+#~ msgstr "KBoard 버전"
+
+#~ msgid "등록된 상품이 없습니다."
+#~ msgstr "등록된 상품이 없습니다."
+
+#~ msgid "Like"
+#~ msgstr "좋아요"
+
+#~ msgid "Unlike"
+#~ msgstr "싫어요"
+
+#~ msgid "Reply"
+#~ msgstr "답글쓰기"
+
+#~ msgid "KBoard is the best community software available for WordPress"
+#~ msgstr "의미있는 워드프레스 게시판"
+
+#~ msgid "Total"
+#~ msgstr "전체"
+
+#~ msgid "Send"
+#~ msgstr "보내기"
+
+#~ msgid "Your message was sent successfully. Thanks."
+#~ msgstr "메시지가 성공적으로 전송되었습니다. 감사합니다."
+
+#~ msgid "이미지 선택하기"
+#~ msgstr "이미지 선택하기"
+
+#~ msgid "업로드"
+#~ msgstr "업로드"
+
+#~ msgid "선택된 이미지 삽입하기"
+#~ msgstr "선택된 이미지 삽입하기"
+
+#~ msgid "선택 삽입"
+#~ msgstr "선택 삽입"
+
+#~ msgid "전체선택"
+#~ msgstr "전체선택"
+
+#~ msgid "창닫기"
+#~ msgstr "창닫기"
+
+#~ msgid "선택됨"
+#~ msgstr "선택됨"
+
+#~ msgid "삽입"
+#~ msgstr "삽입"
+
+#~ msgid "삭제"
+#~ msgstr "삭제"
+
+#~ msgid "업로드된 이미지가 없습니다."
+#~ msgstr "업로드된 이미지가 없습니다."
+
+#~ msgid "업로드 버튼을 눌러 이미지 파일을 선택하면 이곳에 표시됩니다 :D"
+#~ msgstr "업로드 버튼을 눌러 이미지 파일을 선택하면 이곳에 표시됩니다 :D"
+
+#~ msgid "로딩중"
+#~ msgstr "로딩중"
+
+#~ msgid "선택한 이미지가 없습니다."
+#~ msgstr "선택한 이미지가 없습니다."
+
+#~ msgid "선택한 이미지를 본문에 삽입했습니다. 창을 닫을까요?"
+#~ msgstr "선택한 이미지를 본문에 삽입했습니다. 창을 닫을까요?"
+
+#~ msgid ""
+#~ "Network connection with the server is unstable. Please proceed to upload "
+#~ "again."
+#~ msgstr "서버와 네트워크 연결 불안정합니다. 다시 업로드를 시도해주세요."
+
+#~ msgid "이미지 파일만 업로드 가능합니다."
+#~ msgstr "이미지 파일만 업로드 가능합니다."
+
+#~ msgid "KBoard 미디어 추가"
+#~ msgstr "KBoard 미디어 추가"
+
+#~ msgid "Success!"
+#~ msgstr "성공!"
+
+#~ msgid "There was an error unzipping the file."
+#~ msgstr "파일을 압축 해제하는 중 오류가 발생했습니다."
+
+#~ msgid "설치된 게시판 플러그인 버전"
+#~ msgstr "설치된 게시판 플러그인 버전"
+
+#~ msgid "최신"
+#~ msgstr "최신"
+
+#~ msgid "변경사항"
+#~ msgstr "변경사항"
+
+#~ msgid "설치된 댓글 플러그인 버전"
+#~ msgstr "설치된 댓글 플러그인 버전"
+
+#~ msgid "Your Message"
+#~ msgstr "메시지"
+
+#~ msgid ""
+#~ "Download file is decompression failed, please check directory and file "
+#~ "permissions."
+#~ msgstr "다운로드 파일 압축 해제 실패, 디렉토리 및 파일 권한을 확인하십시오."
+
+#~ msgid "File copy failed, directory requires write permission."
+#~ msgstr "파일 복사 실패, 디렉토리에 쓰기 권한이 필요합니다."
+
+#~ msgid "Please enter the content."
+#~ msgstr "내용을 입력해주세요."
+
+#~ msgid "Free item"
+#~ msgstr "무료"
+
+#~ msgid "Ask a question"
+#~ msgstr "질문하기"
+
+#~ msgid "Your changes could not be saved."
+#~ msgstr "변경사항이 저장되지 않을 수 있습니다."
+
+#~ msgid "WordPress KBoard feed"
+#~ msgstr "워드프레스 KBoard 피드"
+
+#~ msgid "Unable to connect to Cosmosfarm server."
+#~ msgstr "코스모스팜 서버에 접속할 수 없습니다."
+
+#~ msgid "The CAPTCHA code is not valid. Please enter the CAPTCHA code."
+#~ msgstr "보안코드가 올바르지 않습니다. 보안 코드를 입력해주세요."
+
+#~ msgid "관리 권한이 없습니다."
+#~ msgstr "관리 권한이 없습니다."
+
+#~ msgid "게시물 표시"
+#~ msgstr "게시물 표시"
+
+#~ msgid "생성일자"
+#~ msgstr "생성일자"
+
+#~ msgid "답글입니다."
+#~ msgstr "답글입니다."
+
+#~ msgid "게시판"
+#~ msgstr "게시판"
+
+#~ msgid "제목/내용"
+#~ msgstr "제목/내용"
+
+#~ msgid "작성자"
+#~ msgstr "작성자"
+
+#~ msgid "조회수"
+#~ msgstr "조회수"
+
+#~ msgid "비밀글"
+#~ msgstr "비밀글"
+
+#~ msgid "공지사항"
+#~ msgstr "공지사항"
+
+#~ msgid "작성일"
+#~ msgstr "작성일"
+
+#~ msgid "게시판 변경"
+#~ msgstr "게시판 변경"
+
+#~ msgid "Open"
+#~ msgstr "페이지 열기"
+
+#~ msgid "예"
+#~ msgstr "예"
+
+#~ msgid "아니오"
+#~ msgstr "아니오"
+
+#~ msgid "다음 페이지에서 게시판과 댓글 플러그인 모두를 업데이트해주세요."
+#~ msgstr "다음 페이지에서 게시판과 댓글 플러그인 모두를 업데이트해주세요."
+
+#~ msgid "KBoard 게시판 설치도구 플러그인을 먼저 설치해주세요."
+#~ msgstr "KBoard 게시판 설치도구 플러그인을 먼저 설치해주세요."
+
+#~ msgid "새창열기"
+#~ msgstr "새창열기"
+
+#~ msgid "검색"
+#~ msgstr "검색"
+
+#~ msgid ""
+#~ "<code>/wp-content/uploads/kboard_attached</code> 경로의 모든 파일을 FTP를 "
+#~ "사용해서 다운로드받아 옮겨주세요."
+#~ msgstr ""
+#~ "<code>/wp-content/uploads/kboard_attached</code> 경로의 모든 파일을 FTP를 "
+#~ "사용해서 다운로드받아 옮겨주세요."
+
+#~ msgid ""
+#~ "/wp-content/uploads/kboard_attached 경로의 모든 파일을 FTP로 다운로드받아 "
+#~ "옮겨주세요."
+#~ msgstr ""
+#~ "/wp-content/uploads/kboard_attached 경로의 모든 파일을 FTP로 다운로드받아 "
+#~ "옮겨주세요."
+
+#~ msgid "게시글이 없습니다."
+#~ msgstr "게시글이 없습니다."
+
+#~ msgid "최신글 뷰가 없습니다."
+#~ msgstr "최신글 뷰가 없습니다."
+
+#~ msgid "게시판이 없습니다."
+#~ msgstr "게시판이 없습니다."
+
+#~ msgid "Vote"
+#~ msgstr "추천"
+
+#~ msgid "홈페이지"
+#~ msgstr "홈페이지"
+
+#~ msgid "커뮤니티"
+#~ msgstr "커뮤니티"
+
+#~ msgid "고객지원"
+#~ msgstr "고객지원"
+
+#~ msgid "블로그"
+#~ msgstr "블로그"
+
+#~ msgid "다음"
+#~ msgstr "다음"
+
+#~ msgid "이전"
+#~ msgstr "이전"
+
+#~ msgid "WordPress"
+#~ msgstr "워드프레스"
+
+#~ msgid "No backup privilege."
+#~ msgstr "백업 권한이 없습니다."
+
+#, fuzzy
+#~ msgid "No document UID."
+#~ msgstr "글이 없습니다."
+
+#, fuzzy
+#~ msgid "No UID of comments."
+#~ msgstr "글이 없습니다."
+
+#, fuzzy
+#~ msgid "Total Reply"
+#~ msgstr "답글쓰기"
+
+#, fuzzy
+#~ msgid "It is a comment does not exist."
+#~ msgstr "게시판 아이디가 없습니다."
+
+#, fuzzy
+#~ msgid "Password confirmation"
+#~ msgstr "비밀번호 확인"
+
+#~ msgid "Language"
+#~ msgstr "언어"
+
+#~ msgid "The Best of WordPress Board"
+#~ msgstr "의미있는 워드프레스 게시판"
+
+#~ msgid "Title and content searchable"
+#~ msgstr "제목과 내용 검색허용"
+
+#~ msgid "Back to top"
+#~ msgstr "뒤로가기"
+
+#~ msgid "It is the wrong approach."
+#~ msgstr "잘못된 접근입니다."
+
+#~ msgid "You will need to login."
+#~ msgstr "로그인 하셔야 사용할 수 있습니다."
+
+#~ msgid "Update the server connection fails, please reconnect the Cosmosfarm."
+#~ msgstr "업데이트 서버 연결 실패, 코스모스팜 계정을 다시 연결해 주세요."
+
+#~ msgid ""
+#~ "Failure to decompress the file, check the permissions of directories and "
+#~ "files."
+#~ msgstr "파일 압축 해제 실패, 디렉토리 및 파일의 권한을 확인하세요."
+
+#~ msgid "File copy failed"
+#~ msgstr "파일 복사 실패"
+
+#~ msgid "Must have write permissions in the directory."
+#~ msgstr "디렉토리에 쓰기 권한이 있어야 합니다."

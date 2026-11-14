@@ -1,0 +1,232 @@
+<?php
+/*
+Plugin Name: 코스모스팜 회원관리 회원가입 메인
+Plugin URI: https://www.cosmosfarm.com/
+Description: 코스모스팜 회원관리 회원가입 메인
+Version: 1.0
+Author: 코스모스팜 - Cosmosfarm
+Author URI: https://www.cosmosfarm.com/
+*/
+
+define('COSMOSFARM_PSCORE_DIR_PATH', dirname(__FILE__));
+define('COSMOSFARM_PSCORE_URL', plugins_url('', __FILE__));
+
+add_action('plugins_loaded', 'cosmosfarm_members_registration_main_plugins_loaded');
+function cosmosfarm_members_registration_main_plugins_loaded(){
+	// 언어 파일 추가
+	load_plugin_textdomain('cosmosfarm-members-registration-main', false, dirname(plugin_basename(__FILE__)) . '/languages');
+}
+
+/**
+ * Resolve the Cosmosfarm login menu URL through the current Polylang language.
+ * Cosmosfarm stores one global login page ID and does not translate that ID
+ * before it builds its dynamic navigation item.
+ */
+add_filter('cosmosfarm_members_menu_items', 'pscore_cosmosfarm_multilingual_menu_items', 20, 3);
+function pscore_cosmosfarm_multilingual_menu_items($menu_items, $menu = null, $args = null){
+	if(is_user_logged_in() || empty($menu_items['login']) || !function_exists('get_cosmosfarm_members_option')){
+		return $menu_items;
+	}
+
+	$option = get_cosmosfarm_members_option();
+	$login_page_id = isset($option->login_page_id) ? intval($option->login_page_id) : 0;
+
+	if($login_page_id && function_exists('pll_current_language') && function_exists('pll_get_post')){
+		$language = pll_current_language('slug');
+		$translated_page_id = $language ? intval(pll_get_post($login_page_id, $language)) : 0;
+
+		if($translated_page_id){
+			$login_page_id = $translated_page_id;
+		}
+	}
+
+	if($login_page_id){
+		$login_url = get_permalink($login_page_id);
+		if($login_url){
+			$menu_items['login']['url'] = $login_url;
+		}
+	}
+
+	return $menu_items;
+}
+
+add_shortcode('cosmosfarm_members_registration_main', 'cosmosfarm_members_registration_main');
+function cosmosfarm_members_registration_main($atts){
+	$option = get_cosmosfarm_members_option();
+	$html = '';
+
+	ob_start();
+	include COSMOSFARM_PSCORE_DIR_PATH . "/template/layout.php";
+	$html = ob_get_clean();
+	
+	return $html;
+}
+
+// 회원가입 레이아웃을 편집한다.
+add_filter('wpmem_register_form', 'pscode_register_form_filter', 10, 4);
+function pscode_register_form_filter($form, $toggle, $rows, $hidden){
+	global $post;
+	
+	if($toggle == 'new'){
+		$username = isset($_POST['username']) ? sanitize_text_field($_POST['username']) : '';
+		$first_name = isset($_POST['first_name']) ? sanitize_text_field($_POST['first_name']) : '';
+		$display_name = isset($_POST['display_name']) ? sanitize_text_field($_POST['display_name']) : '';
+		$user_email = isset($_POST['user_email']) ? sanitize_text_field($_POST['user_email']) : '';
+		$newsletter = isset($_POST['newsletter']) ? sanitize_text_field($_POST['newsletter']) : '';
+		$billing_phone = isset($_POST['billing_phone']) ? sanitize_text_field($_POST['billing_phone']) : '';
+
+		$member_sex = isset($_POST['member_sex']) ? sanitize_text_field($_POST['member_sex']) : '';
+		$member_job = isset($_POST['member_job']) ? sanitize_text_field($_POST['member_job']) : '';
+		$member_school = isset($_POST['member_school']) ? sanitize_text_field($_POST['member_school']) : '';
+		$birthday1 = isset($_POST['birthday1']) ? sanitize_text_field($_POST['birthday1']) : '';
+		$member_student_level_chk = isset($_POST['member_student_level_chk']) ? $_POST['member_student_level_chk'] : array();
+		$member_day = isset($_POST['member_day']) ? $_POST['member_day'] : array();
+		$member_lesson_start = isset($_POST['member_lesson_start']) ? sanitize_text_field($_POST['member_lesson_start']) : '';
+		$member_lesson_end = isset($_POST['member_lesson_end']) ? sanitize_text_field($_POST['member_lesson_end']) : '';
+		$member_lesson_consultation = isset($_POST['member_lesson_consultation']) ? sanitize_text_field($_POST['member_lesson_consultation']) : '';
+		$region_name1 = isset($_POST['region_name1']) ? sanitize_text_field($_POST['region_name1']) : '';
+		$region_name2 = isset($_POST['region_name2']) ? sanitize_text_field($_POST['region_name2']) : '';
+		$region_name3 = isset($_POST['region_name3']) ? sanitize_text_field($_POST['region_name3']) : '';
+		$region_name4 = isset($_POST['region_name4']) ? sanitize_text_field($_POST['region_name4']) : '';
+		
+		$member_teacher_student_sex = isset($_POST['member_teacher_student_sex']) ? sanitize_text_field($_POST['member_teacher_student_sex']) : '';
+		$member_teacher_student_level = isset($_POST['member_teacher_student_level']) ? sanitize_text_field($_POST['member_teacher_student_level']) : '';
+		$member_teacher_student_age = isset($_POST['member_teacher_student_age']) ? sanitize_text_field($_POST['member_teacher_student_age']) : '';
+		$member_teacher_period = isset($_POST['member_teacher_period']) ? ($_POST['member_teacher_period']) : array();
+		$member_nation = isset($_POST['member_nation']) ? sanitize_text_field($_POST['member_nation']) : '';
+		$member_teacher_motive = isset($_POST['member_teacher_motive']) ? sanitize_text_field($_POST['member_teacher_motive']) : '';
+		
+		$member_student_level_english = isset($_POST['member_student_level_english']) ? sanitize_text_field($_POST['member_student_level_english']) : '';
+		$member_student_level_conversation = isset($_POST['member_student_level_conversation']) ? sanitize_text_field($_POST['member_student_level_conversation']) : '';
+		$member_student_level_grammar = isset($_POST['member_student_level_grammar']) ? sanitize_text_field($_POST['member_student_level_grammar']) : '';
+		$member_student_level_reading = isset($_POST['member_student_level_reading']) ? sanitize_text_field($_POST['member_student_level_reading']) : '';
+		$member_student_level_writing = isset($_POST['member_student_level_writing']) ? sanitize_text_field($_POST['member_student_level_writing']) : '';
+		$member_student_level_toeic = isset($_POST['member_student_level_toeic']) ? sanitize_text_field($_POST['member_student_level_toeic']) : '';
+		$member_student_level_toefl = isset($_POST['member_student_level_toefl']) ? sanitize_text_field($_POST['member_student_level_toefl']) : '';
+		$member_student_level_science = isset($_POST['member_student_level_science']) ? sanitize_text_field($_POST['member_student_level_science']) : '';
+		$member_student_level_discuss = isset($_POST['member_student_level_discuss']) ? sanitize_text_field($_POST['member_student_level_discuss']) : '';
+		$member_student_level_computer = isset($_POST['member_student_level_computer']) ? sanitize_text_field($_POST['member_student_level_computer']) : '';
+		$member_student_level_math = isset($_POST['member_student_level_math']) ? sanitize_text_field($_POST['member_student_level_math']) : '';
+		$member_student_level_korean = isset($_POST['member_student_level_korean']) ? sanitize_text_field($_POST['member_student_level_korean']) : '';
+		$member_student_level_chinese = isset($_POST['member_student_level_chinese']) ? sanitize_text_field($_POST['member_student_level_chinese']) : '';
+		$member_student_level_etc = isset($_POST['member_student_level_etc']) ? sanitize_text_field($_POST['member_student_level_etc']) : '';
+		
+		$member_student_place = isset($_POST['member_student_place']) ? sanitize_text_field($_POST['member_student_place']) : '';
+		$member_student_period = isset($_POST['member_student_period']) ? ($_POST['member_student_period']) : array();
+		$member_student_teacher_nation = isset($_POST['member_student_teacher_nation']) ? sanitize_text_field($_POST['member_student_teacher_nation']) : '';
+		$member_student_teacher_age = isset($_POST['member_student_teacher_age']) ? sanitize_text_field($_POST['member_student_teacher_age']) : '';
+		$member_student_teacher_sex = isset($_POST['member_student_teacher_sex']) ? sanitize_text_field($_POST['member_student_teacher_sex']) : '';
+		
+		$user_type = isset($_POST['user_type']) ? sanitize_text_field($_POST['user_type']) : 'teacher';
+
+		$form = '';
+		
+		$option = get_cosmosfarm_members_option();
+		$redirect_to = isset($_REQUEST['redirect_to']) ? $_REQUEST['redirect_to'] : '';
+		
+		if(!$redirect_to && $post->ID == $option->login_page_id){
+			$redirect_to = home_url();
+		}
+		else if(!$redirect_to){
+			$redirect_to = get_permalink();
+		}
+		
+		$redirect_to = apply_filters('cosmosfarm_members_login_redirect_to', $redirect_to);
+		
+		ob_start();
+		include COSMOSFARM_PSCORE_DIR_PATH . "/template/layout.php";
+		$form = ob_get_clean();
+	}
+	else if($toggle == 'edit'){
+		$user = wp_get_current_user();
+		
+		$member_student_level_chk = explode('|', $user->member_student_level_chk);
+		$member_day = explode('|', $user->member_day);
+		$member_teacher_period = explode('|', $user->member_teacher_period);
+		$member_student_period = explode('|', $user->member_student_period);
+		
+		ob_start();
+		include COSMOSFARM_PSCORE_DIR_PATH . "/template/user-edit-layout.php";
+		$form = ob_get_clean();
+	}
+	
+	return $form;
+}
+
+/**
+ * 회원가입 후 페이지 이동
+ */
+add_action('wpmem_register_redirect', 'my_reg_redirect', 10, 1);
+function my_reg_redirect($fields){
+	wp_redirect(site_url('?page_id=437'));
+	exit;
+}
+
+/**
+ * 회원가입 완료 페이지는 로그아웃된 사용자만 볼 수 있다. (로그인 사용자는 홈으로)
+ */
+add_filter('the_content', 'pscore_added_page_content');
+function pscore_added_page_content($content){
+	global $post;
+	if($post instanceof WP_Post && ($post->ID == '437' || $post->ID == '337' || $post->ID == '374')){ // 회원가입 완료, 회원가입 화면
+		// Do not redirect Avada's authenticated live-builder preview. The
+		// preview uses the current page inside an iframe and must be allowed to
+		// render the login page even though the editor is logged in.
+		$is_fusion_builder = isset($_GET['fb-edit']) || isset($_GET['builder']) || isset($_GET['builder_id']);
+
+		if(is_user_logged_in() && !$is_fusion_builder){
+			?>
+			<script>
+			window.location.href = '<?php echo esc_url(home_url('/'))?>';
+			</script>
+			<?php
+			return '';
+		}
+	}
+	return $content;
+}
+
+/**
+ * 회원가입시 사용자 역할 지정
+ */
+add_filter('pre_option_default_role', 'pscore_default_registration_role');
+function pscore_default_registration_role($default_role){
+	
+	if(isset($_POST['user_type']) &&  in_array($_POST['user_type'], array('teacher', 'student', 'normal'))){
+		$default_role = $_POST['user_type'];
+	}
+	
+	return $default_role;
+}
+
+/**
+ * 탈퇴 버튼(메뉴)를 누르면 동작
+ */
+add_action('wp_footer', 'pscore_footer');
+function pscore_footer(){
+	global $post;
+	?>
+	<script>
+	jQuery(document).ready(function(){
+		jQuery('.menu-item-342 a').click(function(){
+			if(confirm('모든 정보가 삭제됩니다. 계속할까요?')){
+				return true;
+			}
+			return false;
+		});
+	});
+	</script>
+	<?php
+	/*
+	if($post->ID == '134' && !is_user_logged_in()){ // 과외신청하기 페이지에서 비로그인일 경우 로그인창 표시
+		?>
+		<a href="#" id="absolute-login-modal" target="_self" data-toggle="modal" data-target=".login"></a>
+		<script>
+		jQuery(document).ready(function(){
+			jQuery('#absolute-login-modal').trigger( "click" );
+		});
+		</script>
+		<?php
+	}
+	*/
+}

@@ -3,7 +3,7 @@
 Plugin Name: 코스모스팜 회원관리 회원가입 메인
 Plugin URI: https://www.cosmosfarm.com/
 Description: 코스모스팜 회원관리 회원가입 메인
-Version: 1.0
+Version: 1.1.0
 Author: 코스모스팜 - Cosmosfarm
 Author URI: https://www.cosmosfarm.com/
 */
@@ -22,29 +22,62 @@ function cosmosfarm_members_registration_main_plugins_loaded(){
  * Cosmosfarm stores one global login page ID and does not translate that ID
  * before it builds its dynamic navigation item.
  */
-add_filter('cosmosfarm_members_menu_items', 'pscore_cosmosfarm_multilingual_menu_items', 20, 3);
+add_filter('login_url', 'pscore_cosmosfarm_polylang_login_url', 99, 3);
+function pscore_cosmosfarm_polylang_login_url($login_url, $redirect = '', $force_reauth = false){
+	if(is_admin() || !function_exists('get_cosmosfarm_members_option')){
+		return $login_url;
+	}
+
+	$resolved_url = pscore_cosmosfarm_get_current_login_url();
+	if(!$resolved_url){
+		return $login_url;
+	}
+
+	if($redirect){
+		$resolved_url = add_query_arg('redirect_to', $redirect, $resolved_url);
+	}
+	if($force_reauth){
+		$resolved_url = add_query_arg('reauth', '1', $resolved_url);
+	}
+
+	return $resolved_url;
+}
+
+function pscore_cosmosfarm_get_current_login_url(){
+	$option = get_cosmosfarm_members_option();
+	$configured_id = isset($option->login_page_id) ? intval($option->login_page_id) : 0;
+	$language = function_exists('pll_current_language') ? pll_current_language('slug') : '';
+	$candidate_ids = array_filter(array($configured_id, 374, 4649));
+
+	foreach(array_unique($candidate_ids) as $candidate_id){
+		$page_id = $candidate_id;
+		if($language && function_exists('pll_get_post')){
+			$translated_id = intval(pll_get_post($candidate_id, $language));
+			if($translated_id){
+				$page_id = $translated_id;
+			}
+		}
+
+		if(get_post_status($page_id) === 'publish'){
+			$url = get_permalink($page_id);
+			if($url && $url !== '#'){
+				return $url;
+			}
+		}
+	}
+
+	return '';
+}
+
+add_filter('cosmosfarm_members_menu_items', 'pscore_cosmosfarm_multilingual_menu_items', PHP_INT_MAX, 3);
 function pscore_cosmosfarm_multilingual_menu_items($menu_items, $menu = null, $args = null){
 	if(is_user_logged_in() || empty($menu_items['login']) || !function_exists('get_cosmosfarm_members_option')){
 		return $menu_items;
 	}
 
-	$option = get_cosmosfarm_members_option();
-	$login_page_id = isset($option->login_page_id) ? intval($option->login_page_id) : 0;
-
-	if($login_page_id && function_exists('pll_current_language') && function_exists('pll_get_post')){
-		$language = pll_current_language('slug');
-		$translated_page_id = $language ? intval(pll_get_post($login_page_id, $language)) : 0;
-
-		if($translated_page_id){
-			$login_page_id = $translated_page_id;
-		}
-	}
-
-	if($login_page_id){
-		$login_url = get_permalink($login_page_id);
-		if($login_url){
-			$menu_items['login']['url'] = $login_url;
-		}
+	$login_url = pscore_cosmosfarm_get_current_login_url();
+	if($login_url){
+		$menu_items['login']['url'] = $login_url;
 	}
 
 	return $menu_items;

@@ -2,7 +2,7 @@
 if(!defined('ABSPATH')) exit;
 
 if(!defined('KBOARD_PSCORE_CLASS_VERSION')){
-	define('KBOARD_PSCORE_CLASS_VERSION', '1.0');
+	define('KBOARD_PSCORE_CLASS_VERSION', '2.0.0');
 }
 
 // 언어 파일 추가

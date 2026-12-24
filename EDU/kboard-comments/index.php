@@ -2,8 +2,8 @@
 /*
 Plugin Name: KBoard Comments
 Plugin URI: https://github.com/priska96/pscore/tree/master/EDU/kboard-comments
-Description: Comment system for KBoard maintained for PSCORE, originally by Cosmosfarm.
-Version: 5.6
+Description: PSCORE-maintained fork of Cosmosfarm KBoard Comments 5.6. Original source: https://www.cosmosfarm.com/products/kboard
+Version: 6.0.0
 Author: Priska by PSCORE (orig. Cosmosfarm)
 Author URI: https://github.com/priska96
 */
@@ -12,7 +12,7 @@ if(!defined('ABSPATH')) exit;
 if(!function_exists('is_plugin_active') || !function_exists('is_plugin_active_for_network')) require_once(ABSPATH . '/wp-admin/includes/plugin.php');
 if(is_plugin_active('kboard/index.php') || is_plugin_active_for_network('kboard/index.php')){
 
-define('KBOARD_COMMNETS_VERSION', '5.6');
+define('KBOARD_COMMNETS_VERSION', '6.0.0');
 define('KBOARD_COMMENTS_PAGE_TITLE', 'KBoard : 댓글');
 define('KBOARD_COMMENTS_DIR_PATH', dirname(__FILE__));
 define('KBOARD_COMMENTS_URL_PATH', plugins_url('', __FILE__));

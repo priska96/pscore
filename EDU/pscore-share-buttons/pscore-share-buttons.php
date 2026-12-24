@@ -3,7 +3,7 @@
  * Plugin Name: PSCORE Share Buttons
  * Plugin URI: https://github.com/priska96/pscore/tree/master/EDU/pscore-share-buttons
  * Description: Secure social sharing buttons for PSCORE and KBoard content.
- * Version: 1.0.0
+ * Version: 2.0.0
  * Requires at least: 6.0
  * Requires PHP: 8.1
  * Author: Priska by PSCORE
@@ -14,7 +14,7 @@
 defined( 'ABSPATH' ) || exit;
 
 final class PSCORE_Share_Buttons {
-	private const VERSION = '1.0.0';
+	private const VERSION = '2.0.0';
 	private const OPTION_KEY = 'pscore_share_buttons_settings';
 	private const SHORTCODE = 'pscore_share_buttons';
 	private const KAKAO_SDK_HANDLE = 'pscore-share-buttons-kakao-sdk';

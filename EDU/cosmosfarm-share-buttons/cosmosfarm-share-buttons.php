@@ -2,15 +2,15 @@
 /*
 Plugin Name: PSCORE Social Share Buttons
 Plugin URI: https://github.com/priska96/pscore/tree/master/EDU/cosmosfarm-share-buttons
-Description: Social sharing buttons maintained for PSCORE, originally by Cosmosfarm.
-Version: 1.9
+Description: PSCORE-maintained fork of Cosmosfarm Social Share Buttons 1.9. Original source: https://www.cosmosfarm.com/
+Version: 2.0.0
 Author: Priska by PSCORE (orig. Cosmosfarm)
 Author URI: https://github.com/priska96
 */
 
 if(!defined('ABSPATH')) exit;
 
-define('COSMOSFARM_SHARE_BUTTONS_VERSION', '1.9');
+define('COSMOSFARM_SHARE_BUTTONS_VERSION', '2.0.0');
 define('COSMOSFARM_SHARE_BUTTONS_DIR_PATH', dirname(__FILE__));
 define('COSMOSFARM_SHARE_BUTTONS_URL', plugins_url('', __FILE__));
 

@@ -2,7 +2,7 @@
 if(!defined('ABSPATH')) exit;
 
 if(!defined('KBOARD_FIRST_REAL_ESTATE_VERSION')){
-	define('KBOARD_FIRST_REAL_ESTATE_VERSION', '2.0.0');
+	define('KBOARD_FIRST_REAL_ESTATE_VERSION', '3.0.0');
 }
 
 load_plugin_textdomain('kboard-first-real-estate', false, dirname(plugin_basename(__FILE__)) . '/languages');

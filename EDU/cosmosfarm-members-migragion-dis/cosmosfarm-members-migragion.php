@@ -2,8 +2,8 @@
 /*
 Plugin Name: PSCORE Member Data Management
 Plugin URI: https://github.com/priska96/pscore/tree/master/EDU/cosmosfarm-members-migragion-dis
-Description: PSCORE member-data management tools, originally based on Cosmosfarm.
-Version: 1.1.0
+Description: PSCORE-maintained fork of the Cosmosfarm member migration tools 1.1.0.
+Version: 2.0.0
 Requires PHP: 7.4
 Author: Priska by PSCORE (orig. Cosmosfarm)
 Author URI: https://github.com/priska96
@@ -11,7 +11,7 @@ Author URI: https://github.com/priska96
 
 defined('ABSPATH') || exit;
 
-define('COSMOSFARM_MEMBERS_MIGRATION_VERSION', '1.1.0');
+define('COSMOSFARM_MEMBERS_MIGRATION_VERSION', '2.0.0');
 define('COSMOSFARM_MEMBERS_MIGRATION_DIR_PATH', __DIR__);
 define('COSMOSFARM_MEMBERS_MIGRATION_URL_PATH', plugins_url('', __FILE__));
 

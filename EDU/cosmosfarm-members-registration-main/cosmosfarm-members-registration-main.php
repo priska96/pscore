@@ -2,8 +2,8 @@
 /*
 Plugin Name: PSCORE Member Registration
 Plugin URI: https://github.com/priska96/pscore/tree/master/EDU/cosmosfarm-members-registration-main
-Description: PSCORE registration layouts for Cosmosfarm Members.
-Version: 1.1.0
+Description: PSCORE-maintained fork of the Cosmosfarm registration plugin 1.1.0.
+Version: 2.0.0
 Author: Priska by PSCORE (orig. Cosmosfarm)
 Author URI: https://github.com/priska96
 */

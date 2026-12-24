@@ -2,8 +2,8 @@
 /*
 Plugin Name: PSCORE Technical Support
 Plugin URI: https://github.com/priska96/pscore/tree/master/EDU/cosmosfarm-pscore
-Description: PSCORE membership, navigation and matching support, originally based on Cosmosfarm.
-Version: 1.0
+Description: PSCORE-maintained fork of the original PSCORE technical-support plugin 1.0, based on Cosmosfarm.
+Version: 2.0.0
 Author: Priska by PSCORE (orig. Cosmosfarm)
 Author URI: https://github.com/priska96
 */

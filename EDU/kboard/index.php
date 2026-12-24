@@ -2,15 +2,15 @@
 /*
 Plugin Name: KBoard Boards
 Plugin URI: https://github.com/priska96/pscore/tree/master/EDU/kboard
-Description: WordPress bulletin-board plugin maintained for PSCORE, originally by Cosmosfarm.
-Version: 6.7
+Description: PSCORE-maintained fork of Cosmosfarm KBoard 6.7. Original source: https://www.cosmosfarm.com/products/kboard
+Version: 7.0.0
 Author: Priska by PSCORE (orig. Cosmosfarm)
 Author URI: https://github.com/priska96
 */
 
 if(!defined('ABSPATH')) exit;
 
-define('KBOARD_VERSION', '6.7');
+define('KBOARD_VERSION', '7.0.0');
 define('KBOARD_PAGE_TITLE', 'KBoard : 게시판');
 define('KBOARD_WORDPRESS_ROOT', substr(ABSPATH, 0, -1));
 define('KBOARD_WORDPRESS_APP_ID', '083d136637c09572c3039778d8667b27');

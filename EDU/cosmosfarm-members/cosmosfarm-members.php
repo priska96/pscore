@@ -2,15 +2,15 @@
 /*
 Plugin Name: Cosmosfarm Members
 Plugin URI: https://github.com/priska96/pscore/tree/master/EDU/cosmosfarm-members
-Description: Membership forms and member management maintained for PSCORE, originally by Cosmosfarm.
-Version: 2.9
+Description: PSCORE-maintained fork of Cosmosfarm Members 2.9. Original source: https://www.cosmosfarm.com/wpstore/product/cosmosfarm-members
+Version: 3.0.0
 Author: Priska by PSCORE (orig. Cosmosfarm)
 Author URI: https://github.com/priska96
 */
 
 if(!defined('ABSPATH')) exit;
 
-define('COSMOSFARM_MEMBERS_VERSION', '2.9');
+define('COSMOSFARM_MEMBERS_VERSION', '3.0.0');
 define('COSMOSFARM_MEMBERS_DIR_PATH', dirname(__FILE__));
 define('COSMOSFARM_MEMBERS_URL', plugins_url('', __FILE__));
 

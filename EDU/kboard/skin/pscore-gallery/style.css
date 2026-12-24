@@ -98,6 +98,21 @@ a.kboard-ocean-gallery-button-small,
 #kboard-ocean-gallery-editor .kboard-control .left { position: static; float: left; }
 #kboard-ocean-gallery-editor .kboard-control .right { position: static; float: right; width: 50%; text-align: right; }
 
+#kboard-ocean-gallery-editor .kboard-attr-row{display:grid !important;grid-template-columns:140px minmax(0,1fr);align-items:stretch;gap:0 12px;box-sizing:border-box}
+#kboard-ocean-gallery-editor .kboard-attr-row .attr-name{grid-column:1;position:static !important;float:none !important;width:140px !important;max-width:140px !important;min-height:100%;padding:0 12px !important;box-sizing:border-box;display:flex !important;align-items:center;font-weight:400}
+#kboard-ocean-gallery-editor .kboard-attr-row .attr-value{grid-column:2;min-width:0;margin:0 !important;padding:0 12px 0 0 !important;box-sizing:border-box;display:flex;align-items:center}
+#kboard-ocean-gallery-editor .kboard-attr-title input{width:100% !important;height:40px;box-sizing:border-box}
+#kboard-ocean-gallery-editor .kboard-content,#kboard-ocean-gallery-editor .note-editor{width:100% !important;max-width:100% !important;display:block}
+#kboard-ocean-gallery-editor{container-type:inline-size}
+
+@container (max-width:600px){
+	#kboard-ocean-gallery-editor .kboard-attr-row{grid-template-columns:minmax(0,1fr) !important;gap:6px !important}
+	#kboard-ocean-gallery-editor .kboard-attr-row .attr-name{grid-column:1 !important;width:100% !important;max-width:100% !important;min-height:0 !important;padding:10px 12px !important;position:static !important}
+	#kboard-ocean-gallery-editor .kboard-attr-row .attr-value{grid-column:1 !important;width:100% !important;padding:0 !important}
+	#kboard-ocean-gallery-editor .kboard-control,#kboard-ocean-gallery-editor .kboard-control .left,#kboard-ocean-gallery-editor .kboard-control .right{display:block !important;float:none !important;width:100% !important}
+	#kboard-ocean-gallery-editor .kboard-control a,#kboard-ocean-gallery-editor .kboard-control button{display:block !important;width:100% !important;max-width:100% !important;box-sizing:border-box;text-align:center}
+}
+
 #kboard-document {border-top: 1px solid #ddd;margin-top: -15px;padding-top: 15px;}
 #kboard-ocean-gallery-document { display: inline-block; *display: inline; zoom: 1; margin: 0; width: 100%; }
 #kboard-ocean-gallery-document .kboard-document-wrap { width: 100%; background-color: white; }
@@ -182,6 +197,11 @@ a.kboard-ocean-gallery-button-small,
 #kboard-ocean-gallery-latest a:hover .kboard-ocean-gallery-latest-title { opacity:1; }
 
 @media screen and (max-width: 800px) {
+	#kboard-ocean-gallery-editor .kboard-attr-row{grid-template-columns:minmax(0,1fr);gap:6px}
+	#kboard-ocean-gallery-editor .kboard-attr-row .attr-name{position:static !important;grid-column:1;width:100% !important;max-width:100% !important;min-height:0;padding:10px 12px !important}
+	#kboard-ocean-gallery-editor .kboard-attr-row .attr-value{grid-column:1;width:100% !important;padding:0 !important}
+	#kboard-ocean-gallery-editor .kboard-control,#kboard-ocean-gallery-editor .kboard-control .left,#kboard-ocean-gallery-editor .kboard-control .right{display:block !important;float:none !important;width:100% !important}
+	#kboard-ocean-gallery-editor .kboard-control a,#kboard-ocean-gallery-editor .kboard-control button{display:block !important;width:100% !important;max-width:100% !important;box-sizing:border-box;text-align:center}
 
 	#kboard-ocean-gallery-latest .kboard-ocean-gallery-latest-list{width:48%;}
 	#kboard-ocean-gallery-latest li:nth-child(3n){margin-right:2% !important;}

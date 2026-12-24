@@ -140,6 +140,22 @@ button.kboard-default-button-small:active { opacity: 0.7; }
 #kboard-default-editor.confirm { margin: 100px auto; max-width: 590px; }
 #kboard-default-editor.confirm input[type=password] { width: 96%; }
 
+/* Consistent editor layout across the PSCORE block theme. */
+#kboard-default-editor .kboard-attr-row:not(.kboard-attr-content){display:grid !important;grid-template-columns:140px minmax(0,1fr);align-items:stretch;gap:0 12px;box-sizing:border-box}
+#kboard-default-editor .kboard-attr-row:not(.kboard-attr-content) .attr-name{grid-column:1;position:static !important;float:none !important;width:140px !important;max-width:140px !important;min-height:100%;padding:0 12px !important;box-sizing:border-box;display:flex !important;align-items:center;font-weight:400}
+#kboard-default-editor .kboard-attr-row:not(.kboard-attr-content) .attr-value{grid-column:2;min-width:0;margin:0 !important;padding:0 12px 0 0 !important;box-sizing:border-box;display:flex;align-items:center}
+#kboard-default-editor .kboard-attr-title input{width:100% !important;height:40px;box-sizing:border-box}
+#kboard-default-editor .kboard-attr-content .kboard-content,#kboard-default-editor .note-editor{width:100% !important;max-width:100% !important}
+#kboard-default-editor{container-type:inline-size}
+
+@container (max-width:600px){
+	#kboard-default-editor .kboard-attr-row:not(.kboard-attr-content){grid-template-columns:minmax(0,1fr) !important;gap:6px !important}
+	#kboard-default-editor .kboard-attr-row:not(.kboard-attr-content) .attr-name{grid-column:1 !important;width:100% !important;max-width:100% !important;min-height:0 !important;padding:10px 12px !important;position:static !important}
+	#kboard-default-editor .kboard-attr-row:not(.kboard-attr-content) .attr-value{grid-column:1 !important;width:100% !important;padding:0 !important}
+	#kboard-default-editor .kboard-control,#kboard-default-editor .kboard-control .left,#kboard-default-editor .kboard-control .right{display:block !important;float:none !important;width:100% !important}
+	#kboard-default-editor .kboard-control a,#kboard-default-editor .kboard-control button{display:block !important;width:100% !important;max-width:100% !important;box-sizing:border-box;text-align:center}
+}
+
 #kboard-document {border-top: 1px solid #ddd;margin-top: -15px;padding-top: 15px;}
 #kboard-free-nkreform-document { display: inline-block; *display: inline; zoom: 1; margin: 0; width: 100%; }
 #kboard-free-nkreform-document .kboard-document-wrap { width: 100%; background-color: white; }
@@ -228,6 +244,11 @@ button.kboard-default-button-small:active { opacity: 0.7; }
 #kboard-free-nkreform-latest table .kboard-latest-date { width: 80px; text-align: right; font-size: 13px; }
 
 @media screen and (max-width: 600px) {
+	#kboard-default-editor .kboard-attr-row:not(.kboard-attr-content){grid-template-columns:minmax(0,1fr);gap:6px}
+	#kboard-default-editor .kboard-attr-row:not(.kboard-attr-content) .attr-name{position:static !important;grid-column:1;width:100% !important;max-width:100% !important;min-height:0;padding:10px 12px !important}
+	#kboard-default-editor .kboard-attr-row:not(.kboard-attr-content) .attr-value{grid-column:1;width:100% !important;padding:0 !important}
+	#kboard-default-editor .kboard-control,#kboard-default-editor .kboard-control .left,#kboard-default-editor .kboard-control .right{display:block !important;float:none !important;width:100% !important}
+	#kboard-default-editor .kboard-control a,#kboard-default-editor .kboard-control button{display:block !important;width:100% !important;max-width:100% !important;box-sizing:border-box;text-align:center}
 	#kboard-pscore-class-list .kboard-category.category-mobile { display: block; }
 	#kboard-pscore-class-list .kboard-category.category-pc { display: none; }
 	#kboard-pscore-class-list .kboard-tree-category-search .kboard-search-option-wrap.select { width: 100%; }

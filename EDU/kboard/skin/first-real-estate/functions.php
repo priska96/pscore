@@ -1181,7 +1181,7 @@ if(!function_exists('kboard_first_real_estate_wp_footer')){
 			</script>
 			<?php
 		}
-		else if(is_page(134)){
+		else if(is_page([134,4726])){
 			/*
 			 * 신청하기 폼에 데이터 입력하기
 			 */
@@ -1194,14 +1194,17 @@ if(!function_exists('kboard_first_real_estate_wp_footer')){
 			$content->initWithUID($content_uid);
 			?>
 			<script>
-			<?php if($user->ID):?>
 			var user_login = '<?php echo esc_js($user->user_login)?>';
-			var user_display_name = '<?php echo esc_js($user->display_name)?>';
 			var user_gender = '<?php echo esc_js($user->member_sex)?>';
+			<?php if(function_exists('pll_current_language') && pll_current_language() === 'en'):?>
+			if(user_gender === '남') user_gender = 'Male';
+			if(user_gender === '여') user_gender = 'Female';
+			<?php endif?>
+
 			var user_location = '<?php echo esc_js($user->region_name1)?>';
 			var user_phone = '<?php echo esc_js($user->billing_phone)?>';
 
-			if(user_display_name){
+			if(user_login){
 				jQuery('input[name="user"]', 'form.wpcf7-form').val(user_login);
 			}
 			if(user_gender){
@@ -1213,8 +1216,6 @@ if(!function_exists('kboard_first_real_estate_wp_footer')){
 			if(user_phone){
 				jQuery('input[name="phone1"]', 'form.wpcf7-form').val(user_phone);
 			}
-			<?php endif?>
-
 			<?php if($content->uid):?>
 			<?php
 			$user_id = $content->member_uid;

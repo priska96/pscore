@@ -1,12 +1,17 @@
 <?php
 /*
-Plugin Name: PSCORE 기술지원
-Plugin URI: https://www.cosmosfarm.com/
-Description: PSCORE 기술지원
+Plugin Name: PSCORE Technical Support
+Plugin URI: https://github.com/priska96/pscore/tree/master/EDU/cosmosfarm-pscore
+Description: PSCORE membership, navigation and matching support, originally based on Cosmosfarm.
 Version: 1.0
-Author: 코스모스팜 - Cosmosfarm
-Author URI: https://www.cosmosfarm.com/
+Author: Priska by PSCORE (orig. Cosmosfarm)
+Author URI: https://github.com/priska96
 */
+
+add_filter('plugin_locale', function($locale,$domain){
+	if(!is_admin())return $locale;
+	return str_starts_with($domain,'cosmosfarm-') || str_starts_with($domain,'kboard') ? 'en_US' : $locale;
+},10,2);
 
 include_once 'class/Pscore_Matching_Admin_Controller.class.php';
 include_once '20200214.php';

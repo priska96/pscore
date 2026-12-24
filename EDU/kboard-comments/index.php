@@ -1,11 +1,11 @@
 <?php
 /*
-Plugin Name: KBoard : 댓글
-Plugin URI: https://www.cosmosfarm.com/products/kboard
-Description: 워드프레스 KBoard 댓글 플러그인 입니다.
+Plugin Name: KBoard Comments
+Plugin URI: https://github.com/priska96/pscore/tree/master/EDU/kboard-comments
+Description: Comment system for KBoard maintained for PSCORE, originally by Cosmosfarm.
 Version: 5.6
-Author: 코스모스팜 - Cosmosfarm
-Author URI: https://www.cosmosfarm.com/
+Author: Priska by PSCORE (orig. Cosmosfarm)
+Author URI: https://github.com/priska96
 */
 
 if(!defined('ABSPATH')) exit;
@@ -36,7 +36,8 @@ function kboard_comments_init(){
 		load_plugin_textdomain('kboard-comments', false, dirname(plugin_basename(__FILE__)) . '/languages');
 	}
 	else{
-		load_textdomain('kboard-comments', KBOARD_COMMENTS_DIR_PATH . '/languages/kboard-comments-' . determine_locale() . '.mo');
+		$locale=is_admin()?'en_US':determine_locale();
+		load_textdomain('kboard-comments', KBOARD_COMMENTS_DIR_PATH . '/languages/kboard-comments-' . $locale . '.mo');
 	}
 	
 	// 스킨의 functions.php 파일을 실행한다.

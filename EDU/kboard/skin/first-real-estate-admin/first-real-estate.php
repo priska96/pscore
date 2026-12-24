@@ -1,11 +1,11 @@
 <?php
 /*
-Plugin Name: KBoard 퍼스트 부동산 스킨
-Plugin URI: https://www.cosmosfarm.com/wpstore/product/kboard-first-real-estate-admin-skin
-Description: KBoard 퍼스트 부동산 스킨입니다.
+Plugin Name: KBoard PSCORE Education Admin Skin
+Plugin URI: https://github.com/priska96/pscore/tree/master/EDU/kboard/skin/first-real-estate-admin
+Description: Administrative education skin for KBoard, originally by Cosmosfarm.
 Version: 2.0.0
-Author: 코스모스팜 - Cosmosfarm
-Author URI: https://www.cosmosfarm.com
+Author: Priska by PSCORE (orig. Cosmosfarm)
+Author URI: https://github.com/priska96
 */
 
 if(!defined('ABSPATH')) exit;

@@ -1,11 +1,11 @@
 <?php
 /*
-Plugin Name: KBoard : 게시판
-Plugin URI: https://www.cosmosfarm.com/products/kboard
-Description: 워드프레스 KBoard 게시판 플러그인 입니다.
+Plugin Name: KBoard Boards
+Plugin URI: https://github.com/priska96/pscore/tree/master/EDU/kboard
+Description: WordPress bulletin-board plugin maintained for PSCORE, originally by Cosmosfarm.
 Version: 6.7
-Author: 코스모스팜 - Cosmosfarm
-Author URI: https://www.cosmosfarm.com/
+Author: Priska by PSCORE (orig. Cosmosfarm)
+Author URI: https://github.com/priska96
 */
 
 if(!defined('ABSPATH')) exit;
@@ -91,7 +91,8 @@ function kboard_init(){
 		load_plugin_textdomain('kboard', false, dirname(plugin_basename(__FILE__)) . '/languages');
 	}
 	else{
-		load_textdomain('kboard', KBOARD_DIR_PATH . '/languages/kboard-' . determine_locale() . '.mo');
+		$locale=is_admin()?'en_US':determine_locale();
+		load_textdomain('kboard', KBOARD_DIR_PATH . '/languages/kboard-' . $locale . '.mo');
 	}
 	
 	// 스킨의 functions.php 파일을 실행한다.

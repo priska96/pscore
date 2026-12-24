@@ -1,11 +1,11 @@
 <?php
 /*
-Plugin Name: 소셜 공유 버튼 By 코스모스팜
-Plugin URI: https://www.cosmosfarm.com/
-Description: 국내외 SNS 공유 버튼을 제공합니다.
+Plugin Name: PSCORE Social Share Buttons
+Plugin URI: https://github.com/priska96/pscore/tree/master/EDU/cosmosfarm-share-buttons
+Description: Social sharing buttons maintained for PSCORE, originally by Cosmosfarm.
 Version: 1.9
-Author: 코스모스팜 - Cosmosfarm
-Author URI: https://www.cosmosfarm.com/
+Author: Priska by PSCORE (orig. Cosmosfarm)
+Author URI: https://github.com/priska96
 */
 
 if(!defined('ABSPATH')) exit;

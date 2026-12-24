@@ -1,11 +1,11 @@
 <?php
 /*
-Plugin Name: KBoard 오션 갤러리 스킨
-Plugin URI: https://www.cosmosfarm.com/wpstore/product/kboard-ocean-gallery-skin
-Description: KBoard 오션 갤러리 스킨 스킨입니다.
+Plugin Name: KBoard PSCORE Gallery Skin
+Plugin URI: https://github.com/priska96/pscore/tree/master/EDU/kboard/skin/pscore-gallery
+Description: PSCORE gallery skin for KBoard, originally by Cosmosfarm.
 Version: 2.1
-Author: 코스모스팜 - Cosmosfarm
-Author URI: https://www.cosmosfarm.com/
+Author: Priska by PSCORE (orig. Cosmosfarm)
+Author URI: https://github.com/priska96
 */
 
 if(!defined('ABSPATH')) exit;

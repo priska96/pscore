@@ -1,11 +1,11 @@
 <?php
 /*
-Plugin Name: 코스모스팜 회원관리
-Plugin URI: https://www.cosmosfarm.com/wpstore/product/cosmosfarm-members
-Description: 한국형 회원가입 레이아웃과 기능을 제공합니다.
+Plugin Name: Cosmosfarm Members
+Plugin URI: https://github.com/priska96/pscore/tree/master/EDU/cosmosfarm-members
+Description: Membership forms and member management maintained for PSCORE, originally by Cosmosfarm.
 Version: 2.9
-Author: 코스모스팜 - Cosmosfarm
-Author URI: https://www.cosmosfarm.com/
+Author: Priska by PSCORE (orig. Cosmosfarm)
+Author URI: https://github.com/priska96
 */
 
 if(!defined('ABSPATH')) exit;

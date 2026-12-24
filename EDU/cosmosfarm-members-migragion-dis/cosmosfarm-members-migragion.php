@@ -1,11 +1,12 @@
 <?php
 /*
-Plugin Name: PSCORE 회원 데이터 관리
-Description: PSCORE 회원 데이터 관리 플러그인 입니다.
+Plugin Name: PSCORE Member Data Management
+Plugin URI: https://github.com/priska96/pscore/tree/master/EDU/cosmosfarm-members-migragion-dis
+Description: PSCORE member-data management tools, originally based on Cosmosfarm.
 Version: 1.1.0
 Requires PHP: 7.4
-Author: 코스모스팜 - Cosmosfarm
-Author URI: https://www.cosmosfarm.com/
+Author: Priska by PSCORE (orig. Cosmosfarm)
+Author URI: https://github.com/priska96
 */
 
 defined('ABSPATH') || exit;

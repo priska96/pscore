@@ -81,6 +81,495 @@ function cosmosfarm_members_init(){
 	}
 }
 
+function cosmosfarm_members_admin_translations(){
+	static $translations=null;
+	if($translations!==null)return $translations;
+
+	$translations=[];
+	$lines=file(COSMOSFARM_MEMBERS_DIR_PATH.'/languages/cosmosfarm-members-ko_KR.po',FILE_IGNORE_NEW_LINES);
+	$msgid='';
+	$msgstr='';
+	$field='';
+	$commit=function() use (&$translations,&$msgid,&$msgstr,&$field){
+		if($msgid!=='' && $msgstr!=='' && preg_match('/[\x{AC00}-\x{D7AF}]/u',$msgstr)){
+			$translations[$msgstr]=$msgid;
+		}
+		$msgid='';
+		$msgstr='';
+		$field='';
+	};
+	foreach($lines as $line){
+		$line=trim($line);
+		if($line===''){
+			$commit();
+			continue;
+		}
+		if(preg_match('/^(msgid|msgstr)\s+"(.*)"$/',$line,$match)){
+			$field=$match[1];
+			$value=stripcslashes($match[2]);
+			if($field==='msgid')$msgid=$value;
+			else $msgstr=$value;
+		}elseif($field && preg_match('/^"(.*)"$/',$line,$match)){
+			$value=stripcslashes($match[1]);
+			if($field==='msgid')$msgid.=$value;
+			else $msgstr.=$value;
+		}
+	}
+	$commit();
+
+	$translations += [
+		'코스모스팜 회원관리'=>'Cosmosfarm Members',
+		'회원가입관리'=>'Member Registration',
+		'설정'=>'Settings',
+		'이용약관'=>'Terms of Service',
+		'개인정보'=>'Privacy Policy',
+		'이메일 인증 가입'=>'Email Verification',
+		'자동 등업 관리'=>'Automatic Role Upgrade',
+		'본인인증'=>'Identity Verification',
+		'보안설정'=>'Security',
+		'개인정보 활동 기록'=>'Privacy Activity Log',
+		'중복확인 설정'=>'Duplicate Checks',
+		'SMS/알림톡 설정'=>'SMS / AlimTalk',
+		'알림톡 템플릿 설정'=>'AlimTalk Templates',
+		'커뮤니케이션'=>'Communication',
+		'알림 목록'=>'Notifications',
+		'쪽지 목록'=>'Messages',
+		'정기결제 설정'=>'Subscription Settings',
+		'메일침프 설정'=>'Mailchimp',
+		'홈페이지'=>'Homepage',
+		'커뮤니티'=>'Community',
+		'고객지원'=>'Support',
+		'블로그'=>'Blog',
+		'스킨 선택'=>'Select skin',
+		'크게보기'=>'Open preview',
+		'스킨'=>'skin',
+		'default'=>'Default',
+		'two'=>'Two',
+		'로그인, 회원가입, 회원정보 페이지의 레이아웃을 선택할 수 있습니다.'=>'Choose the layout used for login, registration, and account pages.',
+		'메뉴에 로그인 링크 추가'=>'Add login links to menus',
+		'사용중지'=>'Disabled',
+		'사용'=>'Enabled',
+		'메뉴 관리'=>'Manage menus',
+		'이메일로 로그인하기'=>'Log in with email',
+		'아이디 대신 이메일로 로그인 합니다. 회원가입시 아이디를 받지 않고 자동으로 생성합니다.'=>'Use email instead of a username. Usernames are generated automatically during registration.',
+		'로그인 완료후 이동'=>'Redirect after login',
+		'로그인전 페이지로 되돌아가기 (기본설정)'=>'Return to the previous page (default)',
+		'메인페이지'=>'Homepage',
+		'주소 직접입력'=>'Enter URL manually',
+		'로그인후 이동될 페이지를 선택하거나 주소를 입력하세요.'=>'Choose the destination page or enter a URL.',
+		'로그인 페이지'=>'Login page',
+		'회원가입 페이지'=>'Registration page',
+		'회원정보 페이지'=>'Account page',
+		'숏코드가 삽입된 로그인 페이지를 선택해주세요. 혹은 직접 페이지 주소를 입력할 수 있습니다.'=>'Select the login page containing the shortcode, or enter the page URL directly.',
+		'숏코드가 삽입된 회원가입 페이지를 선택해주세요. 혹은 직접 페이지 주소를 입력할 수 있습니다.'=>'Select the registration page containing the shortcode, or enter the page URL directly.',
+		'숏코드가 삽입된 회원정보 페이지를 선택해주세요. 혹은 직접 페이지 주소를 입력할 수 있습니다.'=>'Select the account page containing the shortcode, or enter the page URL directly.',
+		'필수정보 반드시 입력'=>'Require required profile fields',
+		'페이지 제한 로그인 화면'=>'Restricted-page login screen',
+		'[1] 제한된 페이지에 로그인 화면 표시'=>'[1] Show login form on restricted page',
+		'[2] 알림 후 로그인 페이지로 이동'=>'[2] Notify, then redirect to login page',
+		'[3] 알림 없이 로그인 페이지로 이동'=>'[3] Redirect to login page without notice',
+		'[4] 알림 후 회원가입 페이지로 이동'=>'[4] Notify, then redirect to registration page',
+		'[5] 알림 없이 회원가입 페이지로 이동'=>'[5] Redirect to registration page without notice',
+		'페이지 제한 알림 메시지 [1]'=>'Restricted-page message [1]',
+		'페이지 제한 알림 메시지 [2],[4]'=>'Restricted-page alert [2],[4]',
+		'페이지 권한 없음 메시지'=>'Permission denied message',
+		'우편번호/주소 검색 서비스'=>'Postcode / address search',
+		'우커머스에도 적용되며 사이트 언어가 한국어일 경우 사용 가능합니다.'=>'Also applies to WooCommerce and is available when the site language is Korean.',
+		'우편번호/주소 검색 방식'=>'Address search display mode',
+		'새창으로 띄우기'=>'Open in a new window',
+		'레이어로 띄우기'=>'Open as an overlay',
+		'소셜 로그인 숏코드 표시'=>'Display social-login shortcode',
+		'항상 표시'=>'Always show',
+		'로그인 사용자에겐 숨기기'=>'Hide for logged-in users',
+		'계정 삭제 (탈퇴 기능)'=>'Delete account',
+		'비활성화'=>'Disabled',
+		'활성화'=>'Enabled',
+		'변경 사항 저장'=>'Save changes',
+		'소셜로그인'=>'Social login',
+		'앱 ID'=>'App ID',
+		'앱 시크릿 코드'=>'App secret',
+		'REST API 키'=>'REST API key',
+		'로그인 Redirect URI'=>'Login redirect URI',
+		'OAuth 리디렉션 URI'=>'OAuth redirect URI',
+		'클라이언트 ID'=>'Client ID',
+		'클라이언트 보안 비밀'=>'Client secret',
+		'승인된 리디렉션 URI'=>'Authorized redirect URI',
+		'소셜로그인 사용할 서비스를 체크하고 순서를 마우스로 드래그 하세요.'=>'Enable social-login providers and drag them to change their order.',
+		'코스모스팜 회원관리는 한국형 회원가입 레이아웃과 기능을 제공합니다.'=>'Cosmosfarm Members provides membership forms and member-management features for PSCORE.',
+		'레이아웃 깨짐 또는 색상변경 등 문의는'=>'For broken layouts or color changes, ask in the',
+		'워드프레스 커뮤니티'=>'WordPress community',
+		'에 올려주시면 도움 받으실 수 있습니다.'=>'for assistance.',
+		'스킨 디자인을 기증해주시면 코스모스팜 회원관리 플러그인에 추가해서 업데이트하겠습니다.'=>'Contributed skin designs can be added to a future plugin update.',
+		'문의하기'=>'Contact us',
+		'로그인 폼의 레이아웃은'=>'Edit the login-form layout in',
+		'파일을 편집해주세요.'=>' .',
+		'또는 테마에'=>'Alternatively, add it to the active theme at',
+		'파일을 추가해서 편집해주세요.'=>' and customize it there.',
+		'사용중인스킨'=>'active-skin',
+		'사용중인테마'=>'active-theme',
+		'메뉴에 로그인, 로그아웃, 회원가입, 회원정보 링크를 추가합니다. 메뉴가 없다면 먼저 생성해주세요.'=>'Add login, logout, registration, and account links to a menu. Create a menu first if none exists.',
+		'메뉴를 추가할 수 없는 테마에서는'=>'For themes without editable menus, use',
+		'숏코드를 사용해서 링크를 출력할 수 있습니다.'=>'to display the account links.',
+		'워드프레스 메뉴에 로그인 로그아웃 추가하기'=>'How to add login and logout links to menus',
+		'WP-Members 플러그인에서 필수로 선택된 필드 정보가 비어있다면 회원정보 페이지로 이동합니다.'=>'Redirects to the account page when a required WP-Members profile field is empty.',
+		'소셜 로그인시 이메일 정보, 이용약관동의 등의 정보를 받을 땐 반드시 사용해주세요.'=>'Enable this when email information or terms acceptance is required after social login.',
+		'페이지가 자동으로 이동하기 때문에 필요하지 않다면 사용을 중지해주세요.'=>'Disable this if automatic redirection is not required.',
+		'비회원에게 로그인/회원가입 화면을 보여줍니다. 페이지 제한 설정은 각 페이지, 포스트, 카테고리 편집 화면에서 할 수 있습니다.'=>'Shows login or registration controls to visitors. Page restrictions can be configured while editing pages, posts, or categories.',
+		'제한된 페이지에서 띄울 메시지를 짧게 입력해주세요. 빈칸이라면 기본 메시지가 보입니다.'=>'Enter a short message for restricted pages. The default message is shown when this is empty.',
+		'제한된 페이지를 볼 권한이 없을 경우 표시될 메시지를 짧게 입력해주세요. 빈칸이라면 기본 메시지가 보입니다.'=>'Enter a short message for users without permission. The default message is shown when this is empty.',
+		'우편번호/주소 검색 서비스를 사용합니다.'=>'Enables postcode and address search.',
+		'우편번호/주소 검색창을 표시할 방법을 선택합니다.'=>'Choose how the postcode and address search window is displayed.',
+		'숏코드로 만들어진 소셜 로그인 버튼의 표시 여부를 결정합니다.'=>'Controls whether buttons generated by the social-login shortcode are displayed.',
+		'사용자가 직접 회원정보 페이지에서 계정을 삭제할 수 있도록 합니다.'=>'Allows users to delete their own account from the account page.',
+		'페이스북의 정책으로 인해서 인스타그램 소셜 로그인은 중단 되었습니다.'=>'Instagram social login is discontinued due to Facebook policy.',
+		'페이지에서 애플리케이션을 등록해주세요.'=>'Register the application on that page.',
+		'네이버 소셜 로그인 설정 방법'=>'How to configure Naver social login',
+		'페이스북 소셜 로그인 설정 방법'=>'How to configure Facebook social login',
+		'카카오 소셜 로그인 설정 방법'=>'How to configure Kakao social login',
+		'페이지에서 프로젝트를 만들어주세요.'=>'Create a project on that page.',
+		'페이지에서 프로젝트를 만들고 Google API를 사용 설정해주세요.'=>'Create a project on that page and enable the Google API.',
+		'구글 소셜 로그인 설정 방법'=>'How to configure Google social login',
+		'트위터 소셜 로그인 설정 방법'=>'How to configure X/Twitter social login',
+		'페이지에서 Client를 등록해주세요.'=>'Register a client on that page.',
+		'인스타그램 소셜 로그인 설정 방법'=>'How to configure Instagram social login',
+		'페이지에서 Channel을 등록해주세요.'=>'Register a channel on that page.',
+		'라인 소셜 로그인 설정 방법'=>'How to configure LINE social login',
+		'default 스킨'=>'Default skin',
+		'two 스킨'=>'Two skin',
+		'플러그인에서 필수로 선택된 필드 정보가 비어있다면'=>'When a required field in the plugin is empty,',
+		'회원정보 페이지로 이동합니다.'=>'redirect to the account page.',
+		'이용약관 내용을 입력해주세요.'=>'Enter the terms-of-service content.',
+		'개인정보 내용을 입력해주세요.'=>'Enter the privacy-policy content.',
+		'필드 추가 예제'=>'Field setup example',
+		'플러그인에서'=>'In the WP-Members plugin,',
+		'필드를 추가하세요.'=>'add the field.',
+		'Meta Key, 필드 타입은 반드시 동일해야만 동작됩니다.'=>'The Meta Key and field type must match exactly.',
+		'필수'=>'Required',
+		'선택'=>'Optional',
+		'알림톡'=>'AlimTalk',
+		'현재 서버 IP 주소'=>'Current server IP address',
+		'SMS 서비스'=>'SMS service',
+		'SMS 보내기 서비스 제공업체를 선택하세요'=>'Select an SMS provider.',
+		'서비스 제공업체를 변경한 다음 저장하면 추가 설정이 표시됩니다.'=>'Additional settings appear after changing and saving the provider.',
+		'사용 가능한 템플릿이 없습니다'=>'No templates available',
+		'알림톡 템플릿 설정'=>'AlimTalk template settings',
+		'페이지에서 템플릿을 등록할 수 있습니다.'=>'Templates can be registered on that page.',
+		'SMS 보내기 테스트'=>'Test SMS sending',
+		'템플릿은 토스트 클라우드 콘솔(Console)에서 등록할 수 있으며 승인된 템플릿만 표시됩니다.'=>'Templates can be registered in the Toast Cloud console; only approved templates are shown.',
+		'템플릿 등록 방법'=>'How to register a template',
+		'템플릿 코드'=>'Template code',
+		'템플릿 내용'=>'Template content',
+		'템플릿 추가하기'=>'Add template',
+		'사용 가능한 템플릿 목록'=>'Available templates',
+		'템플릿명'=>'Template name',
+		'템플릿 정보'=>'Template information',
+		'동작'=>'Actions',
+		'템플릿 삭제하기'=>'Delete template',
+		'정말 삭제하시겠습니까?'=>'Are you sure you want to delete this?',
+		'알림톡 템플릿 추가하기'=>'Add AlimTalk template',
+		'템플릿명은 중복되지 않게 입력해주세요'=>'Enter a unique template name.',
+		'템플릿 치환 정보'=>'Template replacement values',
+		'각 요소를 누르면 템플릿 치환값을 설정할 수 있습니다.'=>'Click an item to set its replacement value.',
+		'정기결제 상품'=>'Subscription product',
+		'우커머스 상품'=>'WooCommerce product',
+		'상품 이름'=>'Product name',
+		'첫 결제 가격'=>'First payment price',
+		'이용기간'=>'Duration',
+		'수량'=>'Quantity',
+		'선택완료'=>'Done',
+		'휴대폰 본인인증 사용'=>'Use mobile identity verification',
+		'나이제한'=>'Age restriction',
+		'모두허용'=>'Allow everyone',
+		'만세 이상 인증'=>'years or older',
+		'실명 저장 필드'=>'Verified name field',
+		'성별 저장 필드'=>'Verified gender field',
+		'생년월일 저장 필드'=>'Verified birthdate field',
+		'통신사 저장 필드'=>'Mobile carrier field',
+		'휴대폰번호 저장 필드'=>'Mobile number field',
+		'사용안함'=>'Disabled',
+		'필요한 경우'=>'When required,',
+		'자동 등업'=>'Automatic role upgrade',
+		'조건 설정'=>'Conditions',
+		'총 합계 포인트'=>'Total points',
+		'KBoard 게시글로 쌓은 포인트'=>'Points from KBoard posts',
+		'KBoard 댓글로 쌓은 포인트'=>'Points from KBoard comments',
+		'휴대폰 번호 설정'=>'Mobile number settings',
+		'휴대폰 번호 필드'=>'Mobile number field',
+		'알림 설정'=>'Notification settings',
+		'알림 페이지'=>'Notification page',
+		'KBoard 게시판 알림'=>'KBoard post notifications',
+		'KBoard 댓글 알림'=>'KBoard comment notifications',
+		'이메일 알림 받기 허용'=>'Allow email notifications',
+		'SMS(알림톡) 알림 받기 허용'=>'Allow SMS/AlimTalk notifications',
+		'이메일 알림 제목'=>'Email notification subject',
+		'이메일 알림 내용'=>'Email notification content',
+		'SMS 알림 내용'=>'SMS notification content',
+		'중복확인 설정'=>'Duplicate checks',
+		'아이디와 이메일의 경우 체크되어 있지 않아도 항상 중복확인을 사용합니다.'=>'Username and email always use duplicate checks.',
+		'메일침프 API 키'=>'Mailchimp API key',
+		'메일침프 List ID'=>'Mailchimp list ID',
+		'메일침프 체크박스 필드'=>'Mailchimp checkbox field',
+		'필수로 입력해주세요'=>'Required.',
+		'메일침프 웹훅 주소'=>'Mailchimp webhook URL',
+		'쪽지 등록하기'=>'Create message',
+		'쪽지 내용'=>'Message',
+		'쪽지 제목'=>'Message subject',
+		'보낸 사용자'=>'Sender',
+		'받는 사용자'=>'Recipient',
+		'알림 등록하기'=>'Create notification',
+		'알림 내용'=>'Notification',
+		'알림 제목'=>'Notification subject',
+		'강력한 비밀번호 사용'=>'Require strong passwords',
+		'로그인 기록 저장'=>'Save login history',
+		'사용자 리스트'=>'User list',
+		'로그인 공격 보안'=>'Login brute-force protection',
+		'복잡한 비밀번호를 반드시 사용하도록 합니다.'=>'Requires users to choose a strong password.',
+		'이메일 인증 가입'=>'Email verification registration',
+		'회원가입 시 입력한 이메일로 확인 메일을 전송해서 실제 사용하는 이메일인지 확인합니다.'=>'Sends a verification email to confirm the registered email address.',
+		'※ 이메일 확인 전에는 로그인이 불가능합니다.'=>'Login is unavailable until the email is verified.',
+		'※ 소셜 로그인에는 동작하지 않습니다.'=>'Does not apply to social login.',
+		'인증 이메일 제목'=>'Verification email subject',
+		'인증 이메일 내용'=>'Verification email content',
+		'이메일 인증 완료 메일'=>'Verification completion email',
+		'완료 이메일 제목'=>'Completion email subject',
+		'완료 이메일 내용'=>'Completion email content',
+		'SMS 보내기'=>'Send SMS',
+		'받는사람'=>'Recipients',
+		'등록된 번호 선택'=>'Select saved number',
+		'대량 발송'=>'Bulk send',
+		'SMS 발송 전 잔여건수를 반드시 확인해주세요.'=>'Check the remaining SMS balance before sending.',
+		'전송'=>'Send',
+		'쿠폰 내용'=>'Coupon',
+		'쿠폰 이름'=>'Coupon name',
+		'쿠폰 코드'=>'Coupon code',
+		'쿠폰 코드 생성'=>'Generate coupon code',
+		'사용 가능 상태'=>'Availability',
+		'사용 가능'=>'Available',
+		'만료됨'=>'Expired',
+		'최대 사용 횟수'=>'Maximum uses',
+		'현재까지의 사용 횟수'=>'Current use count',
+		'사용 기간'=>'Validity period',
+		'무제한'=>'Unlimited',
+		'기간선택'=>'Select period',
+		'적용 기준'=>'Discount type',
+		'할인금액'=>'Discount amount',
+		'할인율'=>'Discount rate',
+		'적용 주기'=>'Application cycle',
+		'모든 정기결제 적용'=>'Apply to all payments',
+		'첫 결제만 적용'=>'First payment only',
+		'적용 상품'=>'Applicable products',
+		'상품이 없습니다'=>'No products',
+		'주문 추가하기'=>'Add order',
+		'상품 선택'=>'Select product',
+		'가격'=>'Price',
+		'시작일'=>'Start date',
+		'만료일'=>'Expiration date',
+		'사용자 아이디'=>'User ID',
+		'사용자 역할(Role)'=>'User role',
+		'역할 변경 없음'=>'No role change',
+		'날짜'=>'Date',
+		'사용자 편집'=>'Edit user',
+		'주문자명'=>'Buyer name',
+		'전화번호'=>'Phone number',
+		'결제 상태'=>'Payment status',
+		'결제됨'=>'Paid',
+		'취소됨'=>'Cancelled',
+		'전액 환불하기'=>'Refund in full',
+		'계속사용'=>'Continue access',
+		'1일'=>'1 day',
+		'1주일'=>'1 week',
+		'1개월'=>'1 month',
+		'정기결제'=>'Subscription',
+		'자동 결제 없음'=>'No automatic payment',
+		'이용기간 만료 후 자동 결제'=>'Automatic payment after expiration',
+		'정기결제 상태'=>'Subscription status',
+		'진행중'=>'Active',
+		'상품 내용'=>'Product content',
+		'결제 정보'=>'Payment information',
+		'결제 필드'=>'Payment fields',
+		'고급 기능'=>'Advanced',
+		'상품의 이름을 입력해주세요'=>'Enter the product name.',
+		'상세 설명'=>'Detailed description',
+		'요약 설명'=>'Summary',
+		'썸네일'=>'Thumbnail',
+		'이미지 선택'=>'Select image',
+		'이미지 삭제'=>'Delete image',
+		'이미지 갤러리'=>'Image gallery',
+		'이미지 추가'=>'Add image',
+		'상품 태그'=>'Product tags',
+		'PG사 선택'=>'Select payment gateway',
+		'선택하세요'=>'Select',
+		'정기결제 기능을 사용하기 위해서는 빌링결제를 선택해주세요'=>'Select a billing payment gateway to enable subscriptions.',
+		'가맹점 식별코드'=>'Merchant ID',
+		'결제방식(Beta)'=>'Payment method (beta)',
+		'빌링결제'=>'Billing payment',
+		'일반결제 (실험적인 기능)'=>'Regular payment (experimental)',
+		'빌링결제 PG사'=>'Billing payment gateway',
+		'언제 어디서 로그인을 시도했는지 IP주소와 성공 여부 등 정보를 저장합니다.'=>'Records the IP address, time, and result of login attempts.',
+		'에 Last login 시간을 표시합니다.'=>'Show the last login time in the user list.',
+		'※ 로그인 기록 저장을 사용해주세요.'=>'Please enable login history.',
+		'무차별 대입 공격(Brute Force Attack)을 차단하기 위해서 비밀번호를 연속해서 잘못 입력하면 잠시동안 로그인을 차단합니다.'=>'Temporarily blocks login after repeated incorrect passwords to prevent brute-force attacks.',
+		'관리자 계정도 예외 없이 차단됩니다.'=>'Administrator accounts are also blocked.',
+		'자동 로그아웃'=>'Automatic logout',
+		'자동 로그아웃 후 로그인 페이지로 이동'=>'Log out automatically and redirect to login',
+		'자동 로그아웃 후 원래 있던 페이지로 되돌아오기'=>'Log out automatically and return to the previous page',
+		'동안 페이지 이동이 없으면 자동으로 로그아웃을 합니다.'=>'Automatically logs out after the selected period of inactivity.',
+		'사용자의 활동이 없을 경우 개인정보 보호를 위해서 자동으로 로그아웃을 합니다.'=>'Logs users out automatically after inactivity to protect their privacy.',
+		'너무 긴 시간을 설정하면 사용자의 브라우저에 따라서 제대로 동작하지 않을 수 있습니다.'=>'Very long periods may not work consistently in all browsers.',
+		'1분'=>'1 minute',
+		'2분'=>'2 minutes',
+		'3분'=>'3 minutes',
+		'4분'=>'4 minutes',
+		'5분'=>'5 minutes',
+		'6분'=>'6 minutes',
+		'7분'=>'7 minutes',
+		'8분'=>'8 minutes',
+		'9분'=>'9 minutes',
+		'10분'=>'10 minutes',
+		'15분'=>'15 minutes',
+		'20분'=>'20 minutes',
+		'30분'=>'30 minutes',
+		'40분'=>'40 minutes',
+		'50분'=>'50 minutes',
+		'1시간'=>'1 hour',
+		'2시간'=>'2 hours',
+		'3시간'=>'3 hours',
+		'4시간'=>'4 hours',
+		'5시간'=>'5 hours',
+		'6시간'=>'6 hours',
+		'개인정보 활동 기록 저장'=>'Privacy activity log',
+		'본인 또는 관리자가 계정을 조회하거나 업데이트한 시간, IP주소 등 정보를 저장합니다.'=>'Records the time and IP address when a user or administrator views or updates an account.',
+		'폐쇄형 홈페이지'=>'Members-only website',
+		'메인 페이지를 포함해서 모든 페이지를 로그인한 사용자만 접근할 수 있도록 합니다.'=>'Restricts every page, including the homepage, to logged-in users.',
+		'모든 페이지에서 로그인하지 않은 사용자는 자동으로 로그인 페이지로 이동합니다.'=>'Visitors are redirected to the login page from all pages.',
+		'설정에서 로그인 페이지가 선택되어 있어야 실제로 동작합니다.'=>'A login page must be selected in Settings for this to work.',
+		'필터를 사용해서 접근가능한 페이지를 편집할 수 있습니다.'=>'Use this filter to edit pages that remain accessible.',
+		'에 마지막 로그인 시간을 표시합니다.'=>' — shows the last login time.',
+		'본인 또는 관리자가 계정을 조회하거나 업데이트한 시간, IP주소 등 정보를 저장합니다.'=>'Records the time and IP address when a user or administrator views or updates an account.',
+		'본인 또는 관리자가 Account를 조회하거나 업데이트한 시간, IP주소 등 정보를 저장합니다.'=>'Records the time and IP address when a user or administrator views or updates an account.',
+		'Account를 조회하거나 업데이트한 시간, IP주소 등 정보를 저장합니다.'=>'views or updates an account, including the time and IP address.',
+		'본인 또는 관리자가'=>'Records when a user or administrator',
+		'를 조회하거나 업데이트한 시간, IP주소 등 정보를 저장합니다.'=>' views or updates an account, including the time and IP address.',
+		'아임포트'=>'Iamport',
+		'아임포트는 국내외 주요 PG사와의 연동을 지원합니다.'=>'Iamport supports major domestic and international payment gateways.',
+		'코스모스팜은 아임포트 서비스와 연동해 쉽고 편리하게 본인인증 기능을 제공합니다.'=>'Cosmosfarm Members integrates with Iamport to provide identity verification.',
+		'실제 본인인증 기능을 사용하기 위해서 아임포트와 PG사 가입이 필요합니다.'=>'Register with Iamport and a payment gateway before using identity verification.',
+		'PG사 가입은 아임포트에 문의해주세요.'=>'Contact Iamport for payment-gateway registration.',
+		'아임포트에 로그인 후'=>'After signing in to Iamport,',
+		'시스템설정'=>'System settings',
+		'에 있는 정보를 입력해주세요.'=>'and enter the required information.',
+		'본인인증 사용'=>'Enable identity verification',
+		'선택된 나이 이상만 인증을 허용합니다. 미성년자의 본인인증을 제한할 수 있습니다.'=>'Allow verification only for users above the selected age.',
+		'후 확인된 실명을 선택된 필드에 저장합니다. 원하는 필드가 없다면 새로 추가해주세요.'=>' stores the verified real name in the selected field. Add a field if needed.',
+		'후 확인된 성별을 선택된 필드에 저장합니다. 원하는 필드가 없다면 새로 추가해주세요.'=>' stores the verified gender in the selected field. Add a field if needed.',
+		'후 확인된 생년월일을 선택된 필드에 저장합니다. 원하는 필드가 없다면 새로 추가해주세요.'=>' stores the verified birth date in the selected field. Add a field if needed.',
+		'후 확인된 통신사를 선택된 필드에 저장합니다. 원하는 필드가 없다면 새로 추가해주세요.'=>' stores the verified mobile carrier in the selected field. Add a field if needed.',
+		'후 확인된 휴대폰번호를 선택된 필드에 저장합니다. 원하는 필드가 없다면 새로 추가해주세요.'=>' stores the verified mobile number in the selected field. Add a field if needed.',
+		'이름'=>'First name',
+		'별명'=>'Nickname',
+		'휴대전화'=>'Mobile phone',
+		'학교'=>'School',
+		'전공'=>'Major',
+		'희망과외지역'=>'Preferred tutoring area',
+		'그외 지역'=>'Other region',
+		'희망하는 과외장소'=>'Preferred tutoring location',
+	];
+	uksort($translations,static function($left,$right){
+		return strlen($right)<=>strlen($left);
+	});
+	return $translations;
+}
+
+function cosmosfarm_members_translate_admin_output($buffer){
+	$translations=cosmosfarm_members_admin_translations();
+	$translated=preg_replace_callback('/(?<=>)([^<]+)(?=<)/u',static function($match) use ($translations){
+		$fragment=$match[1];
+		$leading=strspn($fragment," \t\r\n");
+		$trailing=strspn(strrev($fragment)," \t\r\n");
+		$core=trim($fragment);
+		if($core!=='' && isset($translations[$core])){
+			return substr($fragment,0,$leading).$translations[$core].($trailing?substr($fragment,-$trailing):'');
+		}
+		$long=[];
+		foreach($translations as $source=>$translated){
+			if(mb_strlen($source)>=4)$long[$source]=$translated;
+		}
+		return strtr($fragment,$long);
+	},$buffer);
+
+	$translated=preg_replace_callback('/\b(title|alt|placeholder|value)="([^"]+)"/u',static function($match) use ($translations){
+		return $match[1].'="'.($translations[trim($match[2])]??$match[2]).'"';
+	},$translated);
+	$translated=preg_replace_callback('/만(\\d+)세 이상 인증/u',static function($match){
+		return $match[1].' year'.($match[1]==='1'?'':'s').' or older';
+	},$translated);
+	$title_translations=[
+		'설정 ‹'=>'Settings ‹',
+		'회원가입관리 ‹'=>'Member Registration ‹',
+	];
+	return strtr($translated,$title_translations);
+}
+
+function cosmosfarm_members_start_admin_translation(){
+	$page=isset($_GET['page'])?sanitize_key(wp_unslash($_GET['page'])):'';
+	$locale=determine_locale();
+	if(is_admin() && str_starts_with($page,'cosmosfarm') && str_starts_with($locale,'en')){
+		ob_start('cosmosfarm_members_translate_admin_output');
+	}
+}
+add_action('admin_init','cosmosfarm_members_start_admin_translation',1);
+
+add_filter('admin_title',function($title){
+	$page=isset($_GET['page'])?sanitize_key(wp_unslash($_GET['page'])):'';
+	if(str_starts_with($page,'cosmosfarm') && str_starts_with(determine_locale(),'en')){
+		$names=[
+			'cosmosfarm_members_setting'=>'Settings',
+			'cosmosfarm_members_policy_service'=>'Terms of Service',
+			'cosmosfarm_members_policy_privacy'=>'Privacy Policy',
+			'cosmosfarm_members_verify_email'=>'Email Verification',
+			'cosmosfarm_members_change_role'=>'Automatic Role Upgrade',
+			'cosmosfarm_members_certification'=>'Identity Verification',
+			'cosmosfarm_members_security'=>'Security',
+			'cosmosfarm_members_exists_check'=>'Duplicate Checks',
+			'cosmosfarm_members_sms_setting'=>'SMS / AlimTalk',
+			'cosmosfarm_members_communication'=>'Communication',
+			'cosmosfarm_members_notification'=>'Notifications',
+			'cosmosfarm_members_message'=>'Messages',
+		];
+		if(isset($names[$page])){
+			$title=preg_replace('/^[^‹]+‹/u',$names[$page].' ‹',$title,1);
+		}
+	}
+	return $title;
+},20);
+
+add_action('admin_head',function(){
+	$page=isset($_GET['page'])?sanitize_key(wp_unslash($_GET['page'])):'';
+	if(!str_starts_with($page,'cosmosfarm') || !str_starts_with(determine_locale(),'en'))return;
+	?>
+	<script>
+	(function(){
+		var titles={
+			cosmosfarm_members_setting:'Settings',
+			cosmosfarm_members_policy_service:'Terms of Service',
+			cosmosfarm_members_policy_privacy:'Privacy Policy',
+			cosmosfarm_members_verify_email:'Email Verification',
+			cosmosfarm_members_change_role:'Automatic Role Upgrade',
+			cosmosfarm_members_certification:'Identity Verification',
+			cosmosfarm_members_security:'Security',
+			cosmosfarm_members_exists_check:'Duplicate Checks',
+			cosmosfarm_members_sms_setting:'SMS / AlimTalk',
+			cosmosfarm_members_communication:'Communication',
+			cosmosfarm_members_notification:'Notifications',
+			cosmosfarm_members_message:'Messages'
+		};
+		var page=<?php echo wp_json_encode($page)?>;
+		if(titles[page]) document.title=document.title.replace(/^[^‹]+‹/u,titles[page]+' ‹');
+	})();
+	</script>
+	<?php
+},99);
+
 add_action('wp_login', 'cosmosfarm_members_subscription_again');
 add_action('cosmosfarm_members_subscription_again', 'cosmosfarm_members_subscription_again');
 function cosmosfarm_members_subscription_again($user_login='', $user=''){

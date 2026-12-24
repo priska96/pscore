@@ -323,6 +323,7 @@ function kboard_translate_admin_output($buffer){
 			'게시글 본문 자동링크 사용'=>'Automatic links in post content',
 			'에디터 textarea를 사용할때 url주소에 자동으로 링크를 생성합니다.'=>'Automatically converts URLs to links when using the textarea editor.',
 			'글 읽기 화면에서도 하단에 게시판 리스트를 보여줍니다.'=>'Shows the board list below the post reader.',
+			'카테고리 변경'=>'Change categories',
 		];
 		uksort($translations,static function($left,$right){
 			return strlen($right)<=>strlen($left);
@@ -346,7 +347,7 @@ function kboard_translate_admin_output($buffer){
 
 function kboard_start_admin_translation(){
 	$page=isset($_GET['page'])?sanitize_key(wp_unslash($_GET['page'])):'';
-	if(is_admin() && str_starts_with($page,'kboard')){
+	if(is_admin() && str_starts_with($page,'kboard') && str_starts_with(determine_locale(),'en')){
 		ob_start('kboard_translate_admin_output');
 	}
 }
@@ -477,7 +478,8 @@ function kboard_settings_menu(){
 	add_submenu_page('kboard_dashboard', __(KBOARD_PAGE_TITLE, 'kboard'), __('최신글 모아보기', 'kboard'), 'manage_kboard', 'kboard_latestview', 'kboard_latestview');
 	add_submenu_page('kboard_dashboard', __(KBOARD_PAGE_TITLE, 'kboard'), __('최신글 모아보기 생성', 'kboard'), 'manage_kboard', 'kboard_latestview_new', 'kboard_latestview_new');
 	add_submenu_page('kboard_dashboard', __(KBOARD_PAGE_TITLE, 'kboard'), __('백업 및 복구', 'kboard'), 'manage_kboard', 'kboard_backup', 'kboard_backup');
-	add_submenu_page('kboard_dashboard', __(KBOARD_PAGE_TITLE, 'kboard'), __('카테고리 변경', 'kboard'), 'manage_kboard', 'kboard_category_update', 'kboard_category_update');
+	$category_update_label=str_starts_with(determine_locale(),'en')?'Change categories':__('카테고리 변경', 'kboard');
+	add_submenu_page('kboard_dashboard', __(KBOARD_PAGE_TITLE, 'kboard'), $category_update_label, 'manage_kboard', 'kboard_category_update', 'kboard_category_update');
 
 	if(KBOARD_CONNECT_COSMOSFARM){
 		add_submenu_page('kboard_dashboard', __(KBOARD_PAGE_TITLE, 'kboard'), __('업데이트', 'kboard'), 'manage_kboard', 'kboard_updates', 'kboard_updates');

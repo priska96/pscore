@@ -5,6 +5,17 @@ function theme_enqueue_styles() {
 }
 add_action( 'wp_enqueue_scripts', 'theme_enqueue_styles' );
 
+function pscore_edu_mobile_menu_script() {
+    wp_enqueue_script(
+        'pscore-edu-mobile-menu',
+        get_stylesheet_directory_uri() . '/mobile-menu.js',
+        array(),
+        '1.0.0',
+        true
+    );
+}
+add_action( 'wp_enqueue_scripts', 'pscore_edu_mobile_menu_script' );
+
 function avada_lang_setup() {
 	$lang = get_stylesheet_directory() . '/languages';
 	load_child_theme_textdomain( 'Avada', $lang );

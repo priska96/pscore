@@ -131,6 +131,146 @@ function kboard_init(){
 }
 add_action('init', 'kboard_init', 5);
 
+function kboard_parse_po_catalog($path){
+	$translations=[];
+	$lines=is_file($path)?file($path,FILE_IGNORE_NEW_LINES):[];
+	$msgid='';
+	$msgstr='';
+	$field='';
+
+	$commit=function() use (&$translations,&$msgid,&$msgstr,&$field){
+		if($msgid!=='' && $msgstr!=='' && preg_match('/[\x{AC00}-\x{D7AF}]/u',$msgid)){
+			$translations[$msgid]=$msgstr;
+		}
+		$msgid='';
+		$msgstr='';
+		$field='';
+	};
+
+	foreach($lines as $line){
+		$line=trim($line);
+		if($line===''){
+			$commit();
+			continue;
+		}
+		if(preg_match('/^(msgid|msgstr)\\s+"(.*)"$/',$line,$match)){
+			$field=$match[1];
+			$value=stripcslashes($match[2]);
+			if($field==='msgid')$msgid=$value;
+			else $msgstr=$value;
+			continue;
+		}
+		if($field && preg_match('/^"(.*)"$/',$line,$match)){
+			$value=stripcslashes($match[1]);
+			if($field==='msgid')$msgid.=$value;
+			else $msgstr.=$value;
+		}
+	}
+	$commit();
+	uksort($translations,static function($left,$right){
+		return strlen($right)<=>strlen($left);
+	});
+	return $translations;
+}
+
+function kboard_translate_admin_output($buffer){
+	static $translations=null;
+	if($translations===null){
+		$translations=kboard_parse_po_catalog(KBOARD_DIR_PATH.'/languages/kboard-en_US.po');
+		$translations += [
+			'SVG 정리 실행'=>'Run SVG cleanup',
+			'XSS 해킹 차단'=>'XSS protection',
+			'보호중'=>'Protected',
+			'사용중'=>'Enabled',
+			'사용안함'=>'Disabled',
+			'첨부파일 깨짐 방지'=>'Attachment compatibility mode',
+			'다운로드 방식'=>'Download method',
+			'PC저장'=>'Save to device',
+			'브라우저'=>'Browser',
+			'첨부파일 용량 제한'=>'Attachment size limit',
+			'서버 최대 크기'=>'Maximum server size',
+			'단위변환 보기'=>'Convert units',
+			'Byte 단위 입력'=>'Enter bytes',
+			'용량 설정 변경'=>'Save size limit',
+			'허용 확장자 제한'=>'Allowed file extensions',
+			'확장자 업데이트'=>'Update extensions',
+			'새글 알림(New) 시간'=>'New post badge duration',
+			'비로그인 CAPTCHA'=>'Guest CAPTCHA',
+			'CAPTCHA 사용하기'=>'Enable CAPTCHA',
+			'CAPTCHA 중지하기'=>'Disable CAPTCHA',
+			'중지됨'=>'Disabled',
+			'네이버 API'=>'Naver API',
+			'카카오 API'=>'Kakao API',
+			'구글 API'=>'Google API',
+			'공공데이터포털 API'=>'Public Data Portal API',
+			'이미지 최적화'=>'Image optimization',
+			'복사 방지 스크립트'=>'Copy protection',
+			'드래그, 우클릭, 복사 방지'=>'Block dragging, right-click and copying',
+			'드래그, 우클릭 방지'=>'Block dragging and right-click',
+			'복사 방지'=>'Prevent copying',
+			'전체 검색시 작성자 포함'=>'Include authors in search',
+			'더 많은 게시글 검색 (OR)'=>'Broader OR search',
+			'검색엔진 항상 읽기 가능'=>'Allow search engines to read',
+			'검색 기능 개선 적용(베타)'=>'Search index (beta)',
+			'전체 재인덱싱 실행'=>'Run full reindex',
+			'설정 저장'=>'Save settings',
+			'설정 변경'=>'Save settings',
+			'게시판 자동설치'=>'Automatic board page',
+			'게시판 이름'=>'Board name',
+			'최신글 이동 페이지'=>'Latest-post destination page',
+			'게시판 숏코드(Shortcode)'=>'Board shortcode',
+			'최신글 숏코드(Shortcode)'=>'Latest-post shortcode',
+			'관리자 페이지에서 게시판 보기'=>'Show board in admin menu',
+			'게시판 스킨 선택'=>'Board skin',
+			'게시글 표시 수'=>'Posts per page',
+			'댓글 사용'=>'Enable comments',
+			'공지사항 글에 댓글 사용'=>'Comments on notices',
+			'댓글 스킨 선택'=>'Comment skin',
+			'글 작성 에디터'=>'Post editor',
+			'리스트 항상 보기'=>'Always show list',
+			'페이지 보기'=>'View page',
+			'스킨 더보기'=>'More skins',
+			'선택하기'=>'Select',
+			'필수'=>'Required',
+			'선택'=>'Optional',
+			'활성화'=>'Enabled',
+			'비활성화'=>'Disabled',
+			'기본'=>'Default',
+			'완료'=>'Complete',
+			'업데이트'=>'Update',
+			'적용'=>'Apply',
+			'최신글 모아보기 이름'=>'Latest posts view name',
+			'최신글 스킨 선택'=>'Latest posts skin',
+			'게시글 표시 수(PC)'=>'Posts on desktop',
+			'게시글 표시 수(모바일)'=>'Posts on mobile',
+			'정렬 순서'=>'Sort order',
+			'모아볼 게시판'=>'Included boards',
+			'제외된 게시판'=>'Excluded boards',
+			'카테고리 변경'=>'Change categories',
+			'기존 카테고리'=>'Current category',
+			'변경후 카테고리'=>'Replacement category',
+			'게시판 목록'=>'Board list',
+			'전체 게시글'=>'All posts',
+			'전체 댓글'=>'All comments',
+			'코스모스팜 대시보드 입니다.'=>'KBoard dashboard',
+			'최신버전 확인 및 운영관련 기능을 사용할 수 있습니다.'=>'Manage KBoard versions and operational settings.',
+			'등록된 상품이 없습니다.'=>'No products available.',
+		];
+		uksort($translations,static function($left,$right){
+			return strlen($right)<=>strlen($left);
+		});
+	}
+	return strtr($buffer,$translations);
+}
+
+function kboard_start_admin_translation(){
+	$page=isset($_GET['page'])?sanitize_key(wp_unslash($_GET['page'])):'';
+	if(is_admin() && str_starts_with($page,'kboard')){
+		ob_start('kboard_translate_admin_output');
+	}
+}
+add_action('admin_init','kboard_start_admin_translation',1);
+
 /**
  * 테마 헤더에 정보 출력
  */

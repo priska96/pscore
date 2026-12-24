@@ -13,3 +13,5 @@ __pycache__
 backupConfigs
 
 EDU/currentPlugins
+/EDU/local/private/
+/EDU/local/.env

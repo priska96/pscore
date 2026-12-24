@@ -104,7 +104,6 @@ a.kboard-ocean-gallery-button-small,
 #kboard-ocean-gallery-editor .kboard-attr-title input{width:100% !important;height:40px;box-sizing:border-box}
 #kboard-ocean-gallery-editor .kboard-content,#kboard-ocean-gallery-editor .note-editor{width:100% !important;max-width:100% !important;display:block}
 #kboard-ocean-gallery-editor{container-type:inline-size}
-
 @container (max-width:600px){
 	#kboard-ocean-gallery-editor .kboard-attr-row{grid-template-columns:minmax(0,1fr) !important;gap:6px !important}
 	#kboard-ocean-gallery-editor .kboard-attr-row .attr-name{grid-column:1 !important;width:100% !important;max-width:100% !important;min-height:0 !important;padding:10px 12px !important;position:static !important}

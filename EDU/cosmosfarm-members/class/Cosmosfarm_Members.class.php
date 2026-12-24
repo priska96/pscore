@@ -57,39 +57,40 @@ final class Cosmosfarm_Members {
 		global $_wp_last_utility_menu;
 		
 		$option = get_cosmosfarm_members_option();
+		$english=str_starts_with(determine_locale(),'en');
 		
 		$_wp_last_utility_menu++;
-		add_menu_page('코스모스팜 회원관리', '회원가입관리', 'manage_options', 'cosmosfarm_members_setting', array($this, 'setting'), COSMOSFARM_MEMBERS_URL . '/images/icon.png', $_wp_last_utility_menu);
-		add_submenu_page('cosmosfarm_members_setting', '설정', '설정', 'manage_options', 'cosmosfarm_members_setting');
-		add_submenu_page('cosmosfarm_members_setting', '이용약관', '이용약관', 'manage_options', 'cosmosfarm_members_policy_service', array($this, 'policy_service'));
-		add_submenu_page('cosmosfarm_members_setting', '개인정보', '개인정보', 'manage_options', 'cosmosfarm_members_policy_privacy', array($this, 'policy_privacy'));
-		add_submenu_page('cosmosfarm_members_setting', '이메일 인증 가입', '이메일 인증 가입', 'manage_options', 'cosmosfarm_members_verify_email', array($this, 'verify_email_setting'));
-		add_submenu_page('cosmosfarm_members_setting', '자동 등업 관리', '자동 등업 관리', 'manage_options', 'cosmosfarm_members_change_role', array($this, 'change_role_setting'));
-		add_submenu_page('cosmosfarm_members_setting', '본인인증', '본인인증', 'manage_options', 'cosmosfarm_members_certification', array($this, 'certification'));
-		add_submenu_page('cosmosfarm_members_setting', '보안설정', '보안설정', 'manage_options', 'cosmosfarm_members_security', array($this, 'security_setting'));
+		add_menu_page($english?'Cosmosfarm Members':'코스모스팜 회원관리', $english?'Member Registration':'회원가입관리', 'manage_options', 'cosmosfarm_members_setting', array($this, 'setting'), COSMOSFARM_MEMBERS_URL . '/images/icon.png', $_wp_last_utility_menu);
+		add_submenu_page('cosmosfarm_members_setting', $english?'Settings':'설정', $english?'Settings':'설정', 'manage_options', 'cosmosfarm_members_setting');
+		add_submenu_page('cosmosfarm_members_setting', $english?'Terms of Service':'이용약관', $english?'Terms of Service':'이용약관', 'manage_options', 'cosmosfarm_members_policy_service', array($this, 'policy_service'));
+		add_submenu_page('cosmosfarm_members_setting', $english?'Privacy Policy':'개인정보', $english?'Privacy Policy':'개인정보', 'manage_options', 'cosmosfarm_members_policy_privacy', array($this, 'policy_privacy'));
+		add_submenu_page('cosmosfarm_members_setting', $english?'Email Verification':'이메일 인증 가입', $english?'Email Verification':'이메일 인증 가입', 'manage_options', 'cosmosfarm_members_verify_email', array($this, 'verify_email_setting'));
+		add_submenu_page('cosmosfarm_members_setting', $english?'Automatic Role Upgrade':'자동 등업 관리', $english?'Automatic Role Upgrade':'자동 등업 관리', 'manage_options', 'cosmosfarm_members_change_role', array($this, 'change_role_setting'));
+		add_submenu_page('cosmosfarm_members_setting', $english?'Identity Verification':'본인인증', $english?'Identity Verification':'본인인증', 'manage_options', 'cosmosfarm_members_certification', array($this, 'certification'));
+		add_submenu_page('cosmosfarm_members_setting', $english?'Security':'보안설정', $english?'Security':'보안설정', 'manage_options', 'cosmosfarm_members_security', array($this, 'security_setting'));
 		
 		if($option->save_activity_history){
-			add_submenu_page('cosmosfarm_members_setting', '개인정보 활동 기록', '개인정보 활동 기록', 'manage_options', 'cosmosfarm_members_activity_history', array($this, 'activity_history'));
+			add_submenu_page('cosmosfarm_members_setting', $english?'Privacy Activity Log':'개인정보 활동 기록', $english?'Privacy Activity Log':'개인정보 활동 기록', 'manage_options', 'cosmosfarm_members_activity_history', array($this, 'activity_history'));
 		}
 		
-		add_submenu_page('cosmosfarm_members_setting', '중복확인 설정', '중복확인 설정', 'manage_options', 'cosmosfarm_members_exists_check', array($this, 'exists_check_setting'));
-		add_submenu_page('cosmosfarm_members_setting', 'SMS/알림톡 설정', 'SMS/알림톡 설정', 'manage_options', 'cosmosfarm_members_sms_setting', array($this, 'sms_setting'));
+		add_submenu_page('cosmosfarm_members_setting', $english?'Duplicate Checks':'중복확인 설정', $english?'Duplicate Checks':'중복확인 설정', 'manage_options', 'cosmosfarm_members_exists_check', array($this, 'exists_check_setting'));
+		add_submenu_page('cosmosfarm_members_setting', $english?'SMS / AlimTalk':'SMS/알림톡 설정', $english?'SMS / AlimTalk':'SMS/알림톡 설정', 'manage_options', 'cosmosfarm_members_sms_setting', array($this, 'sms_setting'));
 		
 		if($option->alimtalk_service == 'alimtalk'){
-			add_submenu_page('cosmosfarm_members_setting', '알림톡 템플릿 설정', '알림톡 템플릿 설정', 'manage_options', 'cosmosfarm_members_alimtalk_template_setting', array($this, 'alimtalk_template_setting'));
+			add_submenu_page('cosmosfarm_members_setting', $english?'AlimTalk Templates':'알림톡 템플릿 설정', $english?'AlimTalk Templates':'알림톡 템플릿 설정', 'manage_options', 'cosmosfarm_members_alimtalk_template_setting', array($this, 'alimtalk_template_setting'));
 		}
 		
-		add_submenu_page('cosmosfarm_members_setting', '커뮤니케이션', '커뮤니케이션', 'manage_options', 'cosmosfarm_members_communication', array($this, 'communication_setting'));
+		add_submenu_page('cosmosfarm_members_setting', $english?'Communication':'커뮤니케이션', $english?'Communication':'커뮤니케이션', 'manage_options', 'cosmosfarm_members_communication', array($this, 'communication_setting'));
 		
 		if($option->notifications_page_id){
-			add_submenu_page('cosmosfarm_members_setting', '알림 목록', '알림 목록', 'manage_options', 'cosmosfarm_members_notification', array($this, 'notification'));
+			add_submenu_page('cosmosfarm_members_setting', $english?'Notifications':'알림 목록', $english?'Notifications':'알림 목록', 'manage_options', 'cosmosfarm_members_notification', array($this, 'notification'));
 		}
 		if($option->messages_page_id){
-			add_submenu_page('cosmosfarm_members_setting', '쪽지 목록', '쪽지 목록', 'manage_options', 'cosmosfarm_members_message', array($this, 'message'));
+			add_submenu_page('cosmosfarm_members_setting', $english?'Messages':'쪽지 목록', $english?'Messages':'쪽지 목록', 'manage_options', 'cosmosfarm_members_message', array($this, 'message'));
 		}
 		
-		add_submenu_page('cosmosfarm_members_setting', '정기결제 설정', '정기결제 설정', 'manage_options', 'cosmosfarm_subscription_settting', array($this, 'subscription_settting'));
-		add_submenu_page('cosmosfarm_members_setting', '메일침프 설정', '메일침프 설정', 'manage_options', 'cosmosfarm_mailchimp_setting', array($this, 'mailchimp_setting'));
+		add_submenu_page('cosmosfarm_members_setting', $english?'Subscription Settings':'정기결제 설정', $english?'Subscription Settings':'정기결제 설정', 'manage_options', 'cosmosfarm_subscription_settting', array($this, 'subscription_settting'));
+		add_submenu_page('cosmosfarm_members_setting', $english?'Mailchimp':'메일침프 설정', $english?'Mailchimp':'메일침프 설정', 'manage_options', 'cosmosfarm_mailchimp_setting', array($this, 'mailchimp_setting'));
 		
 		if($option->subscription_checkout_page_id){
 			$_wp_last_utility_menu++;

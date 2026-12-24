@@ -1,12 +1,12 @@
 <?php if(!defined('ABSPATH')) exit;?>
 <div class="wrap">
 	<div style="float:left;margin:7px 8px 0 0;width:36px;height:34px;background:url(<?php echo COSMOSFARM_MEMBERS_URL . '/images/icon-big.png'?>) left top no-repeat;"></div>
-	<h1 class="wp-heading-inline">코스모스팜 회원관리</h1>
-	<a href="https://www.cosmosfarm.com/" class="page-title-action" onclick="window.open(this.href);return false;">홈페이지</a>
-	<a href="https://www.cosmosfarm.com/threads" class="page-title-action" onclick="window.open(this.href);return false;">커뮤니티</a>
-	<a href="https://www.cosmosfarm.com/support" class="page-title-action" onclick="window.open(this.href);return false;">고객지원</a>
-	<a href="https://blog.cosmosfarm.com/" class="page-title-action" onclick="window.open(this.href);return false;">블로그</a>
-	<p>코스모스팜 회원관리는 한국형 회원가입 레이아웃과 기능을 제공합니다.</p>
+	<h1 class="wp-heading-inline"><?php echo esc_html(edu_members_label('코스모스팜 회원관리')); ?></h1>
+	<a href="https://www.cosmosfarm.com/" class="page-title-action" onclick="window.open(this.href);return false;"><?php echo esc_html(edu_members_label('홈페이지')); ?></a>
+	<a href="https://www.cosmosfarm.com/threads" class="page-title-action" onclick="window.open(this.href);return false;"><?php echo esc_html(edu_members_label('커뮤니티')); ?></a>
+	<a href="https://www.cosmosfarm.com/support" class="page-title-action" onclick="window.open(this.href);return false;"><?php echo esc_html(edu_members_label('고객지원')); ?></a>
+	<a href="https://blog.cosmosfarm.com/" class="page-title-action" onclick="window.open(this.href);return false;"><?php echo esc_html(edu_members_label('블로그')); ?></a>
+	<p><?php echo esc_html(edu_members_label('코스모스팜 회원관리는 한국형 회원가입 레이아웃과 기능을 제공합니다.')); ?></p>
 	
 	<hr class="wp-header-end">
 	
@@ -16,32 +16,32 @@
 		
 		<h2 class="nav-tab-wrapper">
 			<a href="<?php echo admin_url("admin.php?page=cosmosfarm_members_sms_setting&tab=sms")?>" class="nav-tab<?php if($tab == 'sms'):?> nav-tab-active<?php endif?>">SMS</a>
-			<a href="<?php echo admin_url("admin.php?page=cosmosfarm_members_sms_setting&tab=alimtalk")?>" class="nav-tab<?php if($tab == 'alimtalk'):?> nav-tab-active<?php endif?>">알림톡</a>
+			<a href="<?php echo admin_url("admin.php?page=cosmosfarm_members_sms_setting&tab=alimtalk")?>" class="nav-tab<?php if($tab == 'alimtalk'):?> nav-tab-active<?php endif?>"><?php echo esc_html(edu_members_label('알림톡')); ?></a>
 		</h2>
 		
 		<table class="form-table">
 			<tbody>
 				<tr valign="top">
-					<th scope="row"><label>현재 서버 IP 주소</label></th>
+					<th scope="row"><label><?php echo esc_html(edu_members_label('현재 서버 IP 주소')); ?></label></th>
 					<td>
 						<?php echo $_SERVER['SERVER_ADDR']?>
 					</td>
 				</tr>
 				<tr valign="top">
-					<th scope="row"><label for="cosmosfarm_members_alimtalk_service">SMS 서비스</label></th>
+					<th scope="row"><label for="cosmosfarm_members_alimtalk_service"><?php echo esc_html(edu_members_label('SMS 서비스')); ?></label></th>
 					<td>
 						<select id="cosmosfarm_members_alimtalk_service" name="cosmosfarm_members_alimtalk_service">
-							<option value="">사용중지</option>
-							<option value="alimtalk"<?php if($option->alimtalk_service == 'alimtalk'):?> selected<?php endif?>>알림톡</option>
+							<option value=""><?php echo esc_html(edu_members_label('사용중지')); ?></option>
+							<option value="alimtalk"<?php if($option->alimtalk_service == 'alimtalk'):?> selected<?php endif?>><?php echo esc_html(edu_members_label('알림톡')); ?></option>
 						</select>
-						<p class="description">SMS 보내기 서비스 제공업체를 선택하세요.</p>
-						<p class="description">서비스 제공업체를 변경한 다음 저장하면 추가 설정이 표시됩니다.</p>
+						<p class="description"><?php echo esc_html(edu_members_label('SMS 보내기 서비스 제공업체를 선택하세요.')); ?></p>
+						<p class="description"><?php echo esc_html(edu_members_label('서비스 제공업체를 변경한 다음 저장하면 추가 설정이 표시됩니다.')); ?></p>
 					</td>
 				</tr>
 				<tr valign="top">
 					<th scope="row"></th>
 					<td>
-						<a href="https://blog.naver.com/PostView.nhn?blogId=chan2rrj&logNo=221205995135" onclick="window.open(this.href);return false;">카카오 알림톡 서비스 세팅하는 방법</a>
+						<a href="https://blog.naver.com/PostView.nhn?blogId=chan2rrj&logNo=221205995135" onclick="window.open(this.href);return false;"><?php echo esc_html(edu_members_label('카카오 알림톡 서비스 세팅하는 방법')); ?></a>
 					</td>
 				</tr>
 				<tr valign="top">
@@ -57,7 +57,7 @@
 					</td>
 				</tr>
 				<tr valign="top">
-					<th scope="row"><label for="cosmosfarm_members_alimtalk_plusfriend_id">플러스친구 ID</label></th>
+					<th scope="row"><label for="cosmosfarm_members_alimtalk_plusfriend_id"><?php echo esc_html(edu_members_label('플러스친구 ID')); ?></label></th>
 					<td>
 						<?php
 						$sms = get_cosmosfarm_members_sms();
@@ -73,8 +73,8 @@
 						<?php endif?>
 						
 						<?php if(!$option->alimtalk_template):?>
-						<p class="description">사용 가능한 템플릿이 없습니다.<br>
-						<a href="<?php echo admin_url('admin.php?page=cosmosfarm_members_alimtalk_template_setting')?>">알림톡 템플릿 설정</a> 페이지에서 템플릿을 등록할 수 있습니다.
+						<p class="description"><?php echo esc_html(edu_members_label('사용 가능한 템플릿이 없습니다.')); ?><br>
+						<a href="<?php echo admin_url('admin.php?page=cosmosfarm_members_alimtalk_template_setting')?>"><?php echo esc_html(edu_members_label('알림톡 템플릿 설정')); ?></a> <?php echo esc_html(edu_members_label('페이지에서 템플릿을 등록할 수 있습니다.')); ?>
 						</p>
 						<?php endif?>
 					</td>
@@ -82,7 +82,7 @@
 				<tr valign="top">
 					<th scope="row"></th>
 					<td>
-						<button type="button" class="button" onclick="cosmosfarm_members_open_sms_form()">SMS 보내기 테스트</button>
+						<button type="button" class="button" onclick="cosmosfarm_members_open_sms_form()"><?php echo esc_html(edu_members_label('SMS 보내기 테스트')); ?></button>
 					</td>
 				</tr>
 				<tr valign="top">
@@ -102,7 +102,7 @@
 		</table>
 		
 		<p class="submit">
-			<input type="submit" class="button-primary" value="변경 사항 저장">
+			<input type="submit" class="button-primary" value="<?php echo esc_attr(edu_members_label('변경 사항 저장')); ?>">
 		</p>
 	</form>
 </div>

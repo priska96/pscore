@@ -10,6 +10,8 @@ Author URI: https://github.com/priska96
 */
 
 defined('ABSPATH') || exit;
+require_once __DIR__ . '/admin-labels.php';
+
 
 define('COSMOSFARM_MEMBERS_MIGRATION_VERSION', '2.0.0');
 define('COSMOSFARM_MEMBERS_MIGRATION_DIR_PATH', __DIR__);
@@ -34,7 +36,7 @@ function pscore_members_migration_admin_menu(){
 	global $_wp_last_object_menu;
 	
 	//add_menu_page('회원 데이터 관리', '회원 데이터 관리', 'manage_options', 'pscore_members_migration_csv', 'pscore_members_migration_csv', '', $_wp_last_object_menu);
-	add_submenu_page('users.php', 'CSV 파일 관리', 'CSV 파일 관리', 'manage_options', 'pscore_members_migration_csv', 'pscore_members_migration_csv');
+	add_submenu_page('users.php', edu_migration_label('CSV 파일 관리'), edu_migration_label('CSV 파일 관리'), 'manage_options', 'pscore_members_migration_csv', 'pscore_members_migration_csv');
 }
 
 function pscore_members_migration_csv(){

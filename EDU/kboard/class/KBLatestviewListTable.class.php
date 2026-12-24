@@ -85,7 +85,7 @@ class KBLatestviewListTable extends WP_List_Table {
 		echo '</td>';
 		
 		echo '<td>';
-		echo "{$item->rpp}개";
+		echo (int) $item->rpp . (str_starts_with(determine_locale(), 'en') ? ((int) $item->rpp === 1 ? ' item' : ' items') : '개');
 		echo '</td>';
 		
 		echo '<td>';

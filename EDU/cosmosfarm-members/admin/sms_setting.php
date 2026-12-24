@@ -1,12 +1,12 @@
 <?php if(!defined('ABSPATH')) exit;?>
 <div class="wrap">
 	<div style="float:left;margin:7px 8px 0 0;width:36px;height:34px;background:url(<?php echo COSMOSFARM_MEMBERS_URL . '/images/icon-big.png'?>) left top no-repeat;"></div>
-	<h1 class="wp-heading-inline">코스모스팜 회원관리</h1>
-	<a href="https://www.cosmosfarm.com/" class="page-title-action" onclick="window.open(this.href);return false;">홈페이지</a>
-	<a href="https://www.cosmosfarm.com/threads" class="page-title-action" onclick="window.open(this.href);return false;">커뮤니티</a>
-	<a href="https://www.cosmosfarm.com/support" class="page-title-action" onclick="window.open(this.href);return false;">고객지원</a>
-	<a href="https://blog.cosmosfarm.com/" class="page-title-action" onclick="window.open(this.href);return false;">블로그</a>
-	<p>코스모스팜 회원관리는 한국형 회원가입 레이아웃과 기능을 제공합니다.</p>
+	<h1 class="wp-heading-inline"><?php echo esc_html(edu_members_label('코스모스팜 회원관리')); ?></h1>
+	<a href="https://www.cosmosfarm.com/" class="page-title-action" onclick="window.open(this.href);return false;"><?php echo esc_html(edu_members_label('홈페이지')); ?></a>
+	<a href="https://www.cosmosfarm.com/threads" class="page-title-action" onclick="window.open(this.href);return false;"><?php echo esc_html(edu_members_label('커뮤니티')); ?></a>
+	<a href="https://www.cosmosfarm.com/support" class="page-title-action" onclick="window.open(this.href);return false;"><?php echo esc_html(edu_members_label('고객지원')); ?></a>
+	<a href="https://blog.cosmosfarm.com/" class="page-title-action" onclick="window.open(this.href);return false;"><?php echo esc_html(edu_members_label('블로그')); ?></a>
+	<p><?php echo esc_html(edu_members_label('코스모스팜 회원관리는 한국형 회원가입 레이아웃과 기능을 제공합니다.')); ?></p>
 	
 	<hr class="wp-header-end">
 	
@@ -16,61 +16,61 @@
 		
 		<h2 class="nav-tab-wrapper">
 			<a href="<?php echo admin_url("admin.php?page=cosmosfarm_members_sms_setting&tab=sms")?>" class="nav-tab<?php if($tab == 'sms'):?> nav-tab-active<?php endif?>">SMS</a>
-			<a href="<?php echo admin_url("admin.php?page=cosmosfarm_members_sms_setting&tab=alimtalk")?>" class="nav-tab<?php if($tab == 'alimtalk'):?> nav-tab-active<?php endif?>">알림톡</a>
+			<a href="<?php echo admin_url("admin.php?page=cosmosfarm_members_sms_setting&tab=alimtalk")?>" class="nav-tab<?php if($tab == 'alimtalk'):?> nav-tab-active<?php endif?>"><?php echo esc_html(edu_members_label('알림톡')); ?></a>
 		</h2>
 		
 		<table class="form-table">
 			<tbody>
 				<tr valign="top">
-					<th scope="row"><label>현재 서버 IP 주소</label></th>
+					<th scope="row"><label><?php echo esc_html(edu_members_label('현재 서버 IP 주소')); ?></label></th>
 					<td>
 						<?php echo $_SERVER['SERVER_ADDR']?>
 					</td>
 				</tr>
 				<tr valign="top">
-					<th scope="row"><label for="cosmosfarm_members_sms_service">SMS 서비스</label></th>
+					<th scope="row"><label for="cosmosfarm_members_sms_service"><?php echo esc_html(edu_members_label('SMS 서비스')); ?></label></th>
 					<td>
 						<select id="cosmosfarm_members_sms_service" name="cosmosfarm_members_sms_service">
-							<option value="">사용중지</option>
-							<option value="cafe24"<?php if($option->sms_service == 'cafe24'):?> selected<?php endif?>>카페24</option>
-							<option value="toast_cloud"<?php if($option->sms_service == 'toast_cloud'):?> selected<?php endif?>>토스트 클라우드</option>
+							<option value=""><?php echo esc_html(edu_members_label('사용중지')); ?></option>
+							<option value="cafe24"<?php if($option->sms_service == 'cafe24'):?> selected<?php endif?>><?php echo esc_html(edu_members_label('카페24')); ?></option>
+							<option value="toast_cloud"<?php if($option->sms_service == 'toast_cloud'):?> selected<?php endif?>><?php echo esc_html(edu_members_label('토스트 클라우드')); ?></option>
 						</select>
-						<p class="description">SMS 보내기 서비스 제공업체를 선택하세요.</p>
-						<p class="description">서비스 제공업체를 변경한 다음 저장하면 추가 설정이 표시됩니다.</p>
+						<p class="description"><?php echo esc_html(edu_members_label('SMS 보내기 서비스 제공업체를 선택하세요.')); ?></p>
+						<p class="description"><?php echo esc_html(edu_members_label('서비스 제공업체를 변경한 다음 저장하면 추가 설정이 표시됩니다.')); ?></p>
 					</td>
 				</tr>
 				<?php if($option->sms_service == 'cafe24'):?>
 				<tr valign="top">
 					<th scope="row"></th>
 					<td>
-						<a href="https://blog.naver.com/PostView.nhn?blogId=chan2rrj&logNo=221105544348" onclick="window.open(this.href);return false;">카페24 SMS 서비스 세팅하는 방법</a>
+						<a href="https://blog.naver.com/PostView.nhn?blogId=chan2rrj&logNo=221105544348" onclick="window.open(this.href);return false;"><?php echo esc_html(edu_members_label('카페24 SMS 서비스 세팅하는 방법')); ?></a>
 					</td>
 				</tr>
 				<tr valign="top">
-					<th scope="row"><label for="cosmosfarm_members_sms_caller1">발신번호</label></th>
+					<th scope="row"><label for="cosmosfarm_members_sms_caller1"><?php echo esc_html(edu_members_label('발신번호')); ?></label></th>
 					<td>
 						<input type="text" id="cosmosfarm_members_sms_caller1" name="cosmosfarm_members_sms_caller1" value="<?php echo $option->sms_caller1?>" style="width:70px">
 						-
 						<input type="text" id="cosmosfarm_members_sms_caller2" name="cosmosfarm_members_sms_caller2" value="<?php echo $option->sms_caller2?>" style="width:70px">
 						-
 						<input type="text" id="cosmosfarm_members_sms_caller3" name="cosmosfarm_members_sms_caller3" value="<?php echo $option->sms_caller3?>" style="width:70px">
-						<p class="description">1577, 1588 등 대표전화번호로 설정할 경우 첫 번째와 두 번째 필드에 입력해주세요.</p>
+						<p class="description"><?php echo esc_html(edu_members_label('1577, 1588 등 대표전화번호로 설정할 경우 첫 번째와 두 번째 필드에 입력해주세요.')); ?></p>
 					</td>
 				</tr>
 				<tr valign="top">
-					<th scope="row"><label for="cosmosfarm_members_sms_cafe24_id">카페24 SMS 아이디</label></th>
+					<th scope="row"><label for="cosmosfarm_members_sms_cafe24_id"><?php echo esc_html(edu_members_label('카페24 SMS 아이디')); ?></label></th>
 					<td>
 						<input type="text" id="cosmosfarm_members_sms_cafe24_id" name="cosmosfarm_members_sms_cafe24_id" value="<?php echo $option->sms_cafe24_id?>">
 					</td>
 				</tr>
 				<tr valign="top">
-					<th scope="row"><label for="cosmosfarm_members_sms_cafe24_secret">카페24 SMS 인증키</label></th>
+					<th scope="row"><label for="cosmosfarm_members_sms_cafe24_secret"><?php echo esc_html(edu_members_label('카페24 SMS 인증키')); ?></label></th>
 					<td>
 						<input type="text" id="cosmosfarm_members_sms_cafe24_secret" name="cosmosfarm_members_sms_cafe24_secret" class="regular-text" value="<?php echo $option->sms_cafe24_secret?>">
 					</td>
 				</tr>
 				<tr valign="top">
-					<th scope="row">잔여건수</th>
+					<th scope="row"><?php echo esc_html(edu_members_label('잔여건수')); ?></th>
 					<td>
 						<?php
 						$sms = get_cosmosfarm_members_sms();
@@ -87,25 +87,25 @@
 				<tr valign="top">
 					<th scope="row"></th>
 					<td>
-						<button type="button" class="button" onclick="cosmosfarm_members_open_sms_form()">SMS 보내기 테스트</button>
+						<button type="button" class="button" onclick="cosmosfarm_members_open_sms_form()"><?php echo esc_html(edu_members_label('SMS 보내기 테스트')); ?></button>
 					</td>
 				</tr>
 				<?php elseif($option->sms_service == 'toast_cloud'):?>
 				<tr valign="top">
 					<th scope="row"></th>
 					<td>
-						<a href="https://blog.naver.com/PostView.nhn?blogId=chan2rrj&logNo=221205995135" onclick="window.open(this.href);return false;">토스트 클라우드 SMS 서비스 세팅하는 방법</a>
+						<a href="https://blog.naver.com/PostView.nhn?blogId=chan2rrj&logNo=221205995135" onclick="window.open(this.href);return false;"><?php echo esc_html(edu_members_label('토스트 클라우드 SMS 서비스 세팅하는 방법')); ?></a>
 					</td>
 				</tr>
 				<tr valign="top">
-					<th scope="row"><label for="cosmosfarm_members_sms_caller1">발신번호</label></th>
+					<th scope="row"><label for="cosmosfarm_members_sms_caller1"><?php echo esc_html(edu_members_label('발신번호')); ?></label></th>
 					<td>
 						<input type="text" id="cosmosfarm_members_sms_caller1" name="cosmosfarm_members_sms_caller1" value="<?php echo $option->sms_caller1?>" style="width:60px">
 						-
 						<input type="text" id="cosmosfarm_members_sms_caller2" name="cosmosfarm_members_sms_caller2" value="<?php echo $option->sms_caller2?>" style="width:70px">
 						-
 						<input type="text" id="cosmosfarm_members_sms_caller3" name="cosmosfarm_members_sms_caller3" value="<?php echo $option->sms_caller3?>" style="width:70px">
-						<p class="description">1577, 1588 등 대표전화번호로 설정할 경우 첫 번째와 두 번째 필드에 입력해주세요.</p>
+						<p class="description"><?php echo esc_html(edu_members_label('1577, 1588 등 대표전화번호로 설정할 경우 첫 번째와 두 번째 필드에 입력해주세요.')); ?></p>
 					</td>
 				</tr>
 				<tr valign="top">
@@ -117,7 +117,7 @@
 				<tr valign="top">
 					<th scope="row"></th>
 					<td>
-						<button type="button" class="button" onclick="cosmosfarm_members_open_sms_form()">SMS 보내기 테스트</button>
+						<button type="button" class="button" onclick="cosmosfarm_members_open_sms_form()"><?php echo esc_html(edu_members_label('SMS 보내기 테스트')); ?></button>
 					</td>
 				</tr>
 				<?php endif?>
@@ -138,7 +138,7 @@
 		</table>
 		
 		<p class="submit">
-			<input type="submit" class="button-primary" value="변경 사항 저장">
+			<input type="submit" class="button-primary" value="<?php echo esc_attr(edu_members_label('변경 사항 저장')); ?>">
 		</p>
 	</form>
 </div>

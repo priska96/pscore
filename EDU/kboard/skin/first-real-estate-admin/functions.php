@@ -299,9 +299,9 @@ if(!function_exists('kboard_first_real_estate_admin_extends_setting')){
 	function kboard_first_real_estate_admin_extends_setting($html, $meta, $board_id){
 		echo '<table class="form-table"><tbody>';
 		echo '<tr valign="top">';
-		echo '<th scope="row">지도 및 주소 검색</th><td>';
-		echo '<p>Leaflet, OpenStreetMap 및 Nominatim을 사용하며 Google API 키는 필요하지 않습니다.</p>';
-		echo '<p class="description">주소 검색은 사용자가 직접 검색할 때만 실행되며 결과는 한 달 동안 캐시됩니다.</p>';
+		echo '<th scope="row">' . esc_html(edu_kboard_label('지도 및 주소 검색')) . '</th><td>';
+		echo '<p>' . esc_html(edu_kboard_label('Leaflet, OpenStreetMap 및 Nominatim을 사용하며 Google API 키는 필요하지 않습니다.')) . '</p>';
+		echo '<p class="description">' . esc_html(edu_kboard_label('주소 검색은 사용자가 직접 검색할 때만 실행되며 결과는 한 달 동안 캐시됩니다.')) . '</p>';
 		echo '</td></tr>';
 
 		echo '</tbody></table>';

@@ -15,8 +15,8 @@ class Cosmosfarm_Members_Subscription_Item_Table_Columns {
 		$columns = array(
 			'cb' => '<input type="checkbox" />',
 			'title' => __('Title'),
-			'subscription_item_user' => '사용자',
-			'subscription_item_end_datetime' => '만료일',
+			'subscription_item_user' => edu_members_label('사용자'),
+			'subscription_item_end_datetime' => edu_members_label('만료일'),
 			'date' => __('Date'),
 		);
 		return $columns;

@@ -14,7 +14,7 @@
 			<tr valign="top">
 				<th scope="row"></th>
 				<td>
-					웹호스팅의 하드와 데이터베이스 전체 백업기능이 있다면 먼저 웹호스팅의 백업 기능을 사용해보세요.
+					<?php echo esc_html(edu_kboard_label('웹호스팅의 하드와 데이터베이스 전체 백업기능이 있다면 먼저 웹호스팅의 백업 기능을 사용해보세요.')); ?>
 				</td>
 			</tr>
 			<tr valign="top">

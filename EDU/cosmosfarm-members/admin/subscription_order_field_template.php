@@ -120,7 +120,7 @@ if($field_type == 'buyer_name'):?>
 		?>
 		<select id="cosmosfarm_members_subscription_order_<?php echo esc_attr($field['meta_key'])?>" class="regular-text" name="<?php echo esc_attr($field['meta_key'])?>">
 			<?php for($i=9; $i<=18; $i+=1):?>
-			<option value="<?php echo $i?>시"<?php if("{$i}시" == $meta_value):?> checked<?php endif?>><?php echo $i?>시</option>
+			<option value="<?php echo $i?>시"<?php if("{$i}시" == $meta_value):?> checked<?php endif?>><?php echo str_starts_with(determine_locale(),'en') ? sprintf('%02d:00',$i) : $i.'시'; ?></option>
 			<?php endfor?>
 		</select>
 	</td>
@@ -133,11 +133,11 @@ if($field_type == 'buyer_name'):?>
 		$meta_value = get_post_meta($order->ID(), $field['meta_key'], true);
 		?>
 		<select id="cosmosfarm_members_subscription_order_<?php echo esc_attr($field['meta_key'])?>" class="regular-text" name="<?php echo esc_attr($field['meta_key'])?>">
-			<option value="월요일"<?php if('월요일' == $meta_value):?> checked<?php endif?>>월요일</option>
-			<option value="화요일"<?php if('화요일' == $meta_value):?> checked<?php endif?>>화요일</option>
-			<option value="수요일"<?php if('수요일' == $meta_value):?> checked<?php endif?>>수요일</option>
-			<option value="목요일"<?php if('목요일' == $meta_value):?> checked<?php endif?>>목요일</option>
-			<option value="금요일"<?php if('금요일' == $meta_value):?> checked<?php endif?>>금요일</option>
+			<option value="월요일"<?php if('월요일' == $meta_value):?> checked<?php endif?>><?php echo esc_html(edu_members_label('월요일')); ?></option>
+			<option value="화요일"<?php if('화요일' == $meta_value):?> checked<?php endif?>><?php echo esc_html(edu_members_label('화요일')); ?></option>
+			<option value="수요일"<?php if('수요일' == $meta_value):?> checked<?php endif?>><?php echo esc_html(edu_members_label('수요일')); ?></option>
+			<option value="목요일"<?php if('목요일' == $meta_value):?> checked<?php endif?>><?php echo esc_html(edu_members_label('목요일')); ?></option>
+			<option value="금요일"<?php if('금요일' == $meta_value):?> checked<?php endif?>><?php echo esc_html(edu_members_label('금요일')); ?></option>
 		</select>
 	</td>
 </tr>

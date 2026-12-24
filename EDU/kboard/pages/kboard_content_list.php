@@ -89,7 +89,7 @@ function kboard_content_list_filter(form){
 function kboard_content_list_move_to_board(){
 	var board_id = jQuery('#move-to-board').val();
 	if(!board_id){
-		alert('게시판을 선택해주세요.');
+		alert('<?php echo esc_js(edu_kboard_label('게시판을 선택해주세요.')); ?>');
 		return false;
 	}
 	var url = '<?php echo admin_url('admin.php') ?>';
@@ -100,15 +100,15 @@ function kboard_content_list_move_to_board(){
 
 jQuery(document).ready(function(){
 	jQuery('.kboard-content-datepicker').datepicker({
-		closeText : '닫기',
-		prevText : '이전달',
-		nextText : '다음달',
-		currentText : '오늘',
-		monthNames : [ '1월', '2월', '3월', '4월', '5월', '6월', '7월', '8월', '9월', '10월', '11월', '12월' ],
-		monthNamesShort : [ '1월', '2월', '3월', '4월', '5월', '6월', '7월', '8월', '9월', '10월', '11월', '12월' ],
-		dayNames : [ '일', '월', '화', '수', '목', '금', '토' ],
-		dayNamesShort : [ '일', '월', '화', '수', '목', '금', '토' ],
-		dayNamesMin : [ '일', '월', '화', '수', '목', '금', '토' ],
+		closeText : (document.documentElement.lang.startsWith('en') ? "Close" : '닫기'),
+		prevText : (document.documentElement.lang.startsWith('en') ? "Previous month" : '이전달'),
+		nextText : (document.documentElement.lang.startsWith('en') ? "Next month" : '다음달'),
+		currentText : (document.documentElement.lang.startsWith('en') ? "Today" : '오늘'),
+		monthNames : (document.documentElement.lang.startsWith('en') ? ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"] : [ '1월', '2월', '3월', '4월', '5월', '6월', '7월', '8월', '9월', '10월', '11월', '12월' ]),
+		monthNamesShort : (document.documentElement.lang.startsWith('en') ? ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"] : [ '1월', '2월', '3월', '4월', '5월', '6월', '7월', '8월', '9월', '10월', '11월', '12월' ]),
+		dayNames : (document.documentElement.lang.startsWith('en') ? ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"] : [ '일', '월', '화', '수', '목', '금', '토' ]),
+		dayNamesShort : (document.documentElement.lang.startsWith('en') ? ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"] : [ '일', '월', '화', '수', '목', '금', '토' ]),
+		dayNamesMin : (document.documentElement.lang.startsWith('en') ? ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"] : [ '일', '월', '화', '수', '목', '금', '토' ]),
 		weekHeader : 'Wk',
 		dateFormat : 'yy-mm-dd',
 		firstDay : 0,
@@ -116,7 +116,7 @@ jQuery(document).ready(function(){
 		duration : 0,
 		showAnim : 'show',
 		showMonthAfterYear : true,
-		yearSuffix : '년'
+		yearSuffix : (document.documentElement.lang.startsWith('en') ? "" : '년')
 	});
 	jQuery('.kboard-content-timepicker').timepicker({'timeFormat': 'HH:mm:ss'});
 });

@@ -8,76 +8,7 @@ Author: Priska by PSCORE (orig. Cosmosfarm)
 Author URI: https://github.com/priska96
 */
 
-add_filter('plugin_locale', function($locale,$domain){
-	if(!is_admin())return $locale;
-	return str_starts_with($domain,'cosmosfarm-') || str_starts_with($domain,'kboard') ? 'en_US' : $locale;
-},10,2);
-
-function pscore_cosmosfarm_admin_translations(){
-	return [
-		'매칭 관리'=>'Matching Management',
-		'CSV 파일 관리'=>'CSV File Management',
-		'매칭날짜'=>'Match date',
-		'학생아이디'=>'Student username',
-		'학생명'=>'Student name',
-		'선생님아이디'=>'Teacher username',
-		'선생님이름'=>'Teacher name',
-		'수업시작일'=>'Class start date',
-		'수업종료일'=>'Class end date',
-		'과외과목'=>'Subject',
-		'상태'=>'Status',
-		'CSV 파일 다운로드'=>'Download CSV file',
-		'다운로드'=>'Download',
-		'업로드'=>'Upload',
-		'CSV 파일 업로드'=>'Upload CSV file',
-		'업데이트 시작...'=>'Updating...',
-		'업데이트 완료!'=>'Update complete.',
-		'매칭 정보 입력'=>'Add matching information',
-		'선생님 아이디'=>'Teacher username',
-		'학생 아이디'=>'Student username',
-		'영문만 입력해주세요.'=>'Enter letters only.',
-		'선생님 아이디 영문을 입력해주세요.'=>'Enter the teacher username using letters only.',
-		'학생 아이디 영문을 입력해주세요.'=>'Enter the student username using letters only.',
-		'매칭 관리 데이터를 다운로드 할 수 있습니다.'=>'Matching data can be downloaded here.',
-		'업로드 파일의 인코딩을 UTF-8로 변경해서 시도해보세요.'=>'Try changing the upload file encoding to UTF-8.',
-		'권한이 없습니다.'=>'You do not have permission.',
-		'순번'=>'Number',
-		'학생이름'=>'Student name',
-		'성별'=>'Gender',
-		'출생년도'=>'Birth year',
-		'소속'=>'School or affiliation',
-		'연락처'=>'Phone number',
-		'이메일'=>'Email',
-		'진행장소'=>'Location',
-		'매칭상태'=>'Matching status',
-	];
-}
-
-function pscore_cosmosfarm_translate_admin_output($buffer){
-	$translations=pscore_cosmosfarm_admin_translations();
-	uksort($translations,static function($left,$right){
-		return strlen($right)<=>strlen($left);
-	});
-	return preg_replace_callback('/(?<=>)([^<]+)(?=<)/u',static function($match) use ($translations){
-		$fragment=$match[1];
-		$core=trim($fragment);
-		$leading=strspn($fragment," \t\r\n");
-		$trailing=strspn(strrev($fragment)," \t\r\n");
-		if($core!=='' && isset($translations[$core])){
-			return substr($fragment,0,$leading).$translations[$core].($trailing?substr($fragment,-$trailing):'');
-		}
-		$long=array_filter($translations,static function($source){
-			return mb_strlen($source)>=4;
-		},ARRAY_FILTER_USE_KEY);
-		return strtr($fragment,$long);
-	},$buffer);
-}
-
-add_action('admin_init',function(){
-	if(is_admin() && str_starts_with(determine_locale(),'en')){
-		ob_start('pscore_cosmosfarm_translate_admin_output');
-	}
-},1);
+require_once __DIR__ . '/admin-labels.php';
 
 include_once 'class/Pscore_Matching_Admin_Controller.class.php';
 include_once '20200214.php';

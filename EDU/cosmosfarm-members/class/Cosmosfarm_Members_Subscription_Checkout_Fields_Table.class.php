@@ -38,14 +38,14 @@ class Cosmosfarm_Members_Subscription_Checkout_Fields_Table extends WP_List_Tabl
 	
 	public function get_columns(){
 		return array(
-			'field' => '필드',
-			'label' => '라벨',
+			'field' => edu_members_label('필드'),
+			'label' => edu_members_label('라벨'),
 			'meta_key' => 'Meta Key',
-			'data' => '데이터',
+			'data' => edu_members_label('데이터'),
 			'user_meta_key' => 'User Meta Key',
-			'input' => '입력',
-			'hide' => '주문내역',
-			'delete' => '삭제'
+			'input' => edu_members_label('입력'),
+			'hide' => edu_members_label('주문내역'),
+			'delete' => edu_members_label('삭제')
 		);
 	}
 	
@@ -83,10 +83,10 @@ class Cosmosfarm_Members_Subscription_Checkout_Fields_Table extends WP_List_Tabl
 		<div class="tablenav top">
 			<select name="new_field_type">
 				<?php foreach($product->get_admin_field_template_list() as $key=>$value):?>
-				<option value="<?php echo $key?>"><?php echo $value?></option>
+				<option value="<?php echo $key?>"><?php echo esc_html(edu_members_label($value))?></option>
 				<?php endforeach?>
 			</select>
-			<button type="button" class="button" onclick="cosmosfarm_members_product_field_new()">새로운 필드 추가</button>
+			<button type="button" class="button" onclick="cosmosfarm_members_product_field_new()"><?php echo esc_html(edu_members_label('새로운 필드 추가')); ?></button>
 		</div>
 		<?php
 	}

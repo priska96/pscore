@@ -29,10 +29,10 @@ class Cosmosfarm_Members_Meta_Box {
 			add_meta_box('cosmosfarm-members-page-restriction', __('Page Restriction', 'cosmosfarm-members'), array($this, 'render_page_restriction'), array(), 'side', 'default');
 		}
 		
-		add_meta_box(uniqid(), '사용자', array($this, 'render_subscription_item_user_info'), array('cosmosfarm_item'), 'side', 'default');
-		add_meta_box(uniqid(), '상품정보', array($this, 'render_subscription_item_product_info'), array('cosmosfarm_item'), 'side', 'default');
-		add_meta_box(uniqid(), '주문정보', array($this, 'render_subscription_item_order_info'), array('cosmosfarm_item'), 'side', 'default');
-		add_meta_box(uniqid(), '종료일', array($this, 'render_subscription_item_end_datetime_info'), array('cosmosfarm_item'), 'side', 'default');
+		add_meta_box(uniqid(), edu_members_label('사용자'), array($this, 'render_subscription_item_user_info'), array('cosmosfarm_item'), 'side', 'default');
+		add_meta_box(uniqid(), edu_members_label('상품정보'), array($this, 'render_subscription_item_product_info'), array('cosmosfarm_item'), 'side', 'default');
+		add_meta_box(uniqid(), edu_members_label('주문정보'), array($this, 'render_subscription_item_order_info'), array('cosmosfarm_item'), 'side', 'default');
+		add_meta_box(uniqid(), edu_members_label('종료일'), array($this, 'render_subscription_item_end_datetime_info'), array('cosmosfarm_item'), 'side', 'default');
 	}
 	
 	public function render_page_restriction($post, $box){
@@ -42,26 +42,26 @@ class Cosmosfarm_Members_Meta_Box {
 		wp_nonce_field(basename(__FILE__), 'cosmosfarm_members_page_restriction_nonce');
 		?>
 		<p class="post-attributes-label-wrapper">
-			<label class="post-attributes-label" for="cosmosfarm_members_page_restriction">공개</label>
+			<label class="post-attributes-label" for="cosmosfarm_members_page_restriction"><?php echo esc_html(edu_members_label('공개')); ?></label>
 		</p>
 		<select id="cosmosfarm_members_page_restriction" name="cosmosfarm_members_page_restriction">
-			<option value="">전체 공개</option>
-			<option value="1"<?php if($page_restriction):?> selected<?php endif?>>선택된 사용자만 공개</option>
+			<option value=""><?php echo esc_html(edu_members_label('전체 공개')); ?></option>
+			<option value="1"<?php if($page_restriction):?> selected<?php endif?>><?php echo esc_html(edu_members_label('선택된 사용자만 공개')); ?></option>
 		</select>
 		
 		<p class="post-attributes-label-wrapper">
-			<label class="post-attributes-label">사용자 선택</label>
+			<label class="post-attributes-label"><?php echo esc_html(edu_members_label('사용자 선택')); ?></label>
 		</p>
 		<ul>
 		<?php foreach(get_editable_roles() as $key=>$value):?>
-			<li><label><input type="checkbox" name="cosmosfarm_members_page_restriction_roles[]" value="<?php echo $key?>"<?php if($key=='administrator'):?> onclick="return false"<?php endif?><?php if($key=='administrator' || (is_array($restriction_roles) && in_array($key, $restriction_roles))):?> checked<?php endif?>><?php echo _x($value['name'], 'User role')?></label></li>
+			<li><label><input type="checkbox" name="cosmosfarm_members_page_restriction_roles[]" value="<?php echo $key?>"<?php if($key=='administrator'):?> onclick="return false"<?php endif?><?php if($key=='administrator' || (is_array($restriction_roles) && in_array($key, $restriction_roles))):?> checked<?php endif?>><?php echo esc_html(edu_members_label(_x($value['name'], 'User role')))?></label></li>
 		<?php endforeach?>
 		</ul>
 		
 		<p class="post-attributes-label-wrapper">
-			<label class="post-attributes-label">추가 설정</label>
+			<label class="post-attributes-label"><?php echo esc_html(edu_members_label('추가 설정')); ?></label>
 		</p>
-		<a href="<?php echo admin_url('admin.php?page=cosmosfarm_members_setting')?>">코스모스팜 회원관리 설정으로 이동</a>
+		<a href="<?php echo admin_url('admin.php?page=cosmosfarm_members_setting')?>"><?php echo esc_html(edu_members_label('코스모스팜 회원관리 설정으로 이동')); ?></a>
 	<?php }
 	
 	public function render_subscription_item_user_info($post, $box){
@@ -73,7 +73,7 @@ class Cosmosfarm_Members_Meta_Box {
 		<p class="post-attributes-label-wrapper">
 			<label class="post-attributes-label"><?php echo esc_html($user->display_name)?></label>
 		</p>
-		<a href="<?php echo get_edit_user_link($user->ID)?>" class="button button-small">상세 정보 보기</a>
+		<a href="<?php echo get_edit_user_link($user->ID)?>" class="button button-small"><?php echo esc_html(edu_members_label('상세 정보 보기')); ?></a>
 		
 	<?php }
 	
@@ -84,10 +84,10 @@ class Cosmosfarm_Members_Meta_Box {
 		<p class="post-attributes-label-wrapper">
 			<label class="post-attributes-label"><?php echo $this->subscription_item->product->title()?></label>
 		</p>
-		<a href="<?php echo admin_url('admin.php?page=cosmosfarm_subscription_product&product_id=' . $this->subscription_item->product->ID())?>" class="button button-small">상세 정보 보기</a>
+		<a href="<?php echo admin_url('admin.php?page=cosmosfarm_subscription_product&product_id=' . $this->subscription_item->product->ID())?>" class="button button-small"><?php echo esc_html(edu_members_label('상세 정보 보기')); ?></a>
 		<?php else:?>
 		<p class="post-attributes-label-wrapper">
-			상품 정보가 없습니다.
+			<?php echo esc_html(edu_members_label('상품 정보가 없습니다.')); ?>
 		</p>
 		<?php endif?>
 		
@@ -100,10 +100,10 @@ class Cosmosfarm_Members_Meta_Box {
 		<p class="post-attributes-label-wrapper">
 			<label class="post-attributes-label"><?php echo $this->subscription_item->order->title()?></label>
 		</p>
-		<a href="<?php echo admin_url('admin.php?page=cosmosfarm_subscription_order&order_id=' . $this->subscription_item->order->ID())?>" class="button button-small">상세 정보 보기</a>
+		<a href="<?php echo admin_url('admin.php?page=cosmosfarm_subscription_order&order_id=' . $this->subscription_item->order->ID())?>" class="button button-small"><?php echo esc_html(edu_members_label('상세 정보 보기')); ?></a>
 		<?php else:?>
 		<p class="post-attributes-label-wrapper">
-			주문 정보가 없습니다.
+			<?php echo esc_html(edu_members_label('주문 정보가 없습니다.')); ?>
 		</p>
 		<?php endif?>
 		
@@ -115,20 +115,20 @@ class Cosmosfarm_Members_Meta_Box {
 		?>
 		
 		<p class="post-attributes-label-wrapper">
-			<label class="post-attributes-label">정기결제 만료일</label><br>
+			<label class="post-attributes-label"><?php echo esc_html(edu_members_label('정기결제 만료일')); ?></label><br>
 		</p>
 		<?php if($time):?>
-		<input type="text" name="order_end_year" size="4" maxlength="4" value="<?php echo date('Y', $time)?>">년
-		<input type="text" name="order_end_month" size="2" maxlength="2" value="<?php echo date('m', $time)?>">월
-		<input type="text" name="order_end_day" size="2" maxlength="2" value="<?php echo date('d', $time)?>">일
-		<input type="text" name="order_end_hour" size="2" maxlength="2" value="<?php echo date('H', $time)?>">시
-		<input type="text" name="order_end_minute" size="2" maxlength="2" value="<?php echo date('i', $time)?>">분
+		<input type="text" name="order_end_year" size="4" maxlength="4" value="<?php echo date('Y', $time)?>"><?php echo esc_html(edu_members_label('년')); ?>
+		<input type="text" name="order_end_month" size="2" maxlength="2" value="<?php echo date('m', $time)?>"><?php echo esc_html(edu_members_label('월')); ?>
+		<input type="text" name="order_end_day" size="2" maxlength="2" value="<?php echo date('d', $time)?>"><?php echo esc_html(edu_members_label('일')); ?>
+		<input type="text" name="order_end_hour" size="2" maxlength="2" value="<?php echo date('H', $time)?>"><?php echo esc_html(edu_members_label('시')); ?>
+		<input type="text" name="order_end_minute" size="2" maxlength="2" value="<?php echo date('i', $time)?>"><?php echo esc_html(edu_members_label('분')); ?>
 		<?php else:?>
-		<input type="text" name="order_end_year" size="4" maxlength="4" value="0">년
-		<input type="text" name="order_end_month" size="2" maxlength="2" value="0">월
-		<input type="text" name="order_end_day" size="2" maxlength="2" value="0">일
-		<input type="text" name="order_end_hour" size="2" maxlength="2" value="0">시
-		<input type="text" name="order_end_minute" size="2" maxlength="2" value="0">분
+		<input type="text" name="order_end_year" size="4" maxlength="4" value="0"><?php echo esc_html(edu_members_label('년')); ?>
+		<input type="text" name="order_end_month" size="2" maxlength="2" value="0"><?php echo esc_html(edu_members_label('월')); ?>
+		<input type="text" name="order_end_day" size="2" maxlength="2" value="0"><?php echo esc_html(edu_members_label('일')); ?>
+		<input type="text" name="order_end_hour" size="2" maxlength="2" value="0"><?php echo esc_html(edu_members_label('시')); ?>
+		<input type="text" name="order_end_minute" size="2" maxlength="2" value="0"><?php echo esc_html(edu_members_label('분')); ?>
 		<?php endif?>
 		
 	<?php }
@@ -216,19 +216,19 @@ class Cosmosfarm_Members_Meta_Box {
 			<label for="term_meta[cosmosfarm_members_category_restriction]"><?php echo __('Category Restriction', 'cosmosfarm-members')?></label>
 			
 			<select id="term_meta[cosmosfarm_members_category_restriction]" name="term_meta[cosmosfarm_members_category_restriction]">
-				<option value="">전체 공개</option>
-				<option value="1">선택된 사용자만 공개</option>
+				<option value=""><?php echo esc_html(edu_members_label('전체 공개')); ?></option>
+				<option value="1"><?php echo esc_html(edu_members_label('선택된 사용자만 공개')); ?></option>
 			</select>
 			
-			<label>사용자 선택</label>
+			<label><?php echo esc_html(edu_members_label('사용자 선택')); ?></label>
 			<ul style="margin:0">
 			<?php foreach(get_editable_roles() as $key=>$value):?>
-				<li><label><input type="checkbox" name="term_meta[cosmosfarm_members_category_restriction_roles][]" value="<?php echo $key?>"<?php if($key=='administrator'):?> onclick="return false"<?php endif?><?php if($key=='administrator'):?> checked<?php endif?>><?php echo _x($value['name'], 'User role')?></label></li>
+				<li><label><input type="checkbox" name="term_meta[cosmosfarm_members_category_restriction_roles][]" value="<?php echo $key?>"<?php if($key=='administrator'):?> onclick="return false"<?php endif?><?php if($key=='administrator'):?> checked<?php endif?>><?php echo esc_html(edu_members_label(_x($value['name'], 'User role')))?></label></li>
 			<?php endforeach?>
 			</ul>
 			
-			<label>추가 설정</label>
-			<a href="<?php echo admin_url('admin.php?page=cosmosfarm_members_setting')?>">코스모스팜 회원관리 설정으로 이동</a>
+			<label><?php echo esc_html(edu_members_label('추가 설정')); ?></label>
+			<a href="<?php echo admin_url('admin.php?page=cosmosfarm_members_setting')?>"><?php echo esc_html(edu_members_label('코스모스팜 회원관리 설정으로 이동')); ?></a>
 		</div>
 	<?php }
 	
@@ -241,24 +241,24 @@ class Cosmosfarm_Members_Meta_Box {
 			<th scope="row" valign="top"><label for="term_meta[cat_icon]"><?php echo __('Category Restriction', 'cosmosfarm-members')?></label></th>
 			<td>
 				<select id="term_meta[cosmosfarm_members_category_restriction]" name="term_meta[cosmosfarm_members_category_restriction]">
-					<option value="">전체 공개</option>
-					<option value="1"<?php if($category_restriction):?> selected<?php endif?>>선택된 사용자만 공개</option>
+					<option value=""><?php echo esc_html(edu_members_label('전체 공개')); ?></option>
+					<option value="1"<?php if($category_restriction):?> selected<?php endif?>><?php echo esc_html(edu_members_label('선택된 사용자만 공개')); ?></option>
 				</select>
 				
 				<div>
-					<label>사용자 선택</label>
+					<label><?php echo esc_html(edu_members_label('사용자 선택')); ?></label>
 					<br>
 					<ul style="margin:0">
 					<?php foreach(get_editable_roles() as $key=>$value):?>
-						<li><label><input type="checkbox" name="term_meta[cosmosfarm_members_category_restriction_roles][]" value="<?php echo $key?>"<?php if($key=='administrator'):?> onclick="return false"<?php endif?><?php if($key=='administrator' || (is_array($restriction_roles) && in_array($key, $restriction_roles))):?> checked<?php endif?>><?php echo _x($value['name'], 'User role')?></label></li>
+						<li><label><input type="checkbox" name="term_meta[cosmosfarm_members_category_restriction_roles][]" value="<?php echo $key?>"<?php if($key=='administrator'):?> onclick="return false"<?php endif?><?php if($key=='administrator' || (is_array($restriction_roles) && in_array($key, $restriction_roles))):?> checked<?php endif?>><?php echo esc_html(edu_members_label(_x($value['name'], 'User role')))?></label></li>
 					<?php endforeach?>
 					</ul>
 				</div>
 				
 				<div class="description">
-					<label>추가 설정</label>
+					<label><?php echo esc_html(edu_members_label('추가 설정')); ?></label>
 					<br>
-					<a href="<?php echo admin_url('admin.php?page=cosmosfarm_members_setting')?>">코스모스팜 회원관리 설정으로 이동</a>
+					<a href="<?php echo admin_url('admin.php?page=cosmosfarm_members_setting')?>"><?php echo esc_html(edu_members_label('코스모스팜 회원관리 설정으로 이동')); ?></a>
 				</div>
 			</td>
 		</tr>

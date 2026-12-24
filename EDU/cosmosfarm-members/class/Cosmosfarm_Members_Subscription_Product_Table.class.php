@@ -50,14 +50,14 @@ class Cosmosfarm_Members_Subscription_Product_Table extends WP_List_Table {
 	public function get_columns(){
 		return array(
 			'cb' => '<input type="checkbox">',
-			'thumbnail' => '썸네일',
-			'title' => '상품 이름',
-			'price' => '가격',
-			'type' => '이용기간',
-			'active' => '정기결제',
-			'first_free' => '첫 결제 무료 이용기간',
-			'role' => '사용자 역할(Role)',
-			'multiple_pay' => '여러번 결제 가능',
+			'thumbnail' => edu_members_label('썸네일'),
+			'title' => edu_members_label('상품 이름'),
+			'price' => edu_members_label('가격'),
+			'type' => edu_members_label('이용기간'),
+			'active' => edu_members_label('정기결제'),
+			'first_free' => edu_members_label('첫 결제 무료 이용기간'),
+			'role' => edu_members_label('사용자 역할(Role)'),
+			'multiple_pay' => edu_members_label('여러번 결제 가능'),
 		);
 	}
 	
@@ -88,7 +88,7 @@ class Cosmosfarm_Members_Subscription_Product_Table extends WP_List_Table {
 		echo '</td>';
 		
 		echo '<td>';
-		echo "<div><strong><a href=\"{$edit_url}\" class=\"row-title\" title=\"상품 정보\">{$product->post_title}</a></strong></div>";
+		echo "<div><strong><a href=\"{$edit_url}\" class=\"row-title\" title=\"" . esc_attr(edu_members_label('상품 정보')) . "\">{$product->post_title}</a></strong></div>";
 		echo '<div>'.mb_strimwidth(wp_strip_all_tags($product->excerpt()), 0, 50, '...', 'UTF-8').'</div>';
 		echo '</td>';
 		
@@ -110,7 +110,7 @@ class Cosmosfarm_Members_Subscription_Product_Table extends WP_List_Table {
 		echo '</td>';
 		
 		echo '<td>';
-		echo $product->subscription_active() ? '이용기간 만료 후 자동 결제' : '자동 결제 없음';
+		echo $product->subscription_active() ? edu_members_label('이용기간 만료 후 자동 결제') : edu_members_label('자동 결제 없음');
 		echo '</td>';
 		
 		echo '<td>';
@@ -118,11 +118,11 @@ class Cosmosfarm_Members_Subscription_Product_Table extends WP_List_Table {
 		echo '</td>';
 		
 		echo '<td>';
-		echo $product->subscription_role() ? _x(wp_roles()->roles[$product->subscription_role()]['name'], 'User role') : '역할 변경 없음';
+		echo $product->subscription_role() ? edu_members_label(_x(wp_roles()->roles[$product->subscription_role()]['name'], 'User role')) : edu_members_label('역할 변경 없음');
 		echo '</td>';
 		
 		echo '<td>';
-		echo $product->subscription_multiple_pay() ? '활성화' : '비활성화';
+		echo $product->subscription_multiple_pay() ? edu_members_label('활성화') : edu_members_label('비활성화');
 		echo '</td>';
 		
 		echo '</tr>';

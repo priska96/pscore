@@ -7,21 +7,21 @@
 	<a href="https://www.cosmosfarm.com/threads" class="page-title-action" onclick="window.open(this.href);return false;"><?php echo __('Community', 'kboard')?></a>
 	<a href="https://www.cosmosfarm.com/support" class="page-title-action" onclick="window.open(this.href);return false;"><?php echo __('Support', 'kboard')?></a>
 	<a href="https://blog.cosmosfarm.com" class="page-title-action" onclick="window.open(this.href);return false;"><?php echo __('Blog', 'kboard')?></a>
-	<a href="https://www.cosmosfarm.com/wpstore/manage/license" class="page-title-action" onclick="window.open(this.href);return false;">라이센스 도메인 등록 및 관리</a>
+	<a href="https://www.cosmosfarm.com/wpstore/manage/license" class="page-title-action" onclick="window.open(this.href);return false;"><?php echo esc_html(edu_kboard_label('라이센스 도메인 등록 및 관리')); ?></a>
 	
 	<hr class="wp-header-end">
 	
 	<div class="wp-filter">
 		<ul class="filter-links">
-			<li class="<?php if($category==''):?>current<?php endif?>"><a href="<?php echo admin_url('admin.php?page=kboard_store')?>">모두</a></li>
-			<li class="<?php if($category=='kboard'):?>current<?php endif?>"><a href="<?php echo admin_url('admin.php?page=kboard_store&kbstore_category=kboard')?>">KBoard 스킨</a></li>
-			<li class="<?php if($category=='theme'):?>current<?php endif?>"><a href="<?php echo admin_url('admin.php?page=kboard_store&kbstore_category=theme')?>">테마</a></li>
-			<li class="<?php if($category=='plugin'):?>current<?php endif?>"><a href="<?php echo admin_url('admin.php?page=kboard_store&kbstore_category=plugin')?>">플러그인</a></li>
-			<li class="<?php if($category=='widget'):?>current<?php endif?>"><a href="<?php echo admin_url('admin.php?page=kboard_store&kbstore_category=widget')?>">위젯</a></li>
-			<li class="<?php if($category=='mobile'):?>current<?php endif?>"><a href="<?php echo admin_url('admin.php?page=kboard_store&kbstore_category=mobile')?>">모바일</a></li>
-			<li class="<?php if($category=='admin'):?>current<?php endif?>"><a href="<?php echo admin_url('admin.php?page=kboard_store&kbstore_category=admin')?>">관리자용</a></li>
-			<li class="<?php if($category=='social'):?>current<?php endif?>"><a href="<?php echo admin_url('admin.php?page=kboard_store&kbstore_category=social')?>">소셜</a></li>
-			<li class="<?php if($category=='design'):?>current<?php endif?>"><a href="<?php echo admin_url('admin.php?page=kboard_store&kbstore_category=design')?>">디자인소스</a></li>
+			<li class="<?php if($category==''):?>current<?php endif?>"><a href="<?php echo admin_url('admin.php?page=kboard_store')?>"><?php echo esc_html(edu_kboard_label('모두')); ?></a></li>
+			<li class="<?php if($category=='kboard'):?>current<?php endif?>"><a href="<?php echo admin_url('admin.php?page=kboard_store&kbstore_category=kboard')?>"><?php echo esc_html(edu_kboard_label('KBoard 스킨')); ?></a></li>
+			<li class="<?php if($category=='theme'):?>current<?php endif?>"><a href="<?php echo admin_url('admin.php?page=kboard_store&kbstore_category=theme')?>"><?php echo esc_html(edu_kboard_label('테마')); ?></a></li>
+			<li class="<?php if($category=='plugin'):?>current<?php endif?>"><a href="<?php echo admin_url('admin.php?page=kboard_store&kbstore_category=plugin')?>"><?php echo esc_html(edu_kboard_label('플러그인')); ?></a></li>
+			<li class="<?php if($category=='widget'):?>current<?php endif?>"><a href="<?php echo admin_url('admin.php?page=kboard_store&kbstore_category=widget')?>"><?php echo esc_html(edu_kboard_label('위젯')); ?></a></li>
+			<li class="<?php if($category=='mobile'):?>current<?php endif?>"><a href="<?php echo admin_url('admin.php?page=kboard_store&kbstore_category=mobile')?>"><?php echo esc_html(edu_kboard_label('모바일')); ?></a></li>
+			<li class="<?php if($category=='admin'):?>current<?php endif?>"><a href="<?php echo admin_url('admin.php?page=kboard_store&kbstore_category=admin')?>"><?php echo esc_html(edu_kboard_label('관리자용')); ?></a></li>
+			<li class="<?php if($category=='social'):?>current<?php endif?>"><a href="<?php echo admin_url('admin.php?page=kboard_store&kbstore_category=social')?>"><?php echo esc_html(edu_kboard_label('소셜')); ?></a></li>
+			<li class="<?php if($category=='design'):?>current<?php endif?>"><a href="<?php echo admin_url('admin.php?page=kboard_store&kbstore_category=design')?>"><?php echo esc_html(edu_kboard_label('디자인소스')); ?></a></li>
 		</ul>
 	</div>
 	
@@ -29,38 +29,38 @@
 		<thead>
 			<tr>
 				<th class="manage-column kbstore-thumbnail">
-					<a><span>미리보기</span></a>
+					<a><span><?php echo esc_html(edu_kboard_label('미리보기')); ?></span></a>
 				</th>
 				<th class="manage-column kbstore-title">
-					<a><span>이름</span></a>
+					<a><span><?php echo esc_html(edu_kboard_label('이름')); ?></span></a>
 				</th>
 				<th class="manage-column kbstore-category">
-					<a><span>카테고리</span></a>
+					<a><span><?php echo esc_html(edu_kboard_label('카테고리')); ?></span></a>
 				</th>
 				<th class="manage-column kbstore-version">
-					<a><span>버전</span></a>
+					<a><span><?php echo esc_html(edu_kboard_label('버전')); ?></span></a>
 				</th>
 				<th class="manage-column kbstore-description">
-					<a><span>설명</span></a>
+					<a><span><?php echo esc_html(edu_kboard_label('설명')); ?></span></a>
 				</th>
 			</tr>
 		</thead>
 		<tfoot>
 			<tr>
 				<th class="manage-column kbstore-thumbnail">
-					<a><span>미리보기</span></a>
+					<a><span><?php echo esc_html(edu_kboard_label('미리보기')); ?></span></a>
 				</th>
 				<th class="manage-column kbstore-title">
-					<a><span>이름</span></a>
+					<a><span><?php echo esc_html(edu_kboard_label('이름')); ?></span></a>
 				</th>
 				<th class="manage-column kbstore-category">
-					<a><span>카테고리</span></a>
+					<a><span><?php echo esc_html(edu_kboard_label('카테고리')); ?></span></a>
 				</th>
 				<th class="manage-column kbstore-version">
-					<a><span>버전</span></a>
+					<a><span><?php echo esc_html(edu_kboard_label('버전')); ?></span></a>
 				</th>
 				<th class="manage-column kbstore-description">
-					<a><span>설명</span></a>
+					<a><span><?php echo esc_html(edu_kboard_label('설명')); ?></span></a>
 				</th>
 			</tr>
 		</tfoot>
@@ -82,7 +82,7 @@ jQuery(document).ready(function(){
 			cosmosfarm.getProfile(function(res){
 				if(res.profile.username){
 					cf_login_status = 'connected';
-					jQuery('.kbstore-login-button').text(res.profile.username+'님 환영합니다');
+					jQuery('.kbstore-login-button').text(res.profile.username+'<?php echo esc_js(edu_kboard_label('님 환영합니다')); ?>');
 				}
 				else{
 					jQuery('.kbstore-login-button').text('<?php echo __('로그인', 'kboard')?>');
@@ -145,7 +145,7 @@ function cf_add_kbstore_product(thumbnail, title, link, download, formatted_cate
 	
 	var a_detail = document.createElement('a');
 	a_detail.className = 'button';
-	a_detail.innerHTML = '세부사항';
+	a_detail.innerHTML = '<?php echo esc_js(edu_kboard_label('세부사항')); ?>';
 	a_detail.setAttribute('href', link);
 	a_detail.onclick = function(){
 		window.open(this.href); return false;
@@ -153,10 +153,10 @@ function cf_add_kbstore_product(thumbnail, title, link, download, formatted_cate
 	
 	var a_purchase = document.createElement('a');
 	a_purchase.className = 'button';
-	a_purchase.innerHTML = '구매하기';
+	a_purchase.innerHTML = '<?php echo esc_js(edu_kboard_label('구매하기')); ?>';
 	a_purchase.setAttribute('href', link);
 	a_purchase.onclick = function(){
-		if(confirm('제품 구매는 스토어 홈페이지에서 가능합니다.')){
+		if(confirm('<?php echo esc_js(edu_kboard_label('제품 구매는 스토어 홈페이지에서 가능합니다.')); ?>')){
 			window.open(this.href);
 		}
 		return false;
@@ -164,7 +164,7 @@ function cf_add_kbstore_product(thumbnail, title, link, download, formatted_cate
 	
 	var a_download = document.createElement('a');
 	a_download.className = 'button';
-	a_download.innerHTML = '설치하기';
+	a_download.innerHTML = '<?php echo esc_js(edu_kboard_label('설치하기')); ?>';
 	a_download.setAttribute('href', download+'?app_id='+cosmosfarm.app_id+'&access_token='+cosmosfarm.access_token);
 	a_download.onclick = function(){
 		cosmosfarm.oauthStatus(function(res){
@@ -172,12 +172,12 @@ function cf_add_kbstore_product(thumbnail, title, link, download, formatted_cate
 				window.open(download);
 			}
 			else{
-				if(confirm('코스모스팜에 로그인해야 합니다. 코스모스팜 홈페이지로 이동합니다.')){
+				if(confirm('<?php echo esc_js(edu_kboard_label('코스모스팜에 로그인해야 합니다. 코스모스팜 홈페이지로 이동합니다.')); ?>')){
 					window.location.href = cosmosfarm.getLoginUrl('<?php echo admin_url('admin.php?page=kboard_store')?>');
 				}
 			}
 		}, function(res){
-			if(confirm('코스모스팜에 로그인해야 합니다. 코스모스팜 홈페이지로 이동합니다.')){
+			if(confirm('<?php echo esc_js(edu_kboard_label('코스모스팜에 로그인해야 합니다. 코스모스팜 홈페이지로 이동합니다.')); ?>')){
 				window.location.href = cosmosfarm.getLoginUrl('<?php echo admin_url('admin.php?page=kboard_store')?>');
 			}
 		});
@@ -220,7 +220,7 @@ function cf_add_kbstore_product(thumbnail, title, link, download, formatted_cate
 	td5_wrap.className = 'kbstore-description-wrap';
 	td5_wrap.innerHTML = description;
 	td5_more.className = 'kbstore-description-more';
-	td5_more.innerHTML = '<a href="#'+row_id+'" class="button button-small" onclick="return cf_kbstore_description_full(this)">설명 펼치기</a>';
+	td5_more.innerHTML = '<a href="#'+row_id+'" class="button button-small" onclick="return cf_kbstore_description_full(this)"><?php echo esc_html(edu_kboard_label('설명 펼치기')); ?></a>';
 	
 	var tr = document.createElement('tr');
 	tr.appendChild(td1);
@@ -235,28 +235,28 @@ function cf_add_kbstore_product(thumbnail, title, link, download, formatted_cate
 function cf_get_a_install(action, download, version){
 	var a_install = document.createElement('a');
 	a_install.className = 'button-primary';
-	a_install.innerHTML = '설치하기';
+	a_install.innerHTML = '<?php echo esc_js(edu_kboard_label('설치하기')); ?>';
 	a_install.setAttribute('href', '<?php echo admin_url('admin.php?page=kboard_updates')?>' + '&action='+action+'&download_url='+download+'&download_version='+version);
 	a_install.onclick = function(){
 		<?php if(KBOARD_STORE_AUTH):?>
 		cosmosfarm.oauthStatus(function(res){
 			if(res.status == 'valid' && cf_login_status == 'connected'){
-				if(confirm('설치를 계속 할까요? 이미 설치되어 있다면 새로운 파일로 교체됩니다.')){
+				if(confirm('<?php echo esc_js(edu_kboard_label('설치를 계속 할까요? 이미 설치되어 있다면 새로운 파일로 교체됩니다.')); ?>')){
 					window.location.href = '<?php echo admin_url('admin.php?page=kboard_updates')?>' + '&action='+action+'&download_url='+download+'&download_version='+version;
 				}
 			}
 			else{
-				if(confirm('코스모스팜에 로그인해야 합니다. 코스모스팜 홈페이지로 이동합니다.')){
+				if(confirm('<?php echo esc_js(edu_kboard_label('코스모스팜에 로그인해야 합니다. 코스모스팜 홈페이지로 이동합니다.')); ?>')){
 					window.location.href = cosmosfarm.getLoginUrl('<?php echo admin_url('admin.php?page=kboard_store')?>');
 				}
 			}
 		}, function(res){
-			if(confirm('코스모스팜에 로그인해야 합니다. 코스모스팜 홈페이지로 이동합니다.')){
+			if(confirm('<?php echo esc_js(edu_kboard_label('코스모스팜에 로그인해야 합니다. 코스모스팜 홈페이지로 이동합니다.')); ?>')){
 				window.location.href = cosmosfarm.getLoginUrl('<?php echo admin_url('admin.php?page=kboard_store')?>');
 			}
 		});
 		<?php else:?>
-		if(confirm('설치를 계속 할까요? 이미 설치되어 있다면 새로운 파일로 교체됩니다.')){
+		if(confirm('<?php echo esc_js(edu_kboard_label('설치를 계속 할까요? 이미 설치되어 있다면 새로운 파일로 교체됩니다.')); ?>')){
 			window.location.href = '<?php echo admin_url('admin.php?page=kboard_updates')?>' + '&action='+action+'&download_url='+download+'&download_version='+version;
 		}
 		<?php endif?>
@@ -268,13 +268,13 @@ function cf_kbstore_description_full(obj){
 	var column = jQuery(obj).parents('.kbstore-description');
 	if(column.hasClass('show-little')){
 		jQuery('#kbstore-products-list .kbstore-description').addClass('show-little');
-		jQuery('#kbstore-products-list .kbstore-description-more .button').text('설명 펼치기');
+		jQuery('#kbstore-products-list .kbstore-description-more .button').text('<?php echo esc_js(edu_kboard_label('설명 펼치기')); ?>');
 
-		column.find('.kbstore-description-more .button').text('설명 닫기');
+		column.find('.kbstore-description-more .button').text('<?php echo esc_js(edu_kboard_label('설명 닫기')); ?>');
 		column.removeClass('show-little');
 	}
 	else{
-		column.find('.kbstore-description-more .button').text('설명 펼치기');
+		column.find('.kbstore-description-more .button').text('<?php echo esc_js(edu_kboard_label('설명 펼치기')); ?>');
 		column.addClass('show-little');
 	}
 }

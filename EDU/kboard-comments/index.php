@@ -36,7 +36,8 @@ function kboard_comments_init(){
 		load_plugin_textdomain('kboard-comments', false, dirname(plugin_basename(__FILE__)) . '/languages');
 	}
 	else{
-		$locale=is_admin()?'en_US':determine_locale();
+		$locale=determine_locale();
+		if(is_admin() && str_starts_with($locale,'en')) $locale='en_US';
 		load_textdomain('kboard-comments', KBOARD_COMMENTS_DIR_PATH . '/languages/kboard-comments-' . $locale . '.mo');
 	}
 	
@@ -70,54 +71,8 @@ function kboard_comments_init(){
 }
 add_action('init', 'kboard_comments_init', 5);
 
-function kboard_comments_translate_admin_output($buffer){
-	static $translations=null;
-	if($translations===null && function_exists('kboard_parse_po_catalog')){
-		$translations=kboard_parse_po_catalog(KBOARD_COMMENTS_DIR_PATH.'/languages/kboard-comments-en_US.po');
-		$translations += [
-			'게시판'=>'Board',
-			'댓글 내용'=>'Comment',
-			'작성자'=>'Author',
-			'작성일'=>'Date',
-			'상세보기'=>'View details',
-			'발행됨'=>'Published',
-			'승인 대기중'=>'Pending approval',
-			'시작일'=>'Start date',
-			'종료일'=>'End date',
-			'닫기'=>'Close',
-			'이전달'=>'Previous month',
-			'다음달'=>'Next month',
-			'오늘'=>'Today',
-			'일월화수목금토'=>'Sun Mon Tue Wed Thu Fri Sat',
-		];
-		uksort($translations,static function($left,$right){
-			return strlen($right)<=>strlen($left);
-		});
-	}
-	if(!$translations)return $buffer;
-	return preg_replace_callback('/(?<=>)([^<]+)(?=<)/u',static function($match) use ($translations){
-		$fragment=$match[1];
-		$leading=strspn($fragment," \t\r\n");
-		$trailing=strspn(strrev($fragment)," \t\r\n");
-		$core=trim($fragment);
-		if($core!=='' && isset($translations[$core])){
-			return substr($fragment,0,$leading).$translations[$core].($trailing?substr($fragment,-$trailing):'');
-		}
-		$long=[];
-		foreach($translations as $source=>$translated){
-			if(mb_strlen($source)>=4)$long[$source]=$translated;
-		}
-		return strtr($fragment,$long);
-	},$buffer);
-}
+require_once __DIR__ . '/admin-labels.php';
 
-function kboard_comments_start_admin_translation(){
-	$page=isset($_GET['page'])?sanitize_key(wp_unslash($_GET['page'])):'';
-	if(is_admin() && str_starts_with($page,'kboard') && function_exists('kboard_parse_po_catalog')){
-		ob_start('kboard_comments_translate_admin_output');
-	}
-}
-add_action('admin_init','kboard_comments_start_admin_translation',2);
 
 /**
  * KBoard 댓글 관리자 메뉴에 추가

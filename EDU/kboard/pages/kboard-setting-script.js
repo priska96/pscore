@@ -136,15 +136,15 @@ jQuery(document).ready(function(){
 
 	jQuery(document).on('focus', '.extends.date .default_value', function(){
 		jQuery(this).datepicker({
-			closeText : '닫기',
-			prevText : '이전달',
-			nextText : '다음달',
-			currentText : '오늘',
-			monthNames : [ '1월', '2월', '3월', '4월', '5월', '6월', '7월', '8월', '9월', '10월', '11월', '12월' ],
-			monthNamesShort : [ '1월', '2월', '3월', '4월', '5월', '6월', '7월', '8월', '9월', '10월', '11월', '12월' ],
-			dayNames : [ '일', '월', '화', '수', '목', '금', '토' ],
-			dayNamesShort : [ '일', '월', '화', '수', '목', '금', '토' ],
-			dayNamesMin : [ '일', '월', '화', '수', '목', '금', '토' ],
+			closeText : (document.documentElement.lang.startsWith('en') ? "Close" : '닫기'),
+			prevText : (document.documentElement.lang.startsWith('en') ? "Previous month" : '이전달'),
+			nextText : (document.documentElement.lang.startsWith('en') ? "Next month" : '다음달'),
+			currentText : (document.documentElement.lang.startsWith('en') ? "Today" : '오늘'),
+			monthNames : (document.documentElement.lang.startsWith('en') ? ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"] : [ '1월', '2월', '3월', '4월', '5월', '6월', '7월', '8월', '9월', '10월', '11월', '12월' ]),
+			monthNamesShort : (document.documentElement.lang.startsWith('en') ? ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"] : [ '1월', '2월', '3월', '4월', '5월', '6월', '7월', '8월', '9월', '10월', '11월', '12월' ]),
+			dayNames : (document.documentElement.lang.startsWith('en') ? ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"] : [ '일', '월', '화', '수', '목', '금', '토' ]),
+			dayNamesShort : (document.documentElement.lang.startsWith('en') ? ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"] : [ '일', '월', '화', '수', '목', '금', '토' ]),
+			dayNamesMin : (document.documentElement.lang.startsWith('en') ? ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"] : [ '일', '월', '화', '수', '목', '금', '토' ]),
 			weekHeader : 'Wk',
 			dateFormat : 'yy-mm-dd',
 			firstDay : 0,
@@ -152,7 +152,7 @@ jQuery(document).ready(function(){
 			duration : 0,
 			showAnim : 'show',
 			showMonthAfterYear : true,
-			yearSuffix : '년',
+			yearSuffix : (document.documentElement.lang.startsWith('en') ? "" : '년'),
 			changeYear:true,
 			changeMonth:true
 		});
@@ -173,7 +173,7 @@ function kboard_radio_reset(obj){
 	});
 }
 function kboard_skin_fields_reset(){
-	if(confirm('입력필드 설정을 기본값으로 되돌릴까요? 기존에 저장된 내용을 잃을 수 있습니다.')){
+	if(confirm((document.documentElement.lang.startsWith('en') ? "Reset the fields to their defaults? Saved settings may be lost." : '입력필드 설정을 기본값으로 되돌릴까요? 기존에 저장된 내용을 잃을 수 있습니다.'))){
 		jQuery('.kboard-skin-fields').slideUp(function(){
 			jQuery(this).html('');
 			jQuery('#kboard-setting-form').submit();
@@ -232,7 +232,7 @@ function kboard_permission_list_check(message){
 		
 		if(jQuery('select[name=permission_read]').val() == 'all' || jQuery('select[name=permission_write]').val() == 'all'){
 			if(message){
-				alert('읽기권한과 쓰기권한을 모두 로그인 사용자 이상으로 변경해주세요.');
+				alert((document.documentElement.lang.startsWith('en') ? "Require sign-in for both reading and writing." : '읽기권한과 쓰기권한을 모두 로그인 사용자 이상으로 변경해주세요.'));
 			}
 			jQuery('select[name=permission_list]').val('');
 			jQuery('.kboard-permission-list-options-view').addClass('kboard-hide');
@@ -263,12 +263,12 @@ function add_option(element){
 	}
 	
 	jQuery(element).closest('.attr-row').after('<div class="attr-row option-wrap">'+
-		'<div class="attr-name option"><label for="'+uniq_id+'_label">라벨</label></div>'+
+		'<div class="attr-name option"><label for="'+uniq_id+'_label">' + (document.documentElement.lang.startsWith('en') ? "Label" : '라벨') + '</label></div>'+
 		'<div class="attr-value">'+
 		'<input type="text" name="'+label+'" id="'+uniq_id+'_label" class="field_data option_label"> '+
 		'<button type="button" class="'+field_type+'" onclick="add_option(this)">+</button> '+
 		'<button type="button" class="'+field_type+'" onclick="remove_option(this)">-</button> '+
-		'<label><input type="'+field_type+'" name="'+name+'" class="field_data default_value" value="'+value+'"> 기본값'+
+		'<label><input type="'+field_type+'" name="'+name+'" class="field_data default_value" value="'+value+'"> ' + (document.documentElement.lang.startsWith('en') ? "Default" : '기본값')+
 		'</label></div></div>'
 	);
 }

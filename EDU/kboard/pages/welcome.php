@@ -197,13 +197,13 @@
 			<h4><?php echo __('KBoard 버전', 'kboard')?></h4>
 			<ul>
 				<li>
-					게시판 플러그인: <strong><?php echo KBOARD_VERSION?></strong>
+					<?php echo esc_html(edu_kboard_label('게시판 플러그인:')); ?> <strong><?php echo KBOARD_VERSION?></strong>
 				</li>
 				<li>
 					<?php if(defined('KBOARD_COMMNETS_VERSION')):?> 
-						댓글 플러그인: <strong><?php echo KBOARD_COMMNETS_VERSION?></strong>
+						<?php echo esc_html(edu_kboard_label('댓글 플러그인:')); ?> <strong><?php echo KBOARD_COMMNETS_VERSION?></strong>
 					<?php else:?>
-						<a class="button button-small" href="<?php echo admin_url('admin.php?page=kboard_updates')?>">KBoard 댓글 플러그인 설치하기</a>
+						<a class="button button-small" href="<?php echo admin_url('admin.php?page=kboard_updates')?>"><?php echo esc_html(edu_kboard_label('KBoard 댓글 플러그인 설치하기')); ?></a>
 					<?php endif?>
 				</li>
 			</ul>

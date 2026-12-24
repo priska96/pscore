@@ -60,8 +60,8 @@ class KBoardListTable extends WP_List_Table {
 	
 	function get_bulk_actions(){
 		return array(
-				'reset_total' => '게시글 숫자 초기화',
-				'truncate' => '모든 게시글 비우기',
+				'reset_total' => edu_kboard_label('게시글 숫자 초기화'),
+				'truncate' => edu_kboard_label('모든 게시글 비우기'),
 				'delete' => __('Delete Permanently', 'kboard'),
 		);
 	}
@@ -87,7 +87,7 @@ class KBoardListTable extends WP_List_Table {
 		echo '</a></td>';
 		
 		echo '<td><a href="' . $edit_url . '" title="'.__('편집', 'kboard').'" style="display:block">';
-		echo $item->board_name;
+		echo esc_html(edu_kboard_label($item->board_name));
 		echo '</a></td>';
 		
 		echo '<td>';

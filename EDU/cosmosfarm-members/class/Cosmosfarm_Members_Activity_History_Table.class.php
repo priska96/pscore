@@ -73,11 +73,11 @@ class Cosmosfarm_Members_Activity_History_Table extends WP_List_Table {
 	public function get_columns(){
 		return array(
 				'cb' => '<input type="checkbox">',
-				'user_id' => '사용자',
-				'related_user_id' => '조회된 회원',
-				'comment' => '내용',
-				'ip_address' => '아이피주소',
-				'activity_datetime' => '활동 시간',
+				'user_id' => edu_members_label('사용자'),
+				'related_user_id' => edu_members_label('조회된 회원'),
+				'comment' => edu_members_label('내용'),
+				'ip_address' => edu_members_label('아이피주소'),
+				'activity_datetime' => edu_members_label('활동 시간'),
 		);
 	}
 	
@@ -107,7 +107,7 @@ class Cosmosfarm_Members_Activity_History_Table extends WP_List_Table {
 			echo "{$user->user_login} ($user->user_email)";
 		}
 		else{
-			echo '삭제된 회원';
+			echo edu_members_label('삭제된 회원');
 		}
 		echo '</td>';
 		
@@ -117,7 +117,7 @@ class Cosmosfarm_Members_Activity_History_Table extends WP_List_Table {
 			echo "{$user->user_login} ($user->user_email)";
 		}
 		else{
-			echo '삭제된 회원';
+			echo edu_members_label('삭제된 회원');
 		}
 		echo '</td>';
 		
@@ -141,11 +141,11 @@ class Cosmosfarm_Members_Activity_History_Table extends WP_List_Table {
 	?>
 	<p class="search-box">
 		<select name="target" style="float:left;height:28px;margin:0 4px 0 0">
-			<option value="user_login"<?php if($target == 'user_login'):?> selected<?php endif?>>사용자 계정</option>
-			<option value="user_email"<?php if($target == 'user_email'):?> selected<?php endif?>>사용자 이메일</option>
-			<option value="related_user_login"<?php if($target == 'related_user_login'):?> selected<?php endif?>>조회된 회원 계정</option>
-			<option value="related_user_email"<?php if($target == 'related_user_email'):?> selected<?php endif?>>조회된 회원 이메일</option>
-			<option value="ip_address"<?php if($target == 'ip_address'):?> selected<?php endif?>>아이피주소</option>
+			<option value="user_login"<?php if($target == 'user_login'):?> selected<?php endif?>><?php echo esc_html(edu_members_label('사용자 계정')); ?></option>
+			<option value="user_email"<?php if($target == 'user_email'):?> selected<?php endif?>><?php echo esc_html(edu_members_label('사용자 이메일')); ?></option>
+			<option value="related_user_login"<?php if($target == 'related_user_login'):?> selected<?php endif?>><?php echo esc_html(edu_members_label('조회된 회원 계정')); ?></option>
+			<option value="related_user_email"<?php if($target == 'related_user_email'):?> selected<?php endif?>><?php echo esc_html(edu_members_label('조회된 회원 이메일')); ?></option>
+			<option value="ip_address"<?php if($target == 'ip_address'):?> selected<?php endif?>><?php echo esc_html(edu_members_label('아이피주소')); ?></option>
 		</select>
 		<input type="search" id="<?php echo $input_id?>" name="s" value="<?php _admin_search_query()?>">
 		<?php submit_button($text, 'button', false, false, array('id'=>'search-submit'))?>

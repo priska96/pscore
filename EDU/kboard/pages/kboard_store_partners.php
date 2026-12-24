@@ -26,7 +26,7 @@
 		<?php
 		echo wpautop($partner->description);
 		?>
-		<p><a class="button" href="<?php echo esc_url($partner->url)?>" target="<?php echo esc_attr($partner->target)?>">웹사이트로 이동</a></p>
+		<p><a class="button" href="<?php echo esc_url($partner->url)?>" target="<?php echo esc_attr($partner->target)?>"><?php echo esc_html(edu_kboard_label('웹사이트로 이동')); ?></a></p>
 	</div>
 	<?php endforeach?>
 </div>

@@ -3,7 +3,7 @@
  */
 
 function cosmosfarm_members_order_cancel(order_id){
-	if(confirm('전액 환불후에는 취소할 수 없습니다. 전액 환불할까요?')){
+	if(confirm((document.documentElement.lang.startsWith('en') ? "A full refund cannot be undone. Continue?" : '전액 환불후에는 취소할 수 없습니다. 전액 환불할까요?'))){
 		jQuery.post(cosmosfarm_members_admin_settings.post_url, {action:'cosmosfarm_members_order_cancel', order_id:order_id, security:cosmosfarm_members_admin_settings.ajax_nonce}, function(res){
 			if(res.result == 'success'){
 				alert(res.message);

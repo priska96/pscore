@@ -5,7 +5,7 @@
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width">
 	<meta http-equiv="X-UA-Compatible" content="IE=Edge">
-	<title>SMS 보내기</title>
+	<title><?php echo esc_html(edu_members_label('SMS 보내기')); ?></title>
 	<?php $wp_scripts->print_scripts('jquery')?>
 	<style>
 	html, body { margin: 0; padding: 0; width: 1px; min-width: 100%; *width: 100%; background-color: white; }
@@ -33,11 +33,11 @@
 		<?php if($user && $user->ID):?>
 		<input type="hidden" name="user_id" value="<?php echo $user->ID?>">
 		<div class="row">
-			<label>받는사람</label>
+			<label><?php echo esc_html(edu_members_label('받는사람')); ?></label>
 			<?php echo $user->display_name?>(<?php echo $user->user_login?>)
 			<br>
 			<select name="meta" onchange="kboard_phone_update(this.value)">
-				<option value="">등록된 번호 선택</option>
+				<option value=""><?php echo esc_html(edu_members_label('등록된 번호 선택')); ?></option>
 				<?php
 				$all_meta_for_user = get_user_meta($user->ID);
 				foreach($all_meta_for_user as $key=>$value):
@@ -52,37 +52,37 @@
 		<?php endif?>
 		
 		<div class="row">
-			<label for="cosmosfarm-members-sms-phone">단건 발송 휴대폰번호 입력</label>
-			<input name="phone" id="cosmosfarm-members-sms-phone" placeholder="휴대폰번호를 입력해주세요." autofocus>
+			<label for="cosmosfarm-members-sms-phone"><?php echo esc_html(edu_members_label('단건 발송 휴대폰번호 입력')); ?></label>
+			<input name="phone" id="cosmosfarm-members-sms-phone" placeholder="<?php echo esc_attr(edu_members_label('휴대폰번호를 입력해주세요.')); ?>" autofocus>
 		</div>
 		
 		<div class="row">
-			<label class="every" for="cosmosfarm-members-sms-every">대량 발송 <input type="checkbox" name="every" id="cosmosfarm-members-sms-every" value="1" onchange="cosmosfarm_phone_number_field_toggle()"></label>
-			<div class="message">SMS 발송 전 잔여건수를 반드시 확인해주세요.<br>
-			잔여 건수가 부족하면 정상적으로 SMS 발송이 되지 않거나 일부 사용자만 받아볼 수 있습니다.<br>
-			대량 발송 체크박스가 체크되어 있다면 SMS를 대량으로 발송합니다.
+			<label class="every" for="cosmosfarm-members-sms-every"><?php echo esc_html(edu_members_label('대량 발송')); ?> <input type="checkbox" name="every" id="cosmosfarm-members-sms-every" value="1" onchange="cosmosfarm_phone_number_field_toggle()"></label>
+			<div class="message"><?php echo esc_html(edu_members_label('SMS 발송 전 잔여건수를 반드시 확인해주세요.')); ?><br>
+			<?php echo esc_html(edu_members_label('잔여 건수가 부족하면 정상적으로 SMS 발송이 되지 않거나 일부 사용자만 받아볼 수 있습니다.')); ?><br>
+			<?php echo esc_html(edu_members_label('대량 발송 체크박스가 체크되어 있다면 SMS를 대량으로 발송합니다.')); ?>
 			</div>
 		</div>
 		
 		<div class="sms-every-phone-number-field">
 			<div class="row">
-				<label for="cosmosfarm-members-sms-phone-field">대량 발송 휴대폰번호 필드 선택</label>
+				<label for="cosmosfarm-members-sms-phone-field"><?php echo esc_html(edu_members_label('대량 발송 휴대폰번호 필드 선택')); ?></label>
 				<select name="phone_field" id="cosmosfarm-members-sms-phone-field">
-					<option value="">사용안함</option>
+					<option value=""><?php echo esc_html(edu_members_label('사용안함')); ?></option>
 					<?php foreach(wpmem_fields() as $key=>$field):?>
 						<?php if($field['type'] != 'text') continue?>
 						<?php if(!$field['register']) continue?>
-						<option value="<?php echo $key?>"><?php echo $field['label']?></option>
+						<option value="<?php echo $key?>"><?php echo esc_html(edu_members_label($field['label']))?></option>
 					<?php endforeach?>
 				</select>
 				
-				<label class="message">대량 SMS 발송을 하시려면 반드시 선택해주세요.</label>
+				<label class="message"><?php echo esc_html(edu_members_label('대량 SMS 발송을 하시려면 반드시 선택해주세요.')); ?></label>
 			</div>
 		</div>
 		
 		<?php if($service == 'alimtalk'):?>
 		<div class="row">
-			<label for="cosmosfarm-members-alimtalk-template-name">알림톡 템플릿*</label>
+			<label for="cosmosfarm-members-alimtalk-template-name"><?php echo esc_html(edu_members_label('알림톡 템플릿*')); ?></label>
 			<?php if($option->alimtalk_template):?>
 			<select id="cosmosfarm-members-alimtalk-template-name" name="template_code">
 				<?php foreach($option->alimtalk_template as $item):?>
@@ -90,26 +90,26 @@
 				<?php endforeach?>
 			</select>
 			<?php else:?>
-			<div class="message">등록된 템플릿이 없습니다.<br>
-			<a href="<?php echo admin_url('admin.php?page=cosmosfarm_members_alimtalk_template_setting')?>" target="_blank">알림톡 템플릿 설정</a> 페이지에서 등록할 수 있습니다.</div>
+			<div class="message"><?php echo esc_html(edu_members_label('등록된 템플릿이 없습니다.')); ?><br>
+			<a href="<?php echo admin_url('admin.php?page=cosmosfarm_members_alimtalk_template_setting')?>" target="_blank"><?php echo esc_html(edu_members_label('알림톡 템플릿 설정')); ?></a> <?php echo esc_html(edu_members_label('페이지에서 등록할 수 있습니다.')); ?></div>
 			<?php endif?>
 		</div>
 		<?php else:?>
 		<div class="row">
-			<label for="cosmosfarm-members-sms-content">내용*</label>
-			<textarea name="content" id="cosmosfarm-members-sms-content" rows="10" placeholder="내용을 입력해주세요." required></textarea>
+			<label for="cosmosfarm-members-sms-content"><?php echo esc_html(edu_members_label('내용*')); ?></label>
+			<textarea name="content" id="cosmosfarm-members-sms-content" rows="10" placeholder="<?php echo esc_attr(edu_members_label('내용을 입력해주세요.')); ?>" required></textarea>
 		</div>
 		
 		<div class="row">
-			<div class="message">현재 길이는 <span class="total-length">0</span>byte 입니다.<br>
-			90byte가 넘으면 내용이 짤리거나 LMS로 전송될 수 있으니 90byte 이내로 작성해주세요.<br>
-			단문(SMS) : 최대 90byte까지 전송할 수 있으며, 잔여건수 1건이 차감됩니다.<br>
-			장문(LMS) : 한번에 최대 2,000byte까지 전송할 수 있으며 1회 발송당 잔여건수 3건이 차감됩니다.</div>
+			<div class="message"><?php echo esc_html(edu_members_label('현재 길이는')); ?> <span class="total-length">0</span><?php echo esc_html(edu_members_label('byte 입니다.')); ?><br>
+			<?php echo esc_html(edu_members_label('90byte가 넘으면 내용이 짤리거나 LMS로 전송될 수 있으니 90byte 이내로 작성해주세요.')); ?><br>
+			<?php echo esc_html(edu_members_label('단문(SMS) : 최대 90byte까지 전송할 수 있으며, 잔여건수 1건이 차감됩니다.')); ?><br>
+			<?php echo esc_html(edu_members_label('장문(LMS) : 한번에 최대 2,000byte까지 전송할 수 있으며 1회 발송당 잔여건수 3건이 차감됩니다.')); ?></div>
 		</div>
 		<?php endif?>
 		
 		<div class="row center controlbar">
-			<button type="submit" class="button">전송</button>
+			<button type="submit" class="button"><?php echo esc_html(edu_members_label('전송')); ?></button>
 		</div>
 	</form>
 </div>

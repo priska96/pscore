@@ -50,16 +50,16 @@ class Cosmosfarm_Members_Subscription_Coupon_Table extends WP_List_Table {
 	public function get_columns(){
 		return array(
 			'cb' => '<input type="checkbox">',
-			'title' => '쿠폰 이름',
-			'coupon_code' => '쿠폰 코드',
-			'coupon_active' => '사용 가능 상태',
-			'usage_limit' => '최대 사용 횟수',
-			'usage_count' => '현재까지의 사용 횟수',
-			'usage_date' => '사용 기간',
-			'discount' => '적용 기준',
-			'discount_amount' => '할인금액 / 할인율',
-			'discount_cycle' => '적용 주기',
-			'product' => '적용 상품',
+			'title' => edu_members_label('쿠폰 이름'),
+			'coupon_code' => edu_members_label('쿠폰 코드'),
+			'coupon_active' => edu_members_label('사용 가능 상태'),
+			'usage_limit' => edu_members_label('최대 사용 횟수'),
+			'usage_count' => edu_members_label('현재까지의 사용 횟수'),
+			'usage_date' => edu_members_label('사용 기간'),
+			'discount' => edu_members_label('적용 기준'),
+			'discount_amount' => edu_members_label('할인금액 / 할인율'),
+			'discount_cycle' => edu_members_label('적용 주기'),
+			'product' => edu_members_label('적용 상품'),
 		);
 	}
 	
@@ -86,7 +86,7 @@ class Cosmosfarm_Members_Subscription_Coupon_Table extends WP_List_Table {
 		echo '</th>';
 		
 		echo '<td>';
-		echo "<div><strong><a href=\"{$edit_url}\" class=\"row-title\" title=\"쿠폰 정보\">{$coupon->title()}</a></strong></div>";
+		echo "<div><strong><a href=\"{$edit_url}\" class=\"row-title\" title=\"" . esc_attr(edu_members_label('쿠폰 정보')) . "\">{$coupon->title()}</a></strong></div>";
 		echo '</td>';
 		
 		echo '<td>';
@@ -94,23 +94,23 @@ class Cosmosfarm_Members_Subscription_Coupon_Table extends WP_List_Table {
 		echo '</td>';
 		
 		echo '<td>';
-		echo $coupon->active() ? '사용 가능' : '만료됨';
+		echo $coupon->active() ? edu_members_label('사용 가능') : edu_members_label('만료됨');
 		echo '</td>';
 		
 		echo '<td>';
-		echo $coupon->usage_limit() ? $coupon->usage_limit() : '무제한';
+		echo $coupon->usage_limit() ? $coupon->usage_limit() : edu_members_label('무제한');
 		echo '</td>';
 		
 		echo '<td>';
-		echo $coupon->usage_count() ? sprintf('%d회', $coupon->usage_count()) : '0회';
+		echo $coupon->usage_count() ? sprintf(edu_members_label('%d회'), $coupon->usage_count()) : edu_members_label('0회');
 		echo '</td>';
 		
 		echo '<td>';
-		echo $coupon->usage_date() == 'continue' ? '무제한' : $coupon->usage_start_date() . ' ~ ' . $coupon->usage_end_date();
+		echo $coupon->usage_date() == 'continue' ? edu_members_label('무제한') : $coupon->usage_start_date() . ' ~ ' . $coupon->usage_end_date();
 		echo '</td>';
 		
 		echo '<td>';
-		echo $coupon->discount() == 'amount' ? '할인금액' : '할인율';
+		echo $coupon->discount() == 'amount' ? edu_members_label('할인금액') : edu_members_label('할인율');
 		echo '</td>';
 		
 		echo '<td>';
@@ -118,7 +118,7 @@ class Cosmosfarm_Members_Subscription_Coupon_Table extends WP_List_Table {
 		echo '</td>';
 		
 		echo '<td>';
-		echo $coupon->discount_cycle() == 'subscription' ? '모든 정기결제 적용' : '첫 결제만 적용';
+		echo $coupon->discount_cycle() == 'subscription' ? edu_members_label('모든 정기결제 적용') : edu_members_label('첫 결제만 적용');
 		echo '</td>';
 		
 		$post_title = array();

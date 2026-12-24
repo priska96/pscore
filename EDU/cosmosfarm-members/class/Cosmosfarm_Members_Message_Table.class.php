@@ -48,10 +48,10 @@ class Cosmosfarm_Members_Message_Table extends WP_List_Table {
 	public function get_columns(){
 		return array(
 			'cb' => '<input type="checkbox">',
-			'content' => '쪽지 내용',
-			'from_user' => '보낸 사용자',
-			'to_user' => '받는 사용자',
-			'date' => '날짜',
+			'content' => edu_members_label('쪽지 내용'),
+			'from_user' => edu_members_label('보낸 사용자'),
+			'to_user' => edu_members_label('받는 사용자'),
+			'date' => edu_members_label('날짜'),
 		);
 	}
 	
@@ -85,7 +85,7 @@ class Cosmosfarm_Members_Message_Table extends WP_List_Table {
 		
 		echo '<td>';
 		echo sprintf('<div>%s</div>', $message->post_content);
-		echo sprintf('<div><a href="%s">수정하기</a></div>', admin_url("admin.php?page=cosmosfarm_members_message&message_id={$message->ID}"));
+		echo sprintf('<div><a href="%s">' . edu_members_label('수정하기') . '</a></div>', admin_url("admin.php?page=cosmosfarm_members_message&message_id={$message->ID}"));
 		echo '</td>';
 		
 		echo '<td>';

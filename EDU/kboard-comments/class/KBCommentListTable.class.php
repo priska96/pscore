@@ -67,8 +67,8 @@ class KBCommentListTable extends WP_List_Table {
 			<div class="alignleft actions bulkactions"><?php $this->bulk_actions($which)?></div>
 			<?php if($which=='top'):?>
 			<div class="alignleft actions">
-				<input type="date" name="start_date" value="<?php echo esc_attr(kboard_start_date()) ?>" placeholder="시작일">
-				<input type="date" name="end_date" value="<?php echo esc_attr(kboard_end_date()) ?>" placeholder="종료일">
+				<input type="date" name="start_date" value="<?php echo esc_attr(kboard_start_date()) ?>" placeholder="<?php echo esc_attr(edu_comments_label('시작일')); ?>">
+				<input type="date" name="end_date" value="<?php echo esc_attr(kboard_end_date()) ?>" placeholder="<?php echo esc_attr(edu_comments_label('종료일')); ?>">
 				<input type="button" name="filter_action" class="button" value="<?php echo __('Filter', 'kboard')?>" onclick="kboard_comment_list_filter(this.form)">
 				<span class="spinner"></span>
 			</div>
@@ -103,7 +103,7 @@ class KBCommentListTable extends WP_List_Table {
 		echo '<td class="kboard-comments-list-edit column-primary"><a href="'.$edit_url.'" title="'.__('Edit', 'kboard-comments').'" style="display:block">';
 		echo $board->board_name;
 		echo '</a>';
-		echo '<button type="button" class="toggle-row"><span class="screen-reader-text">상세보기</span></button></td>';
+		echo '<button type="button" class="toggle-row"><span class="screen-reader-text">' . edu_comments_label('상세보기') . '</span></button></td>';
 		
 		echo '<td class="kboard-comments-list-user" data-colname="'.__('Name', 'kboard-comments').'">';
 		if($item->user_uid){
@@ -120,8 +120,8 @@ class KBCommentListTable extends WP_List_Table {
 		
 		echo '<td class="kboard-comments-list-status" data-colname="'.__('Status', 'kboard-comments').'">';
 		echo '<select name="status['.$item->uid.']" onchange="kboard_comment_list_update()">';
-		echo '<option value="">발행됨</option>';
-		echo '<option value="pending_approval" '.$selected.'>승인 대기중</option>';
+		echo '<option value="">' . edu_comments_label('발행됨') . '</option>';
+		echo '<option value="pending_approval" '.$selected.'>' . edu_comments_label('승인 대기중') . '</option>';
 		echo '</select>';
 		echo '</td>';
 		

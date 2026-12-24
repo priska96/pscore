@@ -88,7 +88,7 @@ class KBContentListTable extends WP_List_Table {
 			'cb' => '<input type="checkbox">',
 			'board' => __('Forum', 'kboard'),
 			'title' => __('Title', 'kboard'),
-			'category1' => '카테고리1',
+			'category1' => edu_kboard_label('카테고리1'),
 			'member' => __('Author', 'kboard'),
 			'view' => __('Views', 'kboard'),
 			'secret' => __('Secret', 'kboard'),
@@ -119,42 +119,42 @@ class KBContentListTable extends WP_List_Table {
 			<div class="alignleft actions">
 				<input type="hidden" name="filter_view" value="<?php echo esc_attr($this->filter_view)?>">
 				
-				<label class="screen-reader-text" for="posts-per-page">게시글 표시 수</label>
+				<label class="screen-reader-text" for="posts-per-page"><?php echo esc_html(edu_kboard_label('게시글 표시 수')); ?></label>
 				<select id="posts-per-page" name="per_page">
-					<option value="10"<?php if($this->per_page == 10):?> selected<?php endif?>>10개씩 보기</option>
-					<option value="20"<?php if($this->per_page == 20):?> selected<?php endif?>>20개씩 보기</option>
-					<option value="30"<?php if($this->per_page == 30):?> selected<?php endif?>>30개씩 보기</option>
-					<option value="50"<?php if($this->per_page == 50):?> selected<?php endif?>>50개씩 보기</option>
-					<option value="100"<?php if($this->per_page == 100):?> selected<?php endif?>>100개씩 보기</option>
+					<option value="10"<?php if($this->per_page == 10):?> selected<?php endif?>>10<?php echo esc_html(edu_kboard_label('개씩 보기')); ?></option>
+					<option value="20"<?php if($this->per_page == 20):?> selected<?php endif?>>20<?php echo esc_html(edu_kboard_label('개씩 보기')); ?></option>
+					<option value="30"<?php if($this->per_page == 30):?> selected<?php endif?>>30<?php echo esc_html(edu_kboard_label('개씩 보기')); ?></option>
+					<option value="50"<?php if($this->per_page == 50):?> selected<?php endif?>>50<?php echo esc_html(edu_kboard_label('개씩 보기')); ?></option>
+					<option value="100"<?php if($this->per_page == 100):?> selected<?php endif?>>100<?php echo esc_html(edu_kboard_label('개씩 보기')); ?></option>
 				</select>
 				
-				<label class="screen-reader-text" for="filter-by-board-id">게시판으로 필터</label>
+				<label class="screen-reader-text" for="filter-by-board-id"><?php echo esc_html(edu_kboard_label('게시판으로 필터')); ?></label>
 				<select id="filter-by-board-id" name="filter_board_id">
-					<option value="">전체 게시글</option>
+					<option value=""><?php echo esc_html(edu_kboard_label('전체 게시글')); ?></option>
 					<?php foreach($this->board_list->resource as $board):?>
 					<option value="<?php echo $board->uid?>"<?php if($this->filter_board_id == $board->uid):?> selected<?php endif?>><?php echo $board->board_name?></option>
 					<?php endforeach?>
 				</select>
 				
-				<label class="screen-reader-text" for="filter-category1">카테고리1</label>
-				<input type="text" id="filter-category1" name="filter_category1" value="<?php echo esc_attr($this->filter_category1)?>" placeholder="카테고리1" style="width: 150px;">
+				<label class="screen-reader-text" for="filter-category1"><?php echo esc_html(edu_kboard_label('카테고리1')); ?></label>
+				<input type="text" id="filter-category1" name="filter_category1" value="<?php echo esc_attr($this->filter_category1)?>" placeholder="<?php echo esc_attr(edu_kboard_label('카테고리1')); ?>" style="width: 150px;">
 				
-				<input type="date" name="start_date" value="<?php echo esc_attr(kboard_start_date()) ?>" placeholder="시작일">
-				<input type="date" name="end_date" value="<?php echo esc_attr(kboard_end_date()) ?>" placeholder="종료일">
+				<input type="date" name="start_date" value="<?php echo esc_attr(kboard_start_date()) ?>" placeholder="<?php echo esc_attr(edu_kboard_label('시작일')); ?>">
+				<input type="date" name="end_date" value="<?php echo esc_attr(kboard_end_date()) ?>" placeholder="<?php echo esc_attr(edu_kboard_label('종료일')); ?>">
 				
 				<input type="button" name="filter_action" class="button" value="<?php echo __('Filter', 'kboard')?>" onclick="kboard_content_list_filter(this.form)">
 				<span class="spinner"></span>
 			</div>
 			
 			<div class="alignleft actions" style="margin-left: 10px;">
-				<label class="screen-reader-text" for="move-to-board">게시판으로 이동</label>
+				<label class="screen-reader-text" for="move-to-board"><?php echo esc_html(edu_kboard_label('게시판으로 이동')); ?></label>
 				<select id="move-to-board" name="move_to_board">
-					<option value="">게시판 선택</option>
+					<option value=""><?php echo esc_html(edu_kboard_label('게시판 선택')); ?></option>
 					<?php foreach($this->board_list->resource as $board):?>
 					<option value="<?php echo $board->uid?>"><?php echo $board->board_name?></option>
 					<?php endforeach?>
 				</select>
-				<input type="button" class="button" value="이동" onclick="kboard_content_list_move_to_board()">
+				<input type="button" class="button" value="<?php echo esc_attr(edu_kboard_label('이동')); ?>" onclick="kboard_content_list_move_to_board()">
 			</div>
 			<?php endif?>
 			<?php
@@ -199,7 +199,7 @@ class KBContentListTable extends WP_List_Table {
 				else{
 					echo __('The reply.', 'kboard');
 				}
-				echo '<button type="button" class="toggle-row"><span class="screen-reader-text">상세보기</span></button>';
+				echo '<button type="button" class="toggle-row"><span class="screen-reader-text">' . edu_kboard_label('상세보기') . '</span></button>';
 				echo '</td>';
 			}
 			else if($key == 'title'){

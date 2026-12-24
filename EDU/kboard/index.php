@@ -260,7 +260,20 @@ function kboard_translate_admin_output($buffer){
 			return strlen($right)<=>strlen($left);
 		});
 	}
-	return strtr($buffer,$translations);
+	return preg_replace_callback('/(?<=>)([^<]+)(?=<)/u',static function($match) use ($translations){
+		$fragment=$match[1];
+		$leading=strspn($fragment," \t\r\n");
+		$trailing=strspn(strrev($fragment)," \t\r\n");
+		$core=trim($fragment);
+		if($core!=='' && isset($translations[$core])){
+			return substr($fragment,0,$leading).$translations[$core].($trailing?substr($fragment,-$trailing):'');
+		}
+		$long=[];
+		foreach($translations as $source=>$translated){
+			if(mb_strlen($source)>=4)$long[$source]=$translated;
+		}
+		return strtr($fragment,$long);
+	},$buffer);
 }
 
 function kboard_start_admin_translation(){

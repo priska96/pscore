@@ -1,18 +1,20 @@
 <?php
 /**
  * Plugin Name: PSCORE Substack Importer
+ * Plugin URI: https://github.com/priska96/pscore/tree/master/pscore-substack-importer
  * Description: Imports PSCORE Substack articles as WordPress posts or newsletters.
- * Version: 1.4.0
+ * Version: 1.5.1
  * Requires at least: 6.0
  * Requires PHP: 8.1
- * Author: PSCORE
+ * Author: Priska by PSCORE
+ * Author URI: https://github.com/priska96
  * Text Domain: pscore-substack-importer
  */
 
 defined( 'ABSPATH' ) || exit;
 
 final class PSCORE_Substack_Importer {
-	private const VERSION = '1.4.0';
+	private const VERSION = '1.5.1';
 	private const DEFAULT_FEED_URL = 'https://pscore.substack.com/feed';
 	private const DEFAULT_POST_TYPE = 'post';
 	private const NEWSLETTER_POST_TYPE = 'newsletter';
@@ -21,6 +23,9 @@ final class PSCORE_Substack_Importer {
 	private const OPTION_LAST_RUN = 'pscore_substack_importer_last_run';
 	private const META_GUID = '_pscore_substack_guid';
 	private const META_SOURCE_URL = '_pscore_substack_source_url';
+	private const META_SOURCE_KEY = '_pscore_substack_source_key';
+	private const IMPORT_LOCK_PREFIX = 'pscore_substack_import_lock_';
+	private const IMPORT_LOCK_TTL = 600;
 
 	public static function init(): void {
 		add_action( self::CRON_HOOK, [ self::class, 'run_cron_import' ] );
@@ -369,15 +374,31 @@ final class PSCORE_Substack_Importer {
 			return new WP_Error( 'pscore_substack_invalid_item', __( 'A feed item has no valid GUID or URL.', 'pscore-substack-importer' ) );
 		}
 
-		if ( self::find_imported_post( $guid ) ) {
+		$title = wp_strip_all_tags( (string) $item->get_title() );
+		$timestamp = (int) $item->get_date( 'U' );
+		$existing_post_id = self::find_imported_post( $guid, $source_url, $title );
+		if ( $existing_post_id ) {
+			self::backfill_import_identity( $existing_post_id, $guid, $source_url );
 			return 0;
 		}
 
-		$title = wp_strip_all_tags( (string) $item->get_title() );
+		$lock_key = self::get_import_lock_key( $guid, $source_url );
+		if ( ! self::acquire_import_lock( $lock_key ) ) {
+			return 0;
+		}
+
+		// Another manual or cron request may have completed while this request
+		// was waiting for the per-article lock. Always check once more.
+		$existing_post_id = self::find_imported_post( $guid, $source_url, $title );
+		if ( $existing_post_id ) {
+			self::backfill_import_identity( $existing_post_id, $guid, $source_url );
+			self::release_import_lock( $lock_key );
+			return 0;
+		}
+
 		$subtitle = self::get_subtitle( $item, $title );
 		$content = self::build_post_content( $item, $title );
 		$description = '' !== $subtitle ? $subtitle : wp_strip_all_tags( (string) $item->get_description(), true );
-		$timestamp = (int) $item->get_date( 'U' );
 		$settings = self::get_settings();
 
 		$post_data = [
@@ -385,7 +406,9 @@ final class PSCORE_Substack_Importer {
 			'post_status' => $settings['post_status'],
 			'post_author' => $settings['author_id'],
 			'post_title' => $title,
-			'post_name' => self::get_source_slug( $source_url, $title ),
+			// Substack frequently shortens its own URL slug. Generate the
+			// WordPress permalink from the complete article title instead.
+			'post_name' => sanitize_title( $title ),
 			'post_content' => $content,
 			'post_excerpt' => wp_trim_words( $description, 55 ),
 		];
@@ -397,11 +420,11 @@ final class PSCORE_Substack_Importer {
 
 		$post_id = wp_insert_post( wp_slash( $post_data ), true );
 		if ( is_wp_error( $post_id ) ) {
+			self::release_import_lock( $lock_key );
 			return $post_id;
 		}
 
-		update_post_meta( $post_id, self::META_GUID, $guid );
-		update_post_meta( $post_id, self::META_SOURCE_URL, $source_url );
+		self::backfill_import_identity( $post_id, $guid, $source_url );
 		update_post_meta( $post_id, '_rank_math_description', wp_trim_words( $description, 28, '' ) );
 
 		if ( function_exists( 'pll_set_post_language' ) ) {
@@ -413,6 +436,7 @@ final class PSCORE_Substack_Importer {
 			self::sideload_featured_image( $image_url, $post_id, $title );
 		}
 
+		self::release_import_lock( $lock_key );
 		return $post_id;
 	}
 
@@ -433,30 +457,105 @@ final class PSCORE_Substack_Importer {
 
 	private static function is_item_imported( $item ): bool {
 		$guid = sanitize_text_field( (string) $item->get_id( true ) );
+		$source_url = esc_url_raw( (string) $item->get_permalink() );
 		if ( '' === $guid ) {
-			$guid = esc_url_raw( (string) $item->get_permalink() );
+			$guid = $source_url;
 		}
-		return '' !== $guid && (bool) self::find_imported_post( $guid );
+		$title = wp_strip_all_tags( (string) $item->get_title() );
+		return '' !== $guid && (bool) self::find_imported_post( $guid, $source_url, $title );
 	}
 
-	private static function find_imported_post( string $guid ): int {
+	private static function find_imported_post( string $guid, string $source_url = '', string $title = '' ): int {
 		$post_types = [ self::DEFAULT_POST_TYPE ];
 		if ( post_type_exists( self::NEWSLETTER_POST_TYPE ) ) {
 			$post_types[] = self::NEWSLETTER_POST_TYPE;
 		}
+
+		$meta_query = [ 'relation' => 'OR' ];
+		if ( '' !== $guid ) {
+			$meta_query[] = [
+				'key' => self::META_GUID,
+				'value' => $guid,
+			];
+		}
+		if ( '' !== $source_url ) {
+			$meta_query[] = [
+				'key' => self::META_SOURCE_URL,
+				'value' => $source_url,
+			];
+			$meta_query[] = [
+				'key' => self::META_SOURCE_KEY,
+				'value' => self::normalize_source_url( $source_url ),
+			];
+		}
+
 		$existing = get_posts(
 			[
 				'post_type' => $post_types,
 				'post_status' => 'any',
 				'posts_per_page' => 1,
 				'fields' => 'ids',
-				'meta_key' => self::META_GUID,
-				'meta_value' => $guid,
+				'meta_query' => $meta_query,
 				'no_found_rows' => true,
 				'suppress_filters' => true,
 			],
 		);
-		return $existing ? (int) $existing[0] : 0;
+		if ( $existing ) {
+			return (int) $existing[0];
+		}
+
+		// Older importer versions or manually migrated posts may not have the
+		// source metadata. Substack's URL slug is a stable secondary identity.
+		$source_slug = self::get_source_slug( $source_url, $title );
+		if ( '' !== $source_slug ) {
+			$existing_post = get_page_by_path( $source_slug, OBJECT, $post_types );
+			if ( $existing_post instanceof WP_Post && 'trash' !== $existing_post->post_status ) {
+				return (int) $existing_post->ID;
+			}
+		}
+
+		return 0;
+	}
+
+	private static function normalize_source_url( string $source_url ): string {
+		$parts = wp_parse_url( $source_url );
+		if ( ! is_array( $parts ) || empty( $parts['host'] ) ) {
+			return untrailingslashit( $source_url );
+		}
+
+		$scheme = isset( $parts['scheme'] ) ? strtolower( $parts['scheme'] ) : 'https';
+		$host = strtolower( $parts['host'] );
+		$path = isset( $parts['path'] ) ? '/' . ltrim( $parts['path'], '/' ) : '';
+		return untrailingslashit( $scheme . '://' . $host . $path );
+	}
+
+	private static function backfill_import_identity( int $post_id, string $guid, string $source_url ): void {
+		update_post_meta( $post_id, self::META_GUID, $guid );
+		update_post_meta( $post_id, self::META_SOURCE_URL, $source_url );
+		update_post_meta( $post_id, self::META_SOURCE_KEY, self::normalize_source_url( $source_url ) );
+	}
+
+	private static function get_import_lock_key( string $guid, string $source_url ): string {
+		return self::IMPORT_LOCK_PREFIX . md5( $guid . '|' . self::normalize_source_url( $source_url ) );
+	}
+
+	private static function acquire_import_lock( string $lock_key ): bool {
+		$now = time();
+		if ( add_option( $lock_key, $now, '', false ) ) {
+			return true;
+		}
+
+		$created_at = (int) get_option( $lock_key, 0 );
+		if ( $created_at && ( $now - $created_at ) < self::IMPORT_LOCK_TTL ) {
+			return false;
+		}
+
+		delete_option( $lock_key );
+		return add_option( $lock_key, $now, '', false );
+	}
+
+	private static function release_import_lock( string $lock_key ): void {
+		delete_option( $lock_key );
 	}
 
 	private static function get_source_slug( string $source_url, string $title ): string {

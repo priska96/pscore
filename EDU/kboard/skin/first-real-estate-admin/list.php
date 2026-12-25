@@ -333,9 +333,14 @@
 		</form>
 	</div>
 
-	<div id="kboard-first-real-estate-admin-wrap">
-		<!-- 리스트 시작 -->
-		<div class="kboard-list-wrap">
+	<div id="kboard-first-real-estate-admin-wrap" style="display:block">
+		<?php if(current_user_can('manage_options') && function_exists('PSCORE\\plan')): ?>
+        <p><a class="button button-primary" target="_top" href="<?php echo esc_url(admin_url('edit.php?post_type=pscore_matching&page=pscore-pairing')); ?>"><?php echo esc_html(\PSCORE\tr('Match planner','매칭 추천')); ?></a></p>
+        <?php endif; ?>
+        <?php if(current_user_can('manage_kboard')): ?>
+        <div id="kboard-first-real-estate-admin-canvas" style="height:320px;position:relative;width:100%"></div>
+        <?php endif; ?>
+		<div class="kboard-list-wrap" style="display:block;width:100%">
 			<div class="kboard-list-header">
 				<div class="kboard-total-count">
 				<?php if($board->id == '10'):?>
@@ -427,5 +432,5 @@ wp_enqueue_script('jquery-touch-punch');
 wp_enqueue_script('jquery-ui-slider');
 wp_enqueue_script('kboard-first-real-estate-admin-list', "{$skin_path}/list.js", array(), KBOARD_VERSION, true);
 kboard_first_real_estate_admin_enqueue_leaflet($skin_path);
-wp_enqueue_script('kboard-first-real-estate-admin-map', "{$skin_path}/leaflet-map.js", array('jquery', 'kboard-first-real-estate-admin-leaflet-cluster'), KBOARD_VERSION, true);
+wp_enqueue_script('kboard-first-real-estate-admin-map', "{$skin_path}/leaflet-map.js", array('jquery', 'kboard-first-real-estate-admin-leaflet-cluster'), filemtime(__DIR__.'/leaflet-map.js'), true);
 ?>

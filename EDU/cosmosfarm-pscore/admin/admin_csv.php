@@ -66,6 +66,11 @@ function cosmosfarm_members_migration_upload_execute(form, key){
 		contentType: false,
 		processData: false,
 		success: function(res){
+            if(res.success === false){
+                jQuery('p.submit .status', form).text(res.data.message);
+                jQuery('p.submit .spinner', form).remove();
+                return;
+            }
 			console.log(res);
 		 	if(res.total_count > res.key){
 				complete += res.insert_count;

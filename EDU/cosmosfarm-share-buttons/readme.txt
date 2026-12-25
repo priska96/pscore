@@ -12,6 +12,8 @@ License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
 == Description ==
 
+PSCORE EDU: Retired. This plugin is no longer used. The current site uses pscore-share-buttons. Keep this folder for reference only.
+
 = 소셜 공유 버튼 By 코스모스팜은 국내외 SNS 소셜 공유하기 버튼을 제공합니다. =
 
 * [무료 게시판 KBoard 플러그인 다운로드](https://www.cosmosfarm.com/products/kboard)

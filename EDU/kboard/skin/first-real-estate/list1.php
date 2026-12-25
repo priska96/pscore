@@ -13,17 +13,17 @@
 	</td>
 	<td class="subject-name">
 		<div class="item-value subject-name">
-			<?php echo kboard_first_real_estate_get_subject_name($content->option->subject_name)?>
+			<?php echo kboard_first_real_estate_get_subject_name(($open_subjects ?? $content->option->subject_name))?>
 
-			<?php if(kboard_first_real_estate_subject_name_count($content->option->subject_name)):?>
+			<?php if(kboard_first_real_estate_subject_name_count(($open_subjects ?? $content->option->subject_name))):?>
 				<span class="item-value-count">
-					+<?php echo kboard_first_real_estate_subject_name_count($content->option->subject_name)?>
+					+<?php echo kboard_first_real_estate_subject_name_count(($open_subjects ?? $content->option->subject_name))?>
 				</span>
 			<?php endif?>
 
-			<?php if(kboard_first_real_estate_subject_name_tooltip($content->option->subject_name)):?>
+			<?php if(kboard_first_real_estate_subject_name_tooltip(($open_subjects ?? $content->option->subject_name))):?>
 				<div class="item-value-tooltip">
-					<?php echo kboard_first_real_estate_subject_name_tooltip($content->option->subject_name)?>
+					<?php echo kboard_first_real_estate_subject_name_tooltip(($open_subjects ?? $content->option->subject_name))?>
 				</div>
 			<?php endif?>
 		</div>
@@ -45,17 +45,17 @@
 			<span class="contents-item kboard-region"><?php echo $content->option->region_name1?> <?php echo $content->option->region_name2?> <?php echo $content->option->region_name3?></span>
 			</div>
 			<div class="kboard-row">
-			<span class="contents-item subject-name"><?php echo kboard_first_real_estate_get_subject_name($content->option->subject_name)?>
+			<span class="contents-item subject-name"><?php echo kboard_first_real_estate_get_subject_name(($open_subjects ?? $content->option->subject_name))?>
 
-			<?php if(kboard_first_real_estate_subject_name_count($content->option->subject_name)):?>
+			<?php if(kboard_first_real_estate_subject_name_count(($open_subjects ?? $content->option->subject_name))):?>
 				<span class="item-value-count">
-					+<?php echo kboard_first_real_estate_subject_name_count($content->option->subject_name)?>
+					+<?php echo kboard_first_real_estate_subject_name_count(($open_subjects ?? $content->option->subject_name))?>
 				</span>
 			<?php endif?>
 
-			<?php if(kboard_first_real_estate_subject_name_tooltip($content->option->subject_name)):?>
+			<?php if(kboard_first_real_estate_subject_name_tooltip(($open_subjects ?? $content->option->subject_name))):?>
 				<div class="item-value-tooltip">
-					<?php echo kboard_first_real_estate_subject_name_tooltip($content->option->subject_name)?>
+					<?php echo kboard_first_real_estate_subject_name_tooltip(($open_subjects ?? $content->option->subject_name))?>
 				</div>
 			<?php endif?></span>
 			</div>
@@ -70,7 +70,7 @@
 				<?php if(($board->id == '1' && in_array('teacher', $user->roles)) || ($board->id == '6' && in_array('student', $user->roles))):?>
 					<button type="button" class="submit invalid-btn" onclick="alert('신청 불가합니다.'); return false;"><?php echo __('Unable to Register', 'kboard-first-real-estate')?></button>
 				<?php else:?>
-					<button type="button" class="submit" onclick="window.open('<?php echo site_url("?page_id=134&content_uid={$content->uid}")?>')"><?php echo __('Apply for Tutoring', 'kboard-first-real-estate')?></button>
+					<button type="button" class="submit" data-apply-url="<?php echo esc_url(add_query_arg('content_uid', (int)$content->uid, $application_url)); ?>" onclick="window.open(this.dataset.applyUrl, '_blank', 'noopener')"><?php echo __('Apply for Tutoring', 'kboard-first-real-estate')?></button>
 				<?php endif?>
 			<?php else:?>
 			<a class="edit-link" href="<?php echo esc_url(wp_login_url())?>"><?php echo __('Apply for Tutoring', 'kboard-first-real-estate')?></a>

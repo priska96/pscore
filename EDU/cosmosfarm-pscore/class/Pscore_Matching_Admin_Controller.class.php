@@ -8,57 +8,10 @@
 class Pscore_Matching_Admin_Controller {
 	
 	public function __construct(){
-		//add_action('admin_post_pscore_matching_test', array($this, 'pscore_matching_test'));
-		//add_action('admin_post_nopriv_pscore_matching_test', array($this, 'pscore_matching_test'));
 		add_action('admin_post_pscore_matching_csv_download', array($this, 'csv_download'));
 		add_action('wp_ajax_pscore_matching_csv_upload', array($this, 'csv_upload'));
 	}
 	
-	public function pscore_matching_test(){
-		global $wpdb;
-		//if(!current_user_can('manage_options')) wp_die('권한이 없습니다.');
-		
-		set_time_limit(3600);
-		ini_set('memory_limit', '-1');
-		
-		/*
-		$users = get_users('role=teacher');
-		
-		foreach($users as $index=>$user){
-			//$user = get_userdata('260');
-			pscore_matching_kboard_insert($user);
-			
-			unset($users[$index]);
-		}
-		*/
-		
-		$board_id = '1';
-		$results = $wpdb->get_results("SELECT * FROM `wp_kboard_board_content` WHERE `board_id`='{$board_id}'");
-		
-		foreach($results as $row){
-			if($row->member_uid){
-				$user = get_userdata($row->member_uid);
-				
-				$wpdb->query("UPDATE `wp_kboard_board_option` SET `option_value`='{$user->member_sex}' WHERE `content_uid`='{$row->uid}' AND `option_key`='member_teacher_student_sex'");
-			}
-		}
-		
-		/*
-		foreach($results as $row){
-			$row2 = $wpdb->get_row("SELECT * FROM `wp_kboard_board_option` WHERE `content_uid`='{$row->uid}' AND `option_key`='user_login'");
-			
-			if($row2->option_value){
-				$wpdb->query("UPDATE `wp_kboard_board_content` SET `title`='PSCORE 교육 학생 찾기 {$row2->option_value}' WHERE `uid`='{$row->uid}'");
-			}
-		}
-		*/
-		
-		exit;
-	}
-	
-	/**
-	 * CSV 파일 다운로드
-	 */
 	public function csv_download(){
 		global $wpdb;
 		
@@ -125,7 +78,7 @@ class Pscore_Matching_Admin_Controller {
 					$row_data[] = $post->student_login; // 학생아이디
 					$row_data[] = $student->first_name; // 학생이름
 					$row_data[] = $student->member_sex; // 성별
-					$row_data[] = $teacher->birthday1 ? substr($teacher->birthday1, 0, 4) : ''; // 출생년도
+					$row_data[] = $student->birthday1 ? substr($student->birthday1, 0, 4) : ''; // 출생년도
 					$row_data[] = $student->member_school; // 소속
 					$row_data[] = $student->billing_phone; // 연락처
 					$row_data[] = $post->teacher_login; // 교사아이디
@@ -135,7 +88,7 @@ class Pscore_Matching_Admin_Controller {
 					$row_data[] = $teacher->member_school; // 소속
 					$row_data[] = $teacher->billing_phone; // 연락처
 					$row_data[] = $teacher->user_email; // 이메일
-					$row_data[] = $post->subject; // 과외과목
+					$row_data[] = \PSCORE\subject_text($post->subject); // 과외과목
 					$row_data[] = $post->class_start_date ? date('Y-m-d', strtotime($post->class_start_date)) : ''; // 수업시작일
 					$row_data[] = $post->class_end_date ? date('Y-m-d', strtotime($post->class_end_date)) : ''; // 수업종료일
 					$row_data[] = $post->location; // 진행장소
@@ -223,7 +176,9 @@ class Pscore_Matching_Admin_Controller {
 										$post_id = intval($row['순번']);
 									}
 									
-									if($post_id){
+									if($post_id && get_post_type($post_id)==='pscore_matching' && current_user_can('edit_post',$post_id)){
+                                        $error = \PSCORE\invalid_pair($row['학생아이디']??'', $row['선생님아이디']??'', $row['매칭상태']??'', $post_id, $row['과외과목']??'');
+                                        if($error) wp_send_json_error(['message'=>'#'.$post_id.' '.$error]);
 										$match_date = sanitize_text_field($row['매칭날짜']);
 										update_post_meta($post_id, 'match_date', $match_date);
 										
@@ -239,7 +194,7 @@ class Pscore_Matching_Admin_Controller {
 										$class_end_date = sanitize_text_field($row['수업종료일']);
 										update_post_meta($post_id, 'class_end_date', $class_end_date);
 										
-										$subject = sanitize_text_field($row['과외과목']);
+										$subject = \PSCORE\subject_text(sanitize_text_field($row['과외과목']));
 										update_post_meta($post_id, 'subject', $subject);
 										
 										$location = sanitize_text_field($row['진행장소']);

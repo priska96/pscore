@@ -93,6 +93,8 @@ if(!function_exists('kboard_first_real_estate_get_gps_list')){
 
 		if($board_id && $lat && $lng && $action == 'kboard_first_real_estate_get_gps_list'){
 			check_ajax_referer('kboard_first_real_estate_get_gps_list', 'security');
+            if (!in_array($board_id,[1,6],true)) wp_die('Invalid board','',400);
+
 
 			$additional_list = array();
 			$south_east_lat = isset($_POST['south_east_lat']) ? floatval($_POST['south_east_lat']) : '';
@@ -119,27 +121,47 @@ if(!function_exists('kboard_first_real_estate_get_gps_list')){
 			$from[] = "INNER JOIN `{$wpdb->prefix}kboard_board_option` AS `lng` ON `content`.`uid`=`lng`.`content_uid`";
 
 			$where[] = "`board_id`='{$board_id}'";
-			$where[] = "(`status`='' OR `status` IS NULL OR `status`='pending_approval')";
+			$where[] = "(`status`='' OR `status` IS NULL)";
 			$where[] = "`lat`.`option_key`='map_location_lat'";
 			$where[] = "`lng`.`option_key`='map_location_lng'";
 			$where[] = "(6371*acos(cos(radians({$lat}))*cos(radians(`lat`.`option_value`))*cos(radians(`lng`.`option_value`)-radians({$lng}))+sin(radians({$lat}))*sin(radians(`lat`.`option_value`)))) < '{$distance}'";
-			$where[] = "(`content`.`status`='' OR `content`.`status` IS NULL OR `content`.`status`='pending_approval')";
+			$where[] = "(`content`.`status`='' OR `content`.`status` IS NULL)";
 
-			// 매칭완료된 게시글은 제외한다.
-			$maching = $wpdb->get_results("SELECT `content`.`uid` FROM `{$wpdb->prefix}kboard_board_content` AS `content`
-						INNER JOIN `{$wpdb->prefix}kboard_board_option` AS `option`
-						ON `content`.`uid`=`option`.`content_uid`
-						WHERE `board_id`='{$board_id}' AND (`status`='' OR `status` IS NULL OR `status`='pending_approval')
-						AND `option`.`option_key`='status'
-						AND `option`.`option_value`='매칭완료'");
-			$maching_uid = array();
-			foreach($maching as $item){
-				$maching_uid[] = $item->uid;
-			}
-			$maching_uid = implode(',', $maching_uid);
-			$where[] = "`content`.`uid` NOT IN('{$maching_uid}')";
+			// Combine legacy flags with active matches without overwriting manual flags.
+            $busy = function_exists('PSCORE\\busy') ? \PSCORE\busy() : [];
+            $excluded = [0];
+            $profiles=$available=[];
+            foreach ($wpdb->get_results("SELECT c.uid,c.member_uid,o.option_key,o.option_value
+                FROM {$wpdb->prefix}kboard_board_content c JOIN {$wpdb->prefix}kboard_board_option o ON c.uid=o.content_uid
+                WHERE c.board_id=$board_id AND o.option_key IN ('user_login','status','subject_name','member_week','member_lesson_start','member_lesson_end')") as $row) {
+                $profiles[$row->uid][$row->option_key][]=$row->option_value;
+                $profiles[$row->uid]['author']=$row->member_uid;
+            }
+            $requested=[];
+            foreach (($_POST['search_option']['subject_name']??[]) as $filter) {
+                if (!empty($filter['value']) && $filter['value']!=='무관') $requested[]=$filter['value'];
+            }
+            foreach ($profiles as $uid=>$profile) {
+                if (array_filter($profile['status']??[])) {
+                    $excluded[]=(int)$uid;
+                    continue;
+                }
+                if (!$busy) continue;
+                $login=trim($profile['user_login'][0]??'');
+                if (!$login) $login=get_userdata($profile['author'])->user_login??'';
+                $reservation=$busy[strtolower($login)]??[];
+                if (!$reservation) continue;
+                $open=\PSCORE\free_subjects(\PSCORE\Pairing::subjects($profile['subject_name']??[]),$reservation);
+                if (!$open || \PSCORE\fully_booked($login,$profile,$reservation) || ($requested && !\PSCORE\Pairing::sharedSubjects($requested,$open))) {
+                    $excluded[]=(int)$uid;
+                } else {
+                    $available[$uid]=$open;
+                }
+            }
+            $ids=implode(',', $excluded);
+            $where[]="content.uid NOT IN ($ids)";
 
-			if(isset($_POST['search_option']) && isset($_POST['search_option'])){
+            if(!empty($_POST['search_option'])){
 				$data = $_POST['search_option'];
 
 				$target_where = array();
@@ -200,7 +222,7 @@ if(!function_exists('kboard_first_real_estate_get_gps_list')){
 			$orderby = "`distance` ASC";
 			$offset = ($pageid-1)*$rpp;
 
-			$total = $wpdb->get_var("SELECT COUNT(*) AS `total` FROM `{$wpdb->prefix}kboard_board_content` WHERE `board_id`='{$board_id}' AND (`status`='' OR `status` IS NULL OR `status`='pending_approval') AND `uid` NOT IN('{$maching_uid}')");
+			$total = $wpdb->get_var("SELECT COUNT(*) AS `total` FROM `{$wpdb->prefix}kboard_board_content` WHERE `board_id`='{$board_id}' AND (`status`='' OR `status` IS NULL) AND `uid` NOT IN ($ids)");
 // 			$results = $wpdb->get_results("SELECT {$select} FROM {$from} WHERE {$where} ORDER BY {$orderby} LIMIT {$offset},{$rpp}"); // {$offset},{$rpp}
 // 			$results = $wpdb->get_results("SELECT {$select} FROM {$from} WHERE {$where} ORDER BY {$orderby} LIMIT 100"); // {$offset},{$rpp}
 			$results = $wpdb->get_results("SELECT {$select} FROM {$from} WHERE {$where} GROUP BY `content`.`uid` ORDER BY {$orderby} LIMIT 100"); // {$offset},{$rpp}
@@ -210,6 +232,11 @@ if(!function_exists('kboard_first_real_estate_get_gps_list')){
 			$search_total = count($search_total);
 
 			$index = 0;
+			// Map results are rendered in admin-ajax.php, outside the originating page.
+            $lang = $_POST['lang'] ?? (function_exists('pll_current_language') ? pll_current_language('slug') : substr(get_locale(),0,2));
+            $lang = $lang === 'en' ? 'en' : 'ko';
+            $application_id = function_exists('pll_get_post') ? pll_get_post(134, $lang) : 0;
+            $application_url = get_permalink($application_id ?: ($lang === 'en' ? 4726 : 134));
 			$new_template = '';
 			foreach($results as $count=>$row){
 				$url = new KBUrl(wp_get_referer());
@@ -227,7 +254,7 @@ if(!function_exists('kboard_first_real_estate_get_gps_list')){
 				$additional_list['list']["{$sigungu_code}_{$status}"][$count]['lat'] = $content->option->map_location_lat;
 				$additional_list['list']["{$sigungu_code}_{$status}"][$count]['lng'] = $content->option->map_location_lng;
 				$additional_list['list']["{$sigungu_code}_{$status}"][$count]['status'] = $status;
-				$additional_list['list']["{$sigungu_code}_{$status}"][$count]['option'] = $content->option->toArray();
+				$additional_list['list']["{$sigungu_code}_{$status}"][$count]['option'] = ['region_name2'=>$content->option->region_name2];
 				$additional_list['list']["{$sigungu_code}_{$status}"]['color'] = $content->option->status ? '#5a7cdd' : 'white';
 
 				if($board->meta->view_iframe){
@@ -238,6 +265,7 @@ if(!function_exists('kboard_first_real_estate_get_gps_list')){
 				}
 
 				ob_start();
+				$open_subjects=$available[$content->uid]??$content->option->subject_name;
 				include 'list1.php';
 				$template = ob_get_clean();
 				$template = preg_replace('/(\>)\s*(\<)/m', '$1$2', $template);
@@ -334,7 +362,7 @@ if(!function_exists('kboard_first_real_estate_default_location')){
 if(!function_exists('kboard_first_real_estate_default_zoom')){
 	function kboard_first_real_estate_default_zoom($board='', $kboard_mod=''){
 		if($kboard_mod == 'list'){
-			$default_zoom = '12';//보여지는 지도 사이즈 조정
+			$default_zoom = '10';//보여지는 지도 사이즈 조정
 		}
 		else{
 			$default_zoom = '19';
@@ -500,8 +528,8 @@ if(!function_exists('kboard_first_real_estate_skin_field')){
 						7=>array('label'=>'40대초반'),
 						8=>array('label'=>'40대중반'),
 						9=>array('label'=>'40대후반'),
-						9=>array('label'=>'본인보다 적은나이'),
-						9=>array('label'=>'본인보다 많은나이'),
+						10=>array('label'=>'본인보다 적은나이'),
+						11=>array('label'=>'본인보다 많은나이'),
 					),
 					'default_value' => '',
 					'permission' => '',

@@ -154,6 +154,7 @@
 			dataType: 'json',
 			data: {
 			action: first_real_estate.gps_action || 'kboard_first_real_estate_get_gps_list',
+			lang: first_real_estate.lang,
 			board_id: first_real_estate.board_id,
 			search_option: searchOptions || {},
 			lat: center.lat,

@@ -317,6 +317,7 @@
 <?php if(kboard_mod() != 'document'):?>
 <script>
 var first_real_estate = {
+    lang:<?php echo wp_json_encode((function_exists('pll_current_language') ? pll_current_language('slug') : substr(get_locale(),0,2)) === 'en' ? 'en' : 'ko'); ?>,
 	board_id:'<?php echo intval($board->id)?>',
 	request_uri:<?php echo wp_json_encode(admin_url('admin-ajax.php'))?>,
 	kboard_mod:'<?php echo kboard_mod('list')?>',
@@ -345,5 +346,5 @@ wp_enqueue_script('jquery-touch-punch');
 wp_enqueue_script('jquery-ui-slider');
 wp_enqueue_script('kboard-first-real-estate-list', "{$skin_path}/list.js", array(), KBOARD_VERSION, true);
 kboard_first_real_estate_enqueue_leaflet($skin_path);
-wp_enqueue_script('kboard-first-real-estate-map', "{$skin_path}/leaflet-map.js", array('jquery', 'kboard-first-real-estate-leaflet-cluster'), KBOARD_VERSION, true);
+wp_enqueue_script('kboard-first-real-estate-map', "{$skin_path}/leaflet-map.js", array('jquery', 'kboard-first-real-estate-leaflet-cluster'), filemtime(__DIR__.'/leaflet-map.js'), true);
 ?>

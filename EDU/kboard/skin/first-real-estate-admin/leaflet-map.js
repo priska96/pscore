@@ -3,7 +3,7 @@
 
 	var map;
 	var markerCluster;
-	var lastKeyword = '';
+	
 	var loading = false;
 
 	function number(value, fallback) {
@@ -55,37 +55,6 @@
 			});
 		});
 		return options;
-	}
-
-	function geocodeAddress(address) {
-		return $.get(first_real_estate.geocode_url, {
-			action: first_real_estate.geocode_action || 'kboard_first_real_estate_geocode',
-			board_id: first_real_estate.board_id,
-			address: address,
-			security: first_real_estate.geocode_security
-		});
-	}
-
-	function updateResultList(results) {
-		var pageid = results.pageid;
-		var page = results.page || pageid;
-
-		if (String(first_real_estate.board_id) === '1') {
-			$('#kboard-first-real-estate-admin-wrap .kboard-total-count').text(first_real_estate_list_lang.number_of_teachers_matching + results.total_all + first_real_estate_list_lang.people);
-		} else if (String(first_real_estate.board_id) === '6') {
-			$('#kboard-first-real-estate-admin-wrap .kboard-total-count').text(first_real_estate_list_lang.number_of_students_matching + results.total_all + first_real_estate_list_lang.people);
-		}
-
-		$('#kboard-first-real-estate-admin-wrap .kboard-page').text(first_real_estate_list_lang.page + pageid + '/' + page);
-		$('#kboard-first-real-estate-admin-wrap .kboard-pagination-pages').html(results.paging);
-		$('#kboard-first-real-estate-admin-wrap .kboard-list').html(results.template);
-		$('li', '.kboard-pagination-pages').on('click', function () {
-			var target = $(this).find('a').data('pageid');
-			if (pageid !== target) {
-				first_real_estate.pageid = target;
-				loadMarkers(collectSearchOptions());
-			}
-		});
 	}
 
 	function districtName(item) {
@@ -165,9 +134,6 @@
 			security: first_real_estate.security
 			}
 		}).done(function (results) {
-			if (first_real_estate.kboard_mod === 'list') {
-				updateResultList(results);
-			}
 			addMarkers(results.list);
 		}).fail(function (xhr, status, error) {
 			console.error('Could not load map markers:', status, error, xhr.responseText);
@@ -191,36 +157,11 @@
 		createMap(center);
 		$('#kboard-first-real-estate-admin-wrap').addClass('active');
 
-		if (first_real_estate.kboard_mod === 'list') {
-			var searchForm = $('form', '.kboard-first-real-estate-admin-search');
-			searchForm.on('submit', function (event) {
-				event.preventDefault();
-				var keyword = $.trim($('input[name="keyword"]', this).val());
-				var options = collectSearchOptions();
-				if (keyword && keyword !== lastKeyword) {
-					geocodeAddress(keyword).done(function (response) {
-						if (response.result === 'success' && response.data[0]) {
-							lastKeyword = keyword;
-							map.setView([response.data[0].lat, response.data[0].lng], 13);
-							loadMarkers(options);
-						} else {
-							window.alert(first_real_estate.address_not_found);
-						}
-					}).fail(function () {
-						window.alert(first_real_estate.address_not_found);
-					});
-				} else {
-					loadMarkers(options);
-				}
-			});
-			map.on('moveend', function () { loadMarkers(collectSearchOptions()); });
-			if ($.trim($('input[name="keyword"]', searchForm).val())) {
-				searchForm.trigger('submit');
-				return;
-			}
-		}
-
-		loadMarkers({});
+		// Keep the server-rendered table independent of map movement.
+        if (first_real_estate.kboard_mod === 'list') {
+            map.on('moveend', function () { loadMarkers(collectSearchOptions()); });
+        }
+        loadMarkers(collectSearchOptions());
 	};
 
 	$(window.kboard_first_real_estate_init_map);

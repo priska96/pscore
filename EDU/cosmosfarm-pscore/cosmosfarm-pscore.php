@@ -1,8 +1,8 @@
 <?php
 /*
-Plugin Name: PSCORE Technical Support
+Plugin Name: PSCORE Teacher–Student Matching
 Plugin URI: https://github.com/priska96/pscore/tree/master/EDU/cosmosfarm-pscore
-Description: PSCORE-maintained fork of the original PSCORE technical-support plugin 1.0, based on Cosmosfarm.
+Description: Plan and manage tutoring matches by subject, distance and weekly availability. Includes matching CSV tools and custom member menus, registration and login redirects.
 Version: 2.0.0
 Author: Priska by PSCORE (orig. Cosmosfarm)
 Author URI: https://github.com/priska96
@@ -11,7 +11,9 @@ Author URI: https://github.com/priska96
 require_once __DIR__ . '/admin-labels.php';
 
 include_once 'class/Pscore_Matching_Admin_Controller.class.php';
-include_once '20200214.php';
+require_once __DIR__.'/20200214.php';
+require_once __DIR__.'/matching.php';
+require_once __DIR__.'/admin/match-fields.php';
 include_once 'admin-menu.php';
 
 add_action('admin_init', 'pscore_matching_admin_init');

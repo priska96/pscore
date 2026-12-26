@@ -1,5 +1,6 @@
 <div id="kboard-document">
 	<div id="kboard-pscore-notice-document">
+		<?php require_once dirname(__DIR__,2).'/edu-actions.php'; \PscoreBoard\actions($board,$url,$content,false,false); ?>
 		<div class="kboard-document-wrap" itemscope itemtype="http://schema.org/Article">
 			<div class="kboard-title" itemprop="name">
 				<h1><?php echo $content->title?></h1>
@@ -47,7 +48,7 @@
 		</div>
 
 		<div class="kboard-detail">
-			<div class="detail-copyright">Copyright ⓒ PSCORE 무단전재 및 재배포 금지</div>
+			<div class="detail-copyright">Copyright © PSCORE · <?php echo \PscoreBoard\label('All rights reserved.','무단전재 및 재배포 금지'); ?></div>
 		</div>
 
 		<div class="kboard-document-navi">
@@ -59,7 +60,7 @@
 				$bottom_content->initWithUID($bottom_content_uid);
 				?>
 				<a href="<?php echo $url->getDocumentURLWithUID($bottom_content_uid)?>">
-					<span class="navi-arrow"><?php echo __('Prev', 'kboard')?></span>
+					<span class="navi-arrow"><?php echo \PscoreBoard\label('Previous','이전글')?></span>
 					<span class="navi-document-title kboard-ask-one-cut-strings"><?php echo $bottom_content->title?></span>
 				</a>
 				<?php endif?>
@@ -73,7 +74,7 @@
 				$top_content->initWithUID($top_content_uid);
 				?>
 				<a href="<?php echo $url->getDocumentURLWithUID($top_content_uid)?>"  <?php if($bottom_content_uid): echo 'class="d_border_line"';  endif;?>>
-					<span class="navi-arrow"><?php echo __('Next', 'kboard')?></span>
+					<span class="navi-arrow"><?php echo \PscoreBoard\label('Next','다음글')?></span>
 					<span class="navi-document-title kboard-ask-one-cut-strings"><?php echo $top_content->title?></span>
 				</a>
 				<?php endif?>
@@ -84,17 +85,7 @@
 		<div class="kboard-comments-area"><?php echo $board->buildComment($content->uid)?></div>
 		<?php endif?>
 
-		<div class="kboard-control">
-			<div class="left">
-				<a href="<?php echo $url->getBoardList()?>" class="kboard-default-button-small"><?php echo __('List', 'kboard')?></a>
-				</div>
-			<?php if($content->isEditor() || $board->permission_write=='all'):?>
-			<div class="right">
-				<a href="<?php echo $url->getContentEditor($content->uid)?>" class="kboard-default-button-small"><?php echo __('Edit', 'kboard')?></a>
-				<a href="<?php echo $url->getContentRemove($content->uid)?>" class="kboard-default-button-small" onclick="return confirm('<?php echo __('Are you sure you want to delete?', 'kboard')?>');"><?php echo __('Delete', 'kboard')?></a>
-			</div>
-			<?php endif?>
-		</div>
+		<?php \PscoreBoard\actions($board,$url,$content,true); ?>
 
 	</div>
 </div>

@@ -127,7 +127,9 @@ if(!function_exists('kboard_first_real_estate_get_gps_list')){
 			$where[] = "(6371*acos(cos(radians({$lat}))*cos(radians(`lat`.`option_value`))*cos(radians(`lng`.`option_value`)-radians({$lng}))+sin(radians({$lat}))*sin(radians(`lat`.`option_value`)))) < '{$distance}'";
 			$where[] = "(`content`.`status`='' OR `content`.`status` IS NULL)";
 
-			// Combine legacy flags with active matches without overwriting manual flags.
+			$visible_ids=function_exists('PSCORE\\public_ids')?implode(',',\PSCORE\public_ids($board_id)):'0';
+            $where[]="content.uid IN ($visible_ids)";
+            // Combine legacy flags with active matches without overwriting manual flags.
             $busy = function_exists('PSCORE\\busy') ? \PSCORE\busy() : [];
             $excluded = [0];
             $profiles=$available=[];
@@ -222,7 +224,8 @@ if(!function_exists('kboard_first_real_estate_get_gps_list')){
 			$orderby = "`distance` ASC";
 			$offset = ($pageid-1)*$rpp;
 
-			$total = $wpdb->get_var("SELECT COUNT(*) AS `total` FROM `{$wpdb->prefix}kboard_board_content` WHERE `board_id`='{$board_id}' AND (`status`='' OR `status` IS NULL) AND `uid` NOT IN ($ids)");
+			$visible_sql=" AND uid IN ($visible_ids)";
+            $total = $wpdb->get_var("SELECT COUNT(*) AS `total` FROM `{$wpdb->prefix}kboard_board_content` WHERE `board_id`='{$board_id}' AND (`status`='' OR `status` IS NULL) AND `uid` NOT IN ($ids) $visible_sql");
 // 			$results = $wpdb->get_results("SELECT {$select} FROM {$from} WHERE {$where} ORDER BY {$orderby} LIMIT {$offset},{$rpp}"); // {$offset},{$rpp}
 // 			$results = $wpdb->get_results("SELECT {$select} FROM {$from} WHERE {$where} ORDER BY {$orderby} LIMIT 100"); // {$offset},{$rpp}
 			$results = $wpdb->get_results("SELECT {$select} FROM {$from} WHERE {$where} GROUP BY `content`.`uid` ORDER BY {$orderby} LIMIT 100"); // {$offset},{$rpp}
@@ -1220,6 +1223,8 @@ if(!function_exists('kboard_first_real_estate_wp_footer')){
 
 			$content = new KBContent();
 			$content->initWithUID($content_uid);
+            if (!function_exists('PSCORE\\public_ids') || !in_array((int)$content->board_id,[1,6],true) ||
+                !in_array((int)$content->uid,\PSCORE\public_ids($content->board_id),true)) $content=new KBContent();
 			?>
 			<script>
 			var user_login = '<?php echo esc_js($user->user_login)?>';

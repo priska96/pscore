@@ -1,5 +1,6 @@
 <div id="kboard-document">
 	<div id="kboard-free-nkreform-document">
+		<?php require_once dirname(__DIR__,2).'/edu-actions.php'; \PscoreBoard\actions($board,$url,$content,false,false); ?>
 		<div class="kboard-document-wrap" itemscope itemtype="http://schema.org/Article">
 			<div class="kboard-title" itemprop="name">
 				<h1><?php echo $content->title?></h1>
@@ -83,7 +84,7 @@
 		</div>
 
 		<div class="kboard-detail">
-			<div class="detail-copyright">Copyright ⓒ PSCORE 무단전재 및 재배포 금지</div>
+			<div class="detail-copyright">Copyright © PSCORE · <?php echo \PscoreBoard\label('All rights reserved.','무단전재 및 재배포 금지'); ?></div>
 		</div>
 
 		<div class="kboard-document-navi">
@@ -116,17 +117,7 @@
 			</div>
 		</div>
 
-		<div class="kboard-control">
-			<div class="left">
-				<a href="<?php echo $url->getBoardList()?>" class="kboard-default-button-small"><?php echo __('List', 'kboard')?></a>
-				</div>
-			<?php if($content->isEditor() || $board->permission_write=='all'):?>
-			<div class="right">
-				<a href="<?php echo $url->getContentEditor($content->uid)?>" class="kboard-default-button-small"><?php echo __('Edit', 'kboard')?></a>
-				<a href="<?php echo $url->getContentRemove($content->uid)?>" class="kboard-default-button-small" onclick="return confirm('<?php echo __('Are you sure you want to delete?', 'kboard')?>');"><?php echo __('Delete', 'kboard')?></a>
-			</div>
-			<?php endif?>
-		</div>
+		<?php \PscoreBoard\actions($board,$url,$content,true); ?>
 
 				<?php if($content->visibleComments()):?>
 				<div class="kboard-comments-area"><?php echo $board->buildComment($content->uid)?></div>

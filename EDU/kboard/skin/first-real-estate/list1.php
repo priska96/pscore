@@ -65,7 +65,7 @@
 		<div class="item-value">
 			<?php $user = wp_get_current_user()?>
 			<?php if($board->isAdmin()):?>
-			<a class="edit-link" href="<?php echo $url->getContentEditor($content->uid)?>"><?php echo __('Edit', 'kboard-first-real-estate')?></a>
+			<a class="edit-link" href="<?php echo esc_url(function_exists('PSCORE\\profile_url') && current_user_can('manage_options') ? \PSCORE\profile_url($content->member_uid) : $url->getContentEditor($content->uid))?>" ><?php echo __('Edit', 'kboard-first-real-estate')?></a>
 			<?php elseif(is_user_logged_in()):?>
 				<?php if(($board->id == '1' && in_array('teacher', $user->roles)) || ($board->id == '6' && in_array('student', $user->roles))):?>
 					<button type="button" class="submit invalid-btn" onclick="alert('신청 불가합니다.'); return false;"><?php echo __('Unable to Register', 'kboard-first-real-estate')?></button>

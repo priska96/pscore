@@ -34,7 +34,7 @@
 	<?php if($board->isAdmin()):?>
 	<td>
 		<div class="item-value">
-			<a class="edit-link" href="<?php echo $url->getContentEditor($content->uid)?>">수정</a>
+			<a class="edit-link" href="<?php $member=get_user_by('login',$login); echo esc_url($member && function_exists('PSCORE\\profile_url') && current_user_can('manage_options') ? \PSCORE\profile_url($member->ID) : $url->getContentEditor($content->uid))?>" >수정</a>
 			<a class="edit-link" href="<?php echo $url->getContentRemove($content->uid)?>" onclick="return confirm('<?php echo __('Are you sure you want to delete?', 'kboard')?>');">삭제</a>
 		</div>
 	</td>

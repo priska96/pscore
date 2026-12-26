@@ -1,5 +1,6 @@
 <div id="kboard-document">
 	<div id="kboard-default-document">
+		<?php require_once dirname(__DIR__,2).'/edu-actions.php'; \PscoreBoard\actions($board,$url,$content,false,true); ?>
 		<div class="kboard-document-wrap" itemscope itemtype="http://schema.org/Article">
 			<div class="kboard-title" itemprop="name">
 				<h1><?php echo $content->title?></h1>
@@ -116,18 +117,7 @@
 			</div>
 		</div>
 		
-		<div class="kboard-control">
-			<div class="left">
-				<a href="<?php echo esc_url($url->getBoardList())?>" class="kboard-default-button-small"><?php echo __('List', 'kboard')?></a>
-				<?php if($board->isReply() && !$content->notice):?><a href="<?php echo $url->set('parent_uid', $content->uid)->set('mod', 'editor')->toString()?>" class="kboard-default-button-small"><?php echo __('Reply', 'kboard')?></a><?php endif?>
-			</div>
-			<?php if($content->isEditor() || $board->permission_write=='all'):?>
-			<div class="right">
-				<a href="<?php echo esc_url($url->getContentEditor($content->uid))?>" class="kboard-default-button-small"><?php echo __('Edit', 'kboard')?></a>
-				<a href="<?php echo esc_url($url->getContentRemove($content->uid))?>" class="kboard-default-button-small" onclick="return confirm('<?php echo __('Are you sure you want to delete?', 'kboard')?>');"><?php echo __('Delete', 'kboard')?></a>
-			</div>
-			<?php endif?>
-		</div>
+		<?php \PscoreBoard\actions($board,$url,$content,true); ?>
 		
 		<?php if($board->contribution() && !$board->meta->always_view_list):?>
 		<div class="kboard-default-poweredby">

@@ -34,9 +34,33 @@ The subject field keeps canonical Korean labels separated by a pipe in the exist
 
 Keep ACF group group_5e4a2ae12e336, the student and teacher WordPress roles and the existing KBoard field names. The retired settings form, old matching class, migration test, hardcoded geocoder and unused pscore_matching_form shortcode were removed. Existing matches and KBoard profiles are retained. Do not overwrite the plugin with an earlier translation-only patch.
 
-From EDU/local on the disposable 8081 clone, run the integration tests using Docker.
+## Registration and account lifecycle
 
-    docker compose -f blocks.yaml exec -T web php /migration/test-pairing.php
-    docker compose -f blocks.yaml exec -T web sh -c 'for n in 1 6 10 11; do php /migration/test-map.php "$n"; done'
+1. **PSCORE Member Registration** collects the role, subjects, availability and optional consent on the Korean and English forms. General accounts do not enter the tutoring directory. With moderation enabled, WP-Members creates a pending account and requests email to the applicant and the configured administrator. The completion page is 437 in Korean and 4666 in English.
+2. **Users → All Users** is where an authorized administrator reviews the individual account and chooses **Activate**. Standard WP-Members activation requests an approval email. Check actual delivery separately. Saving a profile or a match does not send the approval email.
+3. **Matching Management → Profile Management** requires administrator access. Search by login or filter by role, missing listing, duplicates, inactive accounts, publication, unconfirmed participation or incomplete details. Open a username. For corrections, tick the replacement checkbox and select the complete set of subjects, weekdays and start/end hours. Saving replaces the old schedule.
+4. Set participation to **Available for tutoring** only after confirmation. For public placement, also record explicit permission and choose a public meeting area. Click **Save and sync profile**. Check the resulting status and the correct public board. An active, available member who prefers privacy can still be selected under **Manual match**.
+5. If someone pauses or leaves, review their existing drafts and lessons individually. Reactivating an approved and consenting person reuses the linked entry when possible. Changing roles requires a new participation check. Account deletion flags affected active matches for staff review.
 
-The first test exercises WordPress writes in a rolled-back database transaction. Use only a local clone with transactional tables and outbound services disabled.
+### What to check if a profile is missing
+
+- **No manual choice** — Check the WordPress role, activation and participation. Review existing reservations, remaining subjects and hours.
+- **Manual only** — Check consent, meeting area, recognized subjects, weekdays and valid hours. The current public username rule requires an ASCII letter first, followed by letters, numbers, underscores, periods or hyphens. Refer an incompatible login to IT. Never publish contact details as a workaround.
+- **Listed but no suggestion** — Check the travel radius, overlapping hours, existing pair, level and preference warnings. Recalculate after saving a draft. A draft without a confirmed time needs staff follow-up.
+- **Duplicate history** — Confirm the current account details first. Synchronization archives older entries and publishes one clean listing if eligible. It does not combine conflicting schedules. Compare them before saving.
+- **Application by email** — A teacher uses Find a Student and a student uses Find a Teacher. Contact Form 7 can show every subject on the selected listing. Verify remaining needs and contact both people. Submitting the form creates no match.
+
+### Developer checks
+
+Follow the [repository guide for Docker, UpdraftPlus and private configuration](../../LOCAL-DEVELOPMENT.md). Use a disposable copy with synthetic accounts and outbound delivery disabled. Check the installed versions of WP-Members, PSCORE Member Registration, PSCORE Teacher–Student Matching, ACF and KBoard together.
+
+| Test | Expected result |
+|---|---|
+| Register in each language and approve individually | Pending accounts stay hidden. Verify the registration and approval mail events without external delivery. |
+| Withhold consent, then grant it with complete details | Manual-only access first, then one listing on board 1 or 6. No home address or phone in the synchronized entry. |
+| Edit hours twice, pause, resume and withdraw consent | One current listing, correct times and immediate removal from public results when ineligible. |
+| Reserve Monday 09:00 and try 09:00, 10:00 and 13:00 with another student | Only the conflict fails if the teacher is free until 18:00. Repeat with a student conflict in another subject. |
+| Publish, edit and close a two-subject match | Check both maps, remaining subjects, weekly hours and release on completion. Test an old record without times separately. |
+| Open the application in both languages | Correct listing and language. No automatic booking. |
+
+The synchronization logic lives in `profiles.php` and the staff screen in `admin/profiles.php`. Check `_edu_participation`, `_edu_public`, `_edu_area` and `_edu_listing` when diagnosing visibility. Weekly lessons use `_pscore_slots` from Monday 00:00 (0) to Sunday 23:00 (167). Keep the canonical profile, KBoard listing and match post distinct.

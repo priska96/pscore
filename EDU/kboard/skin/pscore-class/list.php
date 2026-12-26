@@ -1,6 +1,7 @@
 <div id="kboard-pscore-class-list">
 
 	<!-- 리스트 시작 -->
+	<?php require_once dirname(__DIR__,2).'/edu-actions.php'; \PscoreBoard\create_button($board,$url); ?>
 	<div class="kboard-list">
 		<table>
 			<thead>
@@ -106,12 +107,6 @@
 	</div>
 	<!-- 페이징 끝 -->
 
-	<?php if($board->isWriter()):?>
-	<!-- 버튼 시작 -->
-	<div class="kboard-control">
-		<a href="<?php echo $url->getContentEditor()?>" class="kboard-default-button-small"><?php echo __('New', 'kboard')?></a>
-	</div>
-	<!-- 버튼 끝 -->
-	<?php endif?>
+	
 
 </div>

@@ -342,6 +342,7 @@
         <?php endif; ?>
 		<div class="kboard-list-wrap" style="display:block;width:100%">
 			<div class="kboard-list-header">
+				<?php require_once dirname(__DIR__,2).'/edu-actions.php'; \PscoreBoard\create_button($board,$url); ?>
 				<div class="kboard-total-count">
 				<?php if($board->id == '10'):?>
 				매칭중인 선생님 수
@@ -387,21 +388,7 @@
 		<!-- 리스트 끝 -->
 	</div>
 
-	<?php if($board->isWriter()):?>
-	<!-- 버튼 시작 -->
-	<div class="kboard-control">
-		<a href="<?php echo $url->getContentEditor()?>" class="kboard-first-real-estate-admin-button-small">
-		<?php if($board->id == '1'):?>
-		선생님 등록하기
-		<?php elseif($board->id == '6'):?>
-		학생 등록하기
-		<?php else:?>
-		등록하기
-		<?php endif?>
-		</a>
-	</div>
-	<!-- 버튼 끝 -->
-	<?php endif?>
+	
 
 </div>
 

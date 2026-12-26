@@ -6,7 +6,7 @@ window.location.href='<?php echo $url->getContentEditor($content->uid)?>';
 <script>
 window.location.href='<?php echo $url->set('mod', 'list')->toString()?>';
 </script>
-<?php endif?>
+<?php return; endif?>
 
 <div id="kboard-first-real-estate-admin-document">
 	<div class="kboard-document-wrap" itemscope itemtype="http://schema.org/Article">

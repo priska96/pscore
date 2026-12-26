@@ -273,6 +273,7 @@
 			<div class="kboard-list-header">
 				<div class="kboard-total-count"></div>
 				<div class="kboard-page"></div>
+				<?php require_once dirname(__DIR__,2).'/edu-actions.php'; \PscoreBoard\create_button($board,$url); ?>
 			</div>
 			<div class="kboard-list-box">
 				<table class="kboard-list-table">
@@ -296,21 +297,7 @@
 	</div>
 	<?php endif?>
 
-	<?php if($board->isWriter()):?>
-	<!-- 버튼 시작 -->
-	<div class="kboard-control">
-		<a href="<?php echo $url->getContentEditor()?>" class="kboard-first-real-estate-button-small">
-		<?php if($board->id == '1'):?>
-		선생님 등록하기
-		<?php elseif($board->id == '6'):?>
-		학생 등록하기
-		<?php else:?>
-		등록하기
-		<?php endif?>
-		</a>
-	</div>
-	<!-- 버튼 끝 -->
-	<?php endif?>
+	
 
 </div>
 

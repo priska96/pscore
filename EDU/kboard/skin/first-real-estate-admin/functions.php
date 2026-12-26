@@ -1181,7 +1181,7 @@ if(!function_exists('kboard_first_real_estate_admin_wp_footer')){
 			</script>
 			<?php
 		}
-		else if(is_page(134)){
+		else if(is_page(134) && !function_exists('PSCORE\\public_ids')){
 			/*
 			 * 신청하기 폼에 데이터 입력하기
 			 */

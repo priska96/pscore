@@ -94,7 +94,9 @@ function pscore_nav_menu_items($items, $menu, $args){
 add_filter('wp_get_nav_menu_items', 'pscore__wp_get_nav_menu_items', 20, 3);
 function pscore__wp_get_nav_menu_items($items, $menu, $args){
 	if(!is_admin() && isset($menu->term_id) && ($menu->term_id == '3' || $menu->term_id == '26')){
-		$profile_url = get_cosmosfarm_members_profile_url();
+		$language = (int)$menu->term_id === 26 ? 'en' : 'ko';
+        $profile_id = function_exists('pll_get_post') ? pll_get_post(376, $language) : 0;
+        $profile_url = get_permalink($profile_id ?: ($language === 'en' ? 4631 : 376));
 		$menu_items = array();
 
 		if($menu->term_id == '3'){
@@ -240,7 +242,7 @@ function pscore_register_form_rows_filter2($rows, $toggle){
 
 add_action('wp_footer', 'pscore_wp_footer');
 function pscore_wp_footer(){
-	if(is_page(390) || is_page(376)){
+	if(is_page([390,376,4631])){
 		?>
 		<script>
 		jQuery(document).ready(function(){

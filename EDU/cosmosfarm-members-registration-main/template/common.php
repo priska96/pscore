@@ -1,7 +1,7 @@
 <div class="contactPara">
 	<div class="smTit">
 		<h2 class="smIco03"><?php echo __('Common input', 'cosmosfarm-members-registration-main')?></h2>
-		<em>과외 희망요일과 수업가능시간에 대해 추가로 언급하실 내용이 있으시면 제일 하단에 있는 '신청동기 및 각오' 에 적어 주세요.</em>
+		<em><?php if (get_locale() === 'ko_KR') : ?>과외 희망요일과 수업가능시간에 대해 추가로 언급하실 내용이 있으시면 제일 하단에 있는 '신청동기 및 각오' 에 적어 주세요.<?php else : ?>Add any notes about your preferred days and times under “Motivation and goals” at the end of the form.<?php endif; ?></em>
 	</div>
 	<ul class="globalFormList type1">
 		<li class="input-text wide essential">

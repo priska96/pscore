@@ -18,7 +18,7 @@
 		<input name="wpmem_reg_page" type="hidden" value="<?php echo wp_registration_url()?>">
 
 		<div class="btn-wrap">
-			<button type="submit" class="right-btn"><?php echo __('Edit Membership Info', 'cosmosfarm-members-registration-main')?></button>
+			<button type="submit" class="right-btn"><?php echo get_locale() === 'ko_KR' ? '수정하기' : 'Update'?></button>
 		</div>
 
 	</form>

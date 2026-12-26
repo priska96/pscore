@@ -120,7 +120,7 @@
 			</div>
 		</li>
 		<li class="input-text">
-			<label for="member_teacher_motive">신청동기 및 각오</label>
+			<label for="member_teacher_motive"><?php echo get_locale() === 'ko_KR' ? '신청동기 및 각오' : 'Motivation and goals'; ?></label>
 			<div class="div_text"><textarea cols="20" rows="5" name="member_teacher_motive" id="member_teacher_motive" class="textarea"><?php echo $user->member_teacher_motive?></textarea></div>
 		</li>
 	</ul>

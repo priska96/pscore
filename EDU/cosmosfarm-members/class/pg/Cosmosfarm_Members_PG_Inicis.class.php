@@ -21,36 +21,22 @@ class Cosmosfarm_Members_PG_Inicis extends Cosmosfarm_Members_Abstract_PG {
 		$this->timestamp = $this->util->getTimestamp();
 		$this->order_id = $this->get_order_id();
 		
-		if($this->is_test()){
-			$this->mid = 'INIBillTst';
-			$this->sign_key = 'REDACTED';
-			$this->merchant_key = 'REDACTED';
-		}
-		else{
-			$this->mid = get_option('cosmosfarm_members_builtin_pg_inicis_mid', '');
-			$this->sign_key = get_option('cosmosfarm_members_builtin_pg_inicis_sign_key', '');
-			$this->merchant_key = get_option('cosmosfarm_members_builtin_pg_inicis_merchant_key', '');
-		}
-		
-		if($this->mid == 'INIpayTest'){
-			$this->api_key = 'REDACTED';
-		}
-		else if($this->mid == 'INIBillTst'){
-			$this->api_key = 'REDACTED';
-		}
-		else if($this->mid == 'iniescrow0'){
-			$this->api_key = 'REDACTED';
-		}
-		else{
-			$this->api_key = get_option('cosmosfarm_members_builtin_pg_inicis_api_key', '');
-		}
+		$this->mid = get_option('cosmosfarm_members_builtin_pg_inicis_mid', '');
+		$this->sign_key = get_option('cosmosfarm_members_builtin_pg_inicis_sign_key', '');
+		$this->merchant_key = get_option('cosmosfarm_members_builtin_pg_inicis_merchant_key', '');
+		$this->api_key = get_option('cosmosfarm_members_builtin_pg_inicis_api_key', '');
 	}
-	
+
+	private function configured(){
+		return $this->mid && $this->sign_key && $this->merchant_key && $this->api_key;
+	}
+
 	public function get_name(){
 		return 'inicis';
 	}
 	
 	public function subscribe($customer_uid, $price, $args=array()){
+		if (!$this->configured()) return (object) array('status'=>'failed', 'error_message'=>'Inicis is not configured.');
 		$payment_method = isset($args['payment_method']) ? sanitize_text_field($args['payment_method']) : 'card';
 		$merchant_uid = isset($args['merchant_uid']) ? sanitize_text_field($args['merchant_uid']) : $this->order_id;
 		$name = isset($args['name']) ? sanitize_text_field($args['name']) : '';
@@ -134,6 +120,7 @@ class Cosmosfarm_Members_PG_Inicis extends Cosmosfarm_Members_Abstract_PG {
 	}
 	
 	public function cancel($builtin_pg_tid, $args=array()){
+		if (!$this->configured()) return (object) array('status'=>'failed', 'error_message'=>'Inicis is not configured.');
 		$payment_method = isset($args['payment_method']) ? sanitize_text_field($args['payment_method']) : 'card';
 		
 		$args = array();
@@ -190,6 +177,7 @@ class Cosmosfarm_Members_PG_Inicis extends Cosmosfarm_Members_Abstract_PG {
 	}
 	
 	public function cancel_partial($builtin_pg_tid, $args=array()){
+		if (!$this->configured()) return (object) array('status'=>'failed', 'error_message'=>'Inicis is not configured.');
 		$payment_method = isset($args['payment_method']) ? sanitize_text_field($args['payment_method']) : 'card';
 		$price = isset($args['price']) ? sanitize_text_field($args['price']) : '';
 		$balance = isset($args['balance']) ? sanitize_text_field($args['balance']) : '';
@@ -256,6 +244,7 @@ class Cosmosfarm_Members_PG_Inicis extends Cosmosfarm_Members_Abstract_PG {
 	}
 	
 	public function get_payment_method_billing(){
+		if (!$this->configured()) return array();
 		$method = array();
 		$method['card'] = array(
 			'title'=>'신용카드',
@@ -271,6 +260,7 @@ class Cosmosfarm_Members_PG_Inicis extends Cosmosfarm_Members_Abstract_PG {
 	}
 	
 	public function enqueue_script(){
+		if (!$this->configured()) return;
 		wp_enqueue_script('inistdpay', 'https://stgstdpay.inicis.com/stdjs/INIStdPay.js', array(), uniqid(), true);
 	}
 	
@@ -283,6 +273,7 @@ class Cosmosfarm_Members_PG_Inicis extends Cosmosfarm_Members_Abstract_PG {
 	}
 	
 	public function get_init_values(){
+		if (!$this->configured()) return array();
 		$values = array();
 		
 		$_POST = stripslashes_deep($_POST);
@@ -359,6 +350,7 @@ class Cosmosfarm_Members_PG_Inicis extends Cosmosfarm_Members_Abstract_PG {
 	}
 	
 	public function open_dialog(){
+		if (!$this->configured()) return;
 		$pg = $this;
 		
 		if($this->is_mobile()){
@@ -376,6 +368,7 @@ class Cosmosfarm_Members_PG_Inicis extends Cosmosfarm_Members_Abstract_PG {
 	}
 	
 	public function callback(){
+		if (!$this->configured()) return;
 		$pg = $this;
 		
 		if($this->is_mobile()){
@@ -461,10 +454,7 @@ class Cosmosfarm_Members_PG_Inicis extends Cosmosfarm_Members_Abstract_PG {
 	}
 	
 	public function is_test(){
-		if(get_option('cosmosfarm_members_builtin_pg_inicis_mid', '') && get_option('cosmosfarm_members_builtin_pg_inicis_sign_key', '')){
-			return false;
-		}
-		return true;
+		return in_array($this->mid, array('INIpayTest','INIBillTst','iniescrow0'), true);
 	}
 	
 	public function save_settings(){
@@ -494,6 +484,7 @@ class Cosmosfarm_Members_PG_Inicis extends Cosmosfarm_Members_Abstract_PG {
 	}
 	
 	public function get_result_data($url, $args=array()){
+		if (!$this->configured()) return (object) array('status'=>'failed', 'error_message'=>'Inicis is not configured.');
 		$mid = isset($args['mid']) ? sanitize_text_field($args['mid']) : '';
 		$authToken = isset($args['authToken']) ? $args['authToken'] : '';
 		$timestamp = isset($args['timestamp']) ? sanitize_text_field($args['timestamp']) : '';

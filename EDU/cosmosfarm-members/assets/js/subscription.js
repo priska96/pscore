@@ -188,9 +188,15 @@ function cosmosfarm_members_subscription_pay_billing(form, callback){
 				
 				var birth = jQuery('[name="cosmosfarm_members_subscription_checkout_birth"]', form).val();
 				
-				var pwd_2digit = jQuery('[name="cosmosfarm_members_subscription_checkout_pwd_2digit"]', form).last().val();
-				
-				jQuery.post('?action=cosmosfarm_members_subscription_register_card', {cosmosfarm_members_subscription_checkout_card_number:card_number, cosmosfarm_members_subscription_checkout_expiry:expiry, cosmosfarm_members_subscription_checkout_birth:birth, cosmosfarm_members_subscription_checkout_pwd_2digit:pwd_2digit, security:cosmosfarm_members_settings.ajax_nonce}, function(res){
+				var cardFields = new URLSearchParams();
+				cardFields.set('cosmosfarm_members_subscription_checkout_card_number', card_number);
+				cardFields.set('cosmosfarm_members_subscription_checkout_expiry', expiry);
+				cardFields.set('cosmosfarm_members_subscription_checkout_birth', birth);
+				var pinField = jQuery('[name="cosmosfarm_members_subscription_checkout_pwd_2digit"]', form).last();
+				if (pinField.length) cardFields.set(pinField.attr('name'), pinField.val());
+				cardFields.set('security', cosmosfarm_members_settings.ajax_nonce);
+
+				jQuery.post('?action=cosmosfarm_members_subscription_register_card', cardFields.toString(), function(res){
 					if(res.result == 'success'){
 						if(res.error_message){
 							alert(res.error_message);

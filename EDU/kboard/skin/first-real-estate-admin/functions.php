@@ -892,207 +892,34 @@ if(!function_exists('kboard_first_real_estate_admin_number_to_won')){
 	}
 }
 
-if(!function_exists('kboard_first_real_estate_admin_remote_json')){
-	/**
-	 * Retrieve and decode JSON without treating WP_Error as an array.
-	 */
-	function kboard_first_real_estate_admin_remote_json($url){
-		$response = wp_remote_get($url);
-		if(is_wp_error($response)){
-			return null;
-		}
+require_once dirname(__DIR__).'/first-real-estate/region-options.php';
 
-		$response_code = wp_remote_retrieve_response_code($response);
-		if($response_code < 200 || $response_code >= 300){
-			return null;
-		}
-
-		$body = wp_remote_retrieve_body($response);
-		if($body === ''){
-			return null;
-		}
-
-		$data = json_decode($body);
-		return json_last_error() === JSON_ERROR_NONE ? $data : null;
-	}
+function kboard_first_real_estate_admin_sido() {
+    return \PSCORE\BoardRegions\options(1);
 }
 
-if(!function_exists('kboard_first_real_estate_admin_sido')){
-	function kboard_first_real_estate_admin_sido(){
-		if(isset($_SESSION['kboard_first_real_estate_admin_sido'])&&$_SESSION['kboard_first_real_estate_admin_sido']){
-			return $_SESSION['kboard_first_real_estate_admin_sido'];
-		}
-		
-		$sido = array();
-		$body = kboard_first_real_estate_admin_remote_json('http://openapi.nsdi.go.kr/nsdi/eios/service/rest/AdmService/admCodeList.json?authkey=REDACTED');
-		if(isset($body->admVOList->admVOList) && is_array($body->admVOList->admVOList)){
-			$sido = $body->admVOList->admVOList;
-			$_SESSION['kboard_first_real_estate_admin_sido'] = $sido;
-		}
-		
-		return $sido;
-	}
+function kboard_first_real_estate_admin_sigoon2($code) {
+    return \PSCORE\BoardRegions\options(2,(string)$code);
 }
 
-if(!function_exists('kboard_first_real_estate_admin_sigoon')){
-	add_action('wp_ajax_kboard_first_real_estate_admin_sigoon', 'kboard_first_real_estate_admin_sigoon');
-	add_action('wp_ajax_nopriv_kboard_first_real_estate_admin_sigoon', 'kboard_first_real_estate_admin_sigoon');
-	function kboard_first_real_estate_admin_sigoon($sido_code='', $mod='list'){
-		$sigoon = array();
-		if(defined('DOING_AJAX') && DOING_AJAX){
-			check_ajax_referer('kboard_ajax_security', 'security');
-			
-			$sido_code = isset($_POST['sido_code'])&&$_POST['sido_code'] ? sanitize_text_field($_POST['sido_code']) : '';
-			$mod = isset($_POST['mod'])&&$_POST['mod'] ? sanitize_text_field($_POST['mod']) : '';
-			
-			$result = array('result' => 'fail', 'message' => '시도 코드가 올바르지 않습니다.');
-			if($sido_code){
-				$body = kboard_first_real_estate_admin_remote_json("http://openapi.nsdi.go.kr/nsdi/eios/service/rest/AdmService/admSiList.json?authkey=REDACTED&admCode={$sido_code}");
-
-				if(isset($body->admVOList->admVOList)){
-					$sigoon = $body->admVOList->admVOList;
-				}
-				
-				$html = '';
-				ob_start();
-				?>
-				<option value="">시군구 선택</option>
-				<?php
-				foreach($sigoon as $item){
-				?>
-					<option value="<?php echo esc_attr($item->lowestAdmCodeNm)?>" data-code="<?php echo esc_attr($item->admCode)?>"><?php echo esc_html($item->lowestAdmCodeNm)?></option>
-				<?php
-				}
-	
-				$html = ob_get_clean();
-	
-				$result = array('result' => 'success', 'html' => $html);
-				wp_send_json($result);
-			}
-		}
-		else{
-			if($sido_code){
-				$body = kboard_first_real_estate_admin_remote_json("http://openapi.nsdi.go.kr/nsdi/eios/service/rest/AdmService/admSiList.json?authkey=REDACTED&admCode={$sido_code}");
-
-				if(isset($body->admVOList->admVOList)){
-					$sigoon = $body->admVOList->admVOList;
-				}
-				
-				return $sigoon;
-			}
-
-			return $sigoon;
-		}
-
-		return $sigoon;
-	}
+function kboard_first_real_estate_admin_dong2($code) {
+    return \PSCORE\BoardRegions\options(3,(string)$code);
 }
 
-if(!function_exists('kboard_first_real_estate_admin_sigoon2')){
-	function kboard_first_real_estate_admin_sigoon2($sido_code){
-		$sigoon = array();
-
-		if($sido_code){
-			$body = kboard_first_real_estate_admin_remote_json("http://openapi.nsdi.go.kr/nsdi/eios/service/rest/AdmService/admSiList.json?authkey=REDACTED&admCode={$sido_code}");
-
-			if(isset($body->admVOList->admVOList)){
-				$sigoon = $body->admVOList->admVOList;
-			}
-		}
-
-		return $sigoon;
-	}
+function kboard_first_real_estate_admin_sigoon($code = '') {
+    if (wp_doing_ajax() && !$code) \PSCORE\BoardRegions\respond(2);
+    return kboard_first_real_estate_admin_sigoon2($code);
 }
 
-if(!function_exists('kboard_first_real_estate_admin_dong')){
-	add_action('wp_ajax_kboard_first_real_estate_admin_dong', 'kboard_first_real_estate_admin_dong');
-	add_action('wp_ajax_nopriv_kboard_first_real_estate_admin_dong', 'kboard_first_real_estate_admin_dong');
-	function kboard_first_real_estate_admin_dong($dong_code=''){
-		$dong = array();
-		if(defined('DOING_AJAX') && DOING_AJAX){
-			check_ajax_referer('kboard_ajax_security', 'security');
-			
-			$dong_code = isset($_POST['dong_code'])&&$_POST['dong_code'] ? sanitize_text_field($_POST['dong_code']) : '';
-			$mod = isset($_POST['mod'])&&$_POST['mod'] ? sanitize_text_field($_POST['mod']) : '';
-			
-			$result = array('result' => 'fail', 'message' => '동 코드가 올바르지 않습니다.');
-			if($dong_code){
-				$body = kboard_first_real_estate_admin_remote_json("http://openapi.nsdi.go.kr/nsdi/eios/service/rest/AdmService/admDongList.json?authkey=REDACTED&admCode={$dong_code}");
-
-				if(isset($body->admVOList->admVOList)){
-					$dong = $body->admVOList->admVOList;
-					if($dong_code == '11620'){ // 서울 관악구에 청림동 추가한다.
-						$cheongnim = new stdClass();
-						$cheongnim->admCodeNm = '서울특별시 관악구 청림동';
-						$cheongnim->lowestAdmCodeNm = '청림동';
-						$cheongnim->admCode = 'cheongnim';
-						
-						$dong[] = $cheongnim;
-					}
-				}
-				
-				$html = '';
-				ob_start();
-				?>
-				<option value="">읍면동 선택</option>
-				<?php
-				foreach($dong as $item){
-				?>
-				<option value="<?php echo esc_attr($item->lowestAdmCodeNm)?>" data-code="<?php echo esc_attr($item->admCode)?>"><?php echo esc_html($item->lowestAdmCodeNm)?></option>
-				<?php
-				}
-				$html = ob_get_clean();
-	
-				$result = array('result' => 'success', 'html' => $html);
-				wp_send_json($result);
-			}
-		}
-		else if($dong_code){
-			$body = kboard_first_real_estate_admin_remote_json("http://openapi.nsdi.go.kr/nsdi/eios/service/rest/AdmService/admDongList.json?authkey=REDACTED&admCode={$dong_code}");
-
-			if(isset($body->admVOList->admVOList)){
-				$dong = $body->admVOList->admVOList;
-				if($dong_code == '11620'){ // 서울 관악구에 청림동 추가한다.
-					$cheongnim = new stdClass();
-					$cheongnim->admCodeNm = '서울특별시 관악구 청림동';
-					$cheongnim->lowestAdmCodeNm = '청림동';
-					$cheongnim->admCode = 'cheongnim';
-					
-					$dong[] = $cheongnim;
-				}
-			}
-			
-			return $dong;
-		}
-
-		return $dong;
-	}
+function kboard_first_real_estate_admin_dong($code = '') {
+    if (wp_doing_ajax() && !$code) \PSCORE\BoardRegions\respond(3);
+    return kboard_first_real_estate_admin_dong2($code);
 }
 
-if(!function_exists('kboard_first_real_estate_admin_dong2')){
-	function kboard_first_real_estate_admin_dong2($sigoon_code){
-		$dong = array();
-
-		if($sigoon_code){
-			$body = kboard_first_real_estate_admin_remote_json("http://openapi.nsdi.go.kr/nsdi/eios/service/rest/AdmService/admDongList.json?authkey=REDACTED&admCode={$sigoon_code}");
-			$dong = array();
-
-			if(isset($body->admVOList->admVOList)){
-				$dong = $body->admVOList->admVOList;
-				if($sigoon_code == '11620'){ // 서울 관악구에 청림동 추가한다.
-					$cheongnim = new stdClass();
-					$cheongnim->admCodeNm = '서울특별시 관악구 청림동';
-					$cheongnim->lowestAdmCodeNm = '청림동';
-					$cheongnim->admCode = 'cheongnim';
-					
-					$dong[] = $cheongnim;
-				}
-			}
-		}
-
-		return $dong;
-	}
-}
+add_action('wp_ajax_kboard_first_real_estate_admin_sigoon','kboard_first_real_estate_admin_sigoon');
+add_action('wp_ajax_nopriv_kboard_first_real_estate_admin_sigoon','kboard_first_real_estate_admin_sigoon');
+add_action('wp_ajax_kboard_first_real_estate_admin_dong','kboard_first_real_estate_admin_dong');
+add_action('wp_ajax_nopriv_kboard_first_real_estate_admin_dong','kboard_first_real_estate_admin_dong');
 
 if(!function_exists('kboard_first_real_estate_admin_sido_summary')){
 	function kboard_first_real_estate_admin_sido_summary($sido){

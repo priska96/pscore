@@ -140,6 +140,7 @@ function directory_profiles($exclude=0) {
         $login=trim($o['user_login'][0]??'');
         $u=$login ? get_user_by('login',$login) : get_userdata($r->member_uid);
         if (!$u || !in_array($role,$u->roles,true) || isset($seen[$u->ID])) continue;
+        if (!listed_member($u->ID,$uid)) continue;
         $seen[$u->ID]=true;
         if (array_filter($o['status']??[])) {
             $blocked[$u->ID]=true;
@@ -187,6 +188,8 @@ function invalid_pair($student,$teacher,$status,$exclude=0,$subjects=[]) {
     $busy=busy($exclude,true);
     foreach (['student'=>$student,'teacher'=>$teacher] as $role=>$login) {
         $user=get_user_by('login',$login);
+        if ($user && !available_member($user->ID) && $status!=='수업종료')
+            return tr('Confirm participation and activate both accounts first.','계정 활성화와 참여 상태를 확인하세요.');
         if (!$user || !in_array($role,$user->roles,true) || strcasecmp($student,$teacher)===0)
             return tr('Check both usernames and roles.','아이디와 역할을 확인하세요.');
     }

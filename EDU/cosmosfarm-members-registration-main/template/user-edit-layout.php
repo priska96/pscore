@@ -5,7 +5,7 @@
 
 		<?php include 'user-edit-normal.php';?>
 		<?php if(in_array($user->roles[0], array('teacher', 'student'))):?>
-			<?php include 'user-edit-common.php';?>
+			<?php include 'user-edit-common.php'; do_action('pscore_participation',$user->ID);?>
 		<?php endif?>
 		<?php if($user->roles[0] == 'teacher'):?>
 			<?php include 'user-edit-teacher.php';?>

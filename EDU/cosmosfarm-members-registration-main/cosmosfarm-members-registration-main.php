@@ -189,9 +189,10 @@ function pscode_register_form_filter($form, $toggle, $rows, $hidden){
 /**
  * 회원가입 후 페이지 이동
  */
-add_action('wpmem_register_redirect', 'my_reg_redirect', 10, 1);
+add_action('wpmem_register_redirect', 'my_reg_redirect', 5, 1);
 function my_reg_redirect($fields){
-	wp_redirect(site_url('?page_id=437'));
+	$en=function_exists('pll_current_language') && pll_current_language()==='en';
+    wp_safe_redirect(get_permalink($en?4666:437));
 	exit;
 }
 
@@ -200,6 +201,10 @@ function my_reg_redirect($fields){
  */
 add_filter('the_content', 'pscore_added_page_content');
 function pscore_added_page_content($content){
+    if(is_page([437,4666]) && is_main_query() && in_the_loop() && function_exists('wpmem_is_enabled') && wpmem_is_enabled('mod_reg') && !is_user_logged_in()){
+        $en=is_page(4666);
+        return '<section class="wp-block-group"><h2>'.($en?'Registration received':'회원가입 신청 완료').'</h2><p>'.($en?'Your account is awaiting approval. We will email you when you can sign in.':'관리자 승인 후 로그인할 수 있습니다. 승인 시 이메일로 알려드립니다.').'</p><a href="'.esc_url(home_url($en?'/en/':'/')).'">'.($en?'Go to home':'홈으로').'</a></section>';
+    }
 	global $post;
 	if($post instanceof WP_Post && ($post->ID == '437' || $post->ID == '337' || $post->ID == '374')){ // 회원가입 완료, 회원가입 화면
 		// Do not redirect Avada's authenticated live-builder preview. The

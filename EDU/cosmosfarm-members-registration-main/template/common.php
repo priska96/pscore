@@ -79,7 +79,7 @@
 				<span class="txt eng-txt"><?php echo __('To', 'cosmosfarm-members-registration-main')?></span>
 				<select name="member_lesson_end" id="member_lesson_end" class="dropdown" required="">
 					<?php for($i=0; $i<=24; $i++): $num = sprintf('%02d',$i);?>
-					<option value="<?php echo $num?>"<?php if($num == $member_lesson_start):?> selected<?php endif?>><?php echo $num?></option>
+					<option value="<?php echo $num?>"<?php if($num == $member_lesson_end):?> selected<?php endif?>><?php echo $num?></option>
 					<?php endfor?>
 				</select>
 				<span class="txt kor-txt"><?php echo __('To', 'cosmosfarm-members-registration-main')?></span>

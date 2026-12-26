@@ -36,7 +36,7 @@ function weekly_choices($id,$student,$teacher) {
     $confirm=false;
     foreach (['student'=>$student,'teacher'=>$teacher] as $role=>$login) {
         $user=get_user_by('login',$login);
-        if (!$user || !in_array($role,$user->roles,true) || isset($directory['blocked'][$user->ID])) return [[],false];
+        if (!$user || !available_member($user->ID) || !in_array($role,$user->roles,true) || isset($directory['blocked'][$user->ID])) return [[],false];
         $p=$directory[$role.'s'][$user->ID]??profile(0,$user,$role,[]);
         $p['occupied']=array_keys($directory['reserved'][strtolower($user->user_login)]['slots']??[]);
         if (!$p['hours'] || $p['unknown_days'] || $p['flex']) $confirm=true;

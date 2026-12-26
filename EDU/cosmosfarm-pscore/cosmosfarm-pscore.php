@@ -13,6 +13,7 @@ require_once __DIR__ . '/admin-labels.php';
 include_once 'class/Pscore_Matching_Admin_Controller.class.php';
 require_once __DIR__.'/20200214.php';
 require_once __DIR__.'/matching.php';
+require_once __DIR__.'/profiles.php';
 require_once __DIR__.'/admin/match-fields.php';
 include_once 'admin-menu.php';
 

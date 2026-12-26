@@ -29,7 +29,7 @@ function match_options($id) {
     $subjects=['student'=>[],'teacher'=>[]];
     $raw=$wpdb->get_results("SELECT user_id,meta_value FROM {$wpdb->usermeta} WHERE meta_key='member_student_level_chk' AND meta_value<>''",OBJECT_K);
     foreach (['student','teacher'] as $role) {
-        $users=get_users(['role'=>$role,'fields'=>['ID','user_login'],'orderby'=>'login']);
+        $users=get_users(['role'=>$role,'meta_query'=>[['key'=>'active','value'=>'1'],['key'=>'_edu_participation','value'=>'available']],'fields'=>['ID','user_login'],'orderby'=>'login']);
         foreach ($users as $u) {
             $login=$u->user_login;
             if (isset($directory['blocked'][$u->ID])) continue;

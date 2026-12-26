@@ -1,5 +1,15 @@
 # PSCORE matching
 
+## Profile Management
+
+Open **Matching Management → Profile Management**. Review an individual teacher or student. Confirm participation, the public meeting area and the member's permission to list their username, subjects, schedule and meeting area. Use **Correct subjects and weekly hours** to replace those details only after checking with the person. Save and sync. Activate approved accounts under **Users**. Never bulk-activate old users to populate a map.
+
+Public search and automatic matching require an active account, available participation, public consent, a supported username, named subjects, days, hours and a public meeting area. Manual matching requires an active and available account but does not require public consent. The public map can initially be empty. Legacy rows stay hidden and are archived on individual synchronization. Review any old matched flags and current lessons first. Use the profile screen for updates. Direct edits to synchronized board fields may be replaced at the next sync.
+
+The member can pause or withdraw from the profile form. Closing existing lessons is a separate staff decision. When deleting an account, check flagged records in Matching Management. Public meeting areas are approximate reference points. Extend the pscore_meeting_areas filter with approved meeting places. Do not enter home coordinates.
+
+## Lesson planning
+
 Open **Matching Management → Match planner** with an administrator account. The planner runs on demand. It sends no notifications and never publishes automatically.
 
 1. Check current availability with participants. Choose a straight-line radius (default 20 km).
@@ -10,7 +20,7 @@ Open **Matching Management → Match planner** with an administrator account. Th
 
 ## Selection
 
-The latest available KBoard listing per login supplies the coordinates and subjects. Boards 1 and 10 identify teachers, 6 and 11 students. The stored user_login takes precedence over the author because admins entered many listings. WordPress roles must agree. Accounts without a KBoard listing are not automatically published or geocoded. Matching uses local data only.
+The synchronized listing supplies the meeting point and subjects. Board 1 lists teachers and board 6 lists students. Boards 10 and 11 support staff review. The historical user_login field takes precedence over the author. The planner checks the linked listing ID and role.
 
 The algorithm maximizes the number of one-to-one assignments before minimizing total cost. Cost uses straight-line metres plus 250 per unavailable weekday and 100 per unavailable hour in the displayed daily window. The planner proposes the first shared free hour. Creating the draft reserves it. Overnight hours roll into the next weekday. Each person appears at most once per planning round. Each additional shared subject offsets 1 km of travel cost. Recalculate to suggest more pairs for still-open subjects. Drafts and active matches reserve weekly hours for both people across all subjects until closed, regardless of date fields. A match without times still reserves its subjects on both sides. Add confirmed times to old records before reusing those teaching hours. CSV edits preserve existing hours. Contact Form 7 remains separate.
 

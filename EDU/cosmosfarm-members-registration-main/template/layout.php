@@ -175,7 +175,7 @@
 					<?php include 'normal.php';?>
 				</div>
 				<div class="common">
-					<?php include 'common.php';?>
+					<?php include 'common.php'; do_action('pscore_participation',0);?>
 				</div>
 				<div class="student">
 					<?php include 'student.php';?>

@@ -184,72 +184,7 @@ jQuery(document).ready(function(){
 				<span class="txt tit-txt"><?php echo __('Nationality', 'cosmosfarm-members-registration-main')?></span>
 				<select name="member_student_teacher_nation" id="member_student_teacher_nation" class="dropdown">
 					<option value=""><?php echo __('Choose', 'cosmosfarm-members-registration-main')?></option>
-					<option value="United States"<?php if($user->member_student_teacher_nation == 'United States'):?> selected<?php endif?>><?php echo __('United States', 'cosmosfarm-members-registration-main')?></option>
-					<option value="United Kingdom"<?php if($user->member_student_teacher_nation == 'United Kingdom'):?> selected<?php endif?>><?php echo __('United Kingdom', 'cosmosfarm-members-registration-main')?></option>
-					<option value="Canada"<?php if($user->member_student_teacher_nation == 'Canada'):?> selected<?php endif?>><?php echo __('Canada', 'cosmosfarm-members-registration-main')?></option>
-					<option value="Australia"<?php if($user->member_student_teacher_nation == 'Australia'):?> selected<?php endif?>><?php echo __('Australia', 'cosmosfarm-members-registration-main')?></option>
-					<option value="New zealand"<?php if($user->member_student_teacher_nation == 'New zealand'):?> selected<?php endif?>><?php echo __('New zealand', 'cosmosfarm-members-registration-main')?></option>
-					<option value="Ireland"<?php if($user->member_student_teacher_nation == 'Ireland'):?> selected<?php endif?>><?php echo __('Ireland', 'cosmosfarm-members-registration-main')?></option>
-					<option value="South Africa"<?php if($user->member_student_teacher_nation == 'South Africa'):?> selected<?php endif?>><?php echo __('South Africa', 'cosmosfarm-members-registration-main')?></option>
-					<option value="Korea"<?php if($user->member_student_teacher_nation == 'Korea'):?> selected<?php endif?>><?php echo __('Korea', 'cosmosfarm-members-registration-main')?></option>
-					<option value="Aruba"<?php if($user->member_student_teacher_nation == 'Aruba'):?> selected<?php endif?>><?php echo __('Aruba', 'cosmosfarm-members-registration-main')?></option>
-					<option value="Austria"<?php if($user->member_student_teacher_nation == 'Austria'):?> selected<?php endif?>><?php echo __('Austria', 'cosmosfarm-members-registration-main')?></option>
-					<option value="Bahamas"<?php if($user->member_student_teacher_nation == 'Bahamas'):?> selected<?php endif?>><?php echo __('Bahamas', 'cosmosfarm-members-registration-main')?></option>
-					<option value="Barbados"<?php if($user->member_student_teacher_nation == 'Barbados'):?> selected<?php endif?>><?php echo __('Barbados', 'cosmosfarm-members-registration-main')?></option>
-					<option value="Belgium"<?php if($user->member_student_teacher_nation == 'Belgium'):?> selected<?php endif?>><?php echo __('Belgium', 'cosmosfarm-members-registration-main')?></option>
-					<option value="Bermuda"<?php if($user->member_student_teacher_nation == 'Bermuda'):?> selected<?php endif?>><?php echo __('Bermuda', 'cosmosfarm-members-registration-main')?></option>
-					<option value="Brazil"<?php if($user->member_student_teacher_nation == 'Brazil'):?> selected<?php endif?>><?php echo __('Brazil', 'cosmosfarm-members-registration-main')?></option>
-					<option value="Cayman Islands"<?php if($user->member_student_teacher_nation == 'Cayman Islands'):?> selected<?php endif?>><?php echo __('Cayman Islands', 'cosmosfarm-members-registration-main')?></option>
-					<option value="Chile"<?php if($user->member_student_teacher_nation == 'Chile'):?> selected<?php endif?>><?php echo __('Chile', 'cosmosfarm-members-registration-main')?></option>
-					<option value="China"<?php if($user->member_student_teacher_nation == 'China'):?> selected<?php endif?>><?php echo __('China', 'cosmosfarm-members-registration-main')?></option>
-					<option value="Costa Rica"<?php if($user->member_student_teacher_nation == 'Costa Rica'):?> selected<?php endif?>><?php echo __('Costa Rica', 'cosmosfarm-members-registration-main')?></option>
-					<option value="Cyprus"<?php if($user->member_student_teacher_nation == 'Cyprus'):?> selected<?php endif?>><?php echo __('Cyprus', 'cosmosfarm-members-registration-main')?></option>
-					<option value="Denmark"<?php if($user->member_student_teacher_nation == 'Denmark'):?> selected<?php endif?>><?php echo __('Denmark', 'cosmosfarm-members-registration-main')?></option>
-					<option value="Egypt"<?php if($user->member_student_teacher_nation == 'Egypt'):?> selected<?php endif?>><?php echo __('Egypt', 'cosmosfarm-members-registration-main')?></option>
-					<option value="Fiji"<?php if($user->member_student_teacher_nation == 'Fiji'):?> selected<?php endif?>><?php echo __('Fiji', 'cosmosfarm-members-registration-main')?></option>
-					<option value="Finland"<?php if($user->member_student_teacher_nation == 'Finland'):?> selected<?php endif?>><?php echo __('Finland', 'cosmosfarm-members-registration-main')?></option>
-					<option value="France"<?php if($user->member_student_teacher_nation == 'France'):?> selected<?php endif?>><?php echo __('France', 'cosmosfarm-members-registration-main')?></option>
-					<option value="Germany"<?php if($user->member_student_teacher_nation == 'Germany'):?> selected<?php endif?>><?php echo __('Germany', 'cosmosfarm-members-registration-main')?></option>
-					<option value="Greece"<?php if($user->member_student_teacher_nation == 'Greece'):?> selected<?php endif?>><?php echo __('Greece', 'cosmosfarm-members-registration-main')?></option>
-					<option value="Greenland"<?php if($user->member_student_teacher_nation == 'Greenland'):?> selected<?php endif?>><?php echo __('Greenland', 'cosmosfarm-members-registration-main')?></option>
-					<option value="Guam"<?php if($user->member_student_teacher_nation == 'Guam'):?> selected<?php endif?>><?php echo __('Guam', 'cosmosfarm-members-registration-main')?></option>
-					<option value="Guatmale"<?php if($user->member_student_teacher_nation == 'Guatmale'):?> selected<?php endif?>><?php echo __('Guatmale', 'cosmosfarm-members-registration-main')?></option>
-					<option value="Hong Kong"<?php if($user->member_student_teacher_nation == 'Hong Kong'):?> selected<?php endif?>><?php echo __('Hong Kong', 'cosmosfarm-members-registration-main')?></option>
-					<option value="Iceland"<?php if($user->member_student_teacher_nation == 'Iceland'):?> selected<?php endif?>><?php echo __('Iceland', 'cosmosfarm-members-registration-main')?></option>
-					<option value="Isreal"<?php if($user->member_student_teacher_nation == 'Isreal'):?> selected<?php endif?>><?php echo __('Isreal', 'cosmosfarm-members-registration-main')?></option>
-					<option value="Italy"<?php if($user->member_student_teacher_nation == 'Italy'):?> selected<?php endif?>><?php echo __('Italy', 'cosmosfarm-members-registration-main')?></option>
-					<option value="Japan"<?php if($user->member_student_teacher_nation == 'Japan'):?> selected<?php endif?>><?php echo __('Japan', 'cosmosfarm-members-registration-main')?></option>
-					<option value="Kuwait"<?php if($user->member_student_teacher_nation == 'Kuwait'):?> selected<?php endif?>><?php echo __('Kuwait', 'cosmosfarm-members-registration-main')?></option>
-					<option value="Luxumbourg"<?php if($user->member_student_teacher_nation == 'Luxumbourg'):?> selected<?php endif?>><?php echo __('Luxumbourg', 'cosmosfarm-members-registration-main')?></option>
-					<option value="Macau"<?php if($user->member_student_teacher_nation == 'Macau'):?> selected<?php endif?>><?php echo __('Macau', 'cosmosfarm-members-registration-main')?></option>
-					<option value="Malawi"<?php if($user->member_student_teacher_nation == 'Malawi'):?> selected<?php endif?>><?php echo __('Malawi', 'cosmosfarm-members-registration-main')?></option>
-					<option value="Monaco"<?php if($user->member_student_teacher_nation == 'Monaco'):?> selected<?php endif?>><?php echo __('Monaco', 'cosmosfarm-members-registration-main')?></option>
-					<option value="netherlands"<?php if($user->member_student_teacher_nation == 'netherlands'):?> selected<?php endif?>><?php echo __('netherlands', 'cosmosfarm-members-registration-main')?></option>
-					<option value="Netherlands Antilles"<?php if($user->member_student_teacher_nation == 'Netherlands Antilles'):?> selected<?php endif?>><?php echo __('Netherlands Antilles', 'cosmosfarm-members-registration-main')?></option>
-					<option value="New Caledonia"<?php if($user->member_student_teacher_nation == 'New Caledonia'):?> selected<?php endif?>><?php echo __('New Caledonia', 'cosmosfarm-members-registration-main')?></option>
-					<option value="Nor folk Island"<?php if($user->member_student_teacher_nation == 'Nor folk Island'):?> selected<?php endif?>><?php echo __('Nor folk Island', 'cosmosfarm-members-registration-main')?></option>
-					<option value="Nor way"<?php if($user->member_student_teacher_nation == 'Nor way'):?> selected<?php endif?>><?php echo __('Nor way', 'cosmosfarm-members-registration-main')?></option>
-					<option value="Panama"<?php if($user->member_student_teacher_nation == 'Panama'):?> selected<?php endif?>><?php echo __('Panama', 'cosmosfarm-members-registration-main')?></option>
-					<option value="Papua New Guinea"<?php if($user->member_student_teacher_nation == 'Papua New Guinea'):?> selected<?php endif?>><?php echo __('Papua New Guinea', 'cosmosfarm-members-registration-main')?></option>
-					<option value="Peru"<?php if($user->member_student_teacher_nation == 'Peru'):?> selected<?php endif?>><?php echo __('Peru', 'cosmosfarm-members-registration-main')?></option>
-					<option value="Philippines"<?php if($user->member_student_teacher_nation == 'Philippines'):?> selected<?php endif?>><?php echo __('Philippines', 'cosmosfarm-members-registration-main')?></option>
-					<option value="Poland"<?php if($user->member_student_teacher_nation == 'Poland'):?> selected<?php endif?>><?php echo __('Poland', 'cosmosfarm-members-registration-main')?></option>
-					<option value="Portugal"<?php if($user->member_student_teacher_nation == 'Portugal'):?> selected<?php endif?>><?php echo __('Portugal', 'cosmosfarm-members-registration-main')?></option>
-					<option value="Puerto Rico"<?php if($user->member_student_teacher_nation == 'Puerto Rico'):?> selected<?php endif?>><?php echo __('Puerto Rico', 'cosmosfarm-members-registration-main')?></option>
-					<option value="Saudi Arabia"<?php if($user->member_student_teacher_nation == 'Saudi Arabia'):?> selected<?php endif?>><?php echo __('Saudi Arabia', 'cosmosfarm-members-registration-main')?></option>
-					<option value="Singapare"<?php if($user->member_student_teacher_nation == 'Singapare'):?> selected<?php endif?>><?php echo __('Singapare', 'cosmosfarm-members-registration-main')?></option>
-					<option value="Spain"<?php if($user->member_student_teacher_nation == 'Spain'):?> selected<?php endif?>><?php echo __('Spain', 'cosmosfarm-members-registration-main')?></option>
-					<option value="Sweden"<?php if($user->member_student_teacher_nation == 'Sweden'):?> selected<?php endif?>><?php echo __('Sweden', 'cosmosfarm-members-registration-main')?></option>
-					<option value="Switzerland"<?php if($user->member_student_teacher_nation == 'Switzerland'):?> selected<?php endif?>><?php echo __('Switzerland', 'cosmosfarm-members-registration-main')?></option>
-					<option value="Taiwan"<?php if($user->member_student_teacher_nation == 'Taiwan'):?> selected<?php endif?>><?php echo __('Taiwan', 'cosmosfarm-members-registration-main')?></option>
-					<option value="Thailand"<?php if($user->member_student_teacher_nation == 'Thailand'):?> selected<?php endif?>><?php echo __('Thailand', 'cosmosfarm-members-registration-main')?></option>
-					<option value="Trinidad and Tobago"<?php if($user->member_student_teacher_nation == 'Trinidad and Tobago'):?> selected<?php endif?>><?php echo __('Trinidad and Tobago', 'cosmosfarm-members-registration-main')?></option>
-					<option value="Turkey"<?php if($user->member_student_teacher_nation == 'Turkey'):?> selected<?php endif?>><?php echo __('Turkey', 'cosmosfarm-members-registration-main')?></option>
-					<option value="US Minor Outlying Islands"<?php if($user->member_student_teacher_nation == 'US Minor Outlying Islands'):?> selected<?php endif?>><?php echo __('US Minor Outlying Islands', 'cosmosfarm-members-registration-main')?></option>
-					<option value="United Arab Emirates"<?php if($user->member_student_teacher_nation == 'United Arab Emirates'):?> selected<?php endif?>><?php echo __('United Arab Emirates', 'cosmosfarm-members-registration-main')?></option>
-					<option value="Venezuela"<?php if($user->member_student_teacher_nation == 'Venezuela'):?> selected<?php endif?>><?php echo __('Venezuela', 'cosmosfarm-members-registration-main')?></option>
-					<option value="Virgin Islands(U.S.)"<?php if($user->member_student_teacher_nation == 'Virgin Islands(U.S.)'):?> selected<?php endif?>><?php echo __('Virgin Islands(U.S.)', 'cosmosfarm-members-registration-main')?></option>
-					<option value="Other Not Shown"<?php if($user->member_student_teacher_nation == 'Other Not Shown'):?> selected<?php endif?>><?php echo __('Other Not Shown', 'cosmosfarm-members-registration-main')?></option>
+					<?php \PSCORE\Countries::renderOptions((string)($user->member_student_teacher_nation ?? ''), true); ?>
 				</select>
 				<span class="txt tit-txt"><?php echo __('Age', 'cosmosfarm-members-registration-main')?></span>
 				<select name="member_student_teacher_age">

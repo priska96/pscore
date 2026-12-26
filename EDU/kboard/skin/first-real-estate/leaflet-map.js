@@ -4,7 +4,44 @@
 	var map;
 	var markerCluster;
 	var lastKeyword = '';
-	var loading = false;
+	var localArea = null;
+	var fitArea = false;
+	var lookup;
+
+	// Match the same city, district and neighborhood names as the Area dropdown.
+	function findArea(query) {
+		var places = first_real_estate.places;
+		var tree = $('#region_name1').data('areas') || {};
+		function normalize(text) {
+			return text.toLowerCase().replace(/서울특별시/g, '서울').replace(/광역시/g, '').replace(/[\s,-]+/g, '');
+		}
+		var key = normalize(query);
+		if (!key) return null;
+		var result;
+		function visit(branch, depth, prefixes) {
+			if (depth > 3) return;
+			Object.keys(branch).some(function (name) {
+				var en = places[name] || name;
+				var names = [name, en, en.replace(/-(gu|si|dong|do|gun|eup)$/i, '')];
+				if (depth === 2) names.push(name.replace(/[구시군]$/, ''));
+				var paths = [];
+				prefixes.forEach(function (prefix) {
+					names.forEach(function (alias) {
+						var suffix = normalize(alias);
+						var path = {text: prefix.text + suffix, reverse: suffix + prefix.reverse, fields: Object.assign({}, prefix.fields)};
+						path.fields['region_name' + depth] = name;
+						if (key === path.text || key === path.reverse) result = path.fields;
+						paths.push(path);
+					});
+				});
+				if (!result) visit(branch[name], depth + 1, [{text:'', reverse:'', fields:{}}].concat(paths));
+				return !!result;
+			});
+		}
+		visit(tree, 1, [{text:'', reverse:'', fields:{}}]);
+		return result;
+	}
+	var pendingSearch;
 
 	function number(value, fallback) {
 		value = parseFloat(value);
@@ -41,9 +78,11 @@
 
 	function collectSearchOptions() {
 		var options = {};
-		$('.active-search', '.kboard-first-real-estate-search').each(function () {
+		$('[data-name]:enabled', '.kboard-first-real-estate-search').each(function () {
 			var field = $(this);
 			var name = field.attr('name');
+			if (field.is(':checkbox,:radio') && !field.is(':checked')) return;
+			if (!$.trim(field.val()) || (field.is(':checkbox') && field.val() === '무관')) return;
 			if (!options[name]) {
 				options[name] = [];
 			}
@@ -62,6 +101,7 @@
 			action: first_real_estate.geocode_action || 'kboard_first_real_estate_geocode',
 			board_id: first_real_estate.board_id,
 			address: address,
+			lang: first_real_estate.lang,
 			security: first_real_estate.geocode_security
 		});
 	}
@@ -71,9 +111,9 @@
 		var page = results.page || pageid;
 
 		if (String(first_real_estate.board_id) === '1') {
-			$('#kboard-first-real-estate-wrap .kboard-total-count').text(first_real_estate_list_lang.number_of_teachers_matching + results.total_all + first_real_estate_list_lang.people);
+			$('#kboard-first-real-estate-wrap .kboard-total-count').text(first_real_estate_list_lang.number_of_teachers_matching + results.total + first_real_estate_list_lang.people);
 		} else if (String(first_real_estate.board_id) === '6') {
-			$('#kboard-first-real-estate-wrap .kboard-total-count').text(first_real_estate_list_lang.number_of_students_matching + results.total_all + first_real_estate_list_lang.people);
+			$('#kboard-first-real-estate-wrap .kboard-total-count').text(first_real_estate_list_lang.number_of_students_matching + results.total + first_real_estate_list_lang.people);
 		}
 
 		$('#kboard-first-real-estate-wrap .kboard-page').text(first_real_estate_list_lang.page + pageid + '/' + page);
@@ -141,14 +181,20 @@
 	}
 
 	function loadMarkers(searchOptions) {
-		if (loading || !map) {
+		if (!map) {
 			return;
 		}
-		loading = true;
+		if (pendingSearch) pendingSearch.abort();
 		var center = map.getCenter();
 		var southWest = map.getBounds().getSouthWest();
 
-		$.ajax({
+		var filters = Object.assign({}, searchOptions);
+		Object.keys(localArea || {}).forEach(function (name) {
+			var value = localArea[name];
+			if (filters[name] && filters[name][0].value !== value) value = '__no_match__';
+			filters[name] = [{value:value}];
+		});
+		pendingSearch = $.ajax({
 			url: first_real_estate.request_uri,
 			method: 'POST',
 			dataType: 'json',
@@ -156,7 +202,8 @@
 			action: first_real_estate.gps_action || 'kboard_first_real_estate_get_gps_list',
 			lang: first_real_estate.lang,
 			board_id: first_real_estate.board_id,
-			search_option: searchOptions || {},
+			search_option: filters,
+			all_locations: lastKeyword ? 0 : 1,
 			lat: center.lat,
 			lng: center.lng,
 			south_east_lat: southWest.lat,
@@ -170,10 +217,15 @@
 				updateResultList(results);
 			}
 			addMarkers(results.list);
+			if (fitArea) {
+				fitArea = false;
+				var bounds = markerCluster.getBounds();
+				if (bounds.isValid()) map.fitBounds(bounds, {padding:[30,30], maxZoom:13, animate:false});
+			}
 		}).fail(function (xhr, status, error) {
-			console.error('Could not load map markers:', status, error, xhr.responseText);
+			if (status !== 'abort') console.error('Could not load map markers:', status, error);
 		}).always(function () {
-			loading = false;
+			pendingSearch = null;
 		});
 	}
 
@@ -197,9 +249,18 @@
 			searchForm.on('submit', function (event) {
 				event.preventDefault();
 				var keyword = $.trim($('input[name="keyword"]', this).val());
+				first_real_estate.pageid = 1;
 				var options = collectSearchOptions();
+				if (lookup) lookup.abort();
+				localArea = findArea(keyword);
+				fitArea = !!localArea || (!keyword && !!lastKeyword);
+				if (!keyword || localArea) {
+					lastKeyword = '';
+					loadMarkers(options);
+					return;
+				}
 				if (keyword && keyword !== lastKeyword) {
-					geocodeAddress(keyword).done(function (response) {
+					lookup = geocodeAddress(keyword).done(function (response) {
 						if (response.result === 'success' && response.data[0]) {
 							lastKeyword = keyword;
 							map.setView([response.data[0].lat, response.data[0].lng], 13);
@@ -207,14 +268,19 @@
 						} else {
 							window.alert(first_real_estate.address_not_found);
 						}
-					}).fail(function () {
-						window.alert(first_real_estate.address_not_found);
+					}).fail(function (xhr,status) {
+						if (status === 'abort') return;
+						var en = first_real_estate.lang === 'en';
+						var message = en ? 'Address search is temporarily unavailable. Try again or select an area.' : '주소 검색을 일시적으로 사용할 수 없습니다. 다시 시도하거나 지역을 선택해 주세요.';
+						if (xhr.status === 404) message = first_real_estate.address_not_found;
+						if (xhr.status === 429) message = en ? 'Please wait a moment before searching again.' : '잠시 후 다시 검색해 주세요.';
+						window.alert(message);
 					});
 				} else {
 					loadMarkers(options);
 				}
 			});
-			map.on('moveend', function () { loadMarkers(collectSearchOptions()); });
+			map.on('moveend', function () { if (lastKeyword) loadMarkers(collectSearchOptions()); });
 			if ($.trim($('input[name="keyword"]', searchForm).val())) {
 				searchForm.trigger('submit');
 				return;

@@ -9,7 +9,7 @@
 		<div class="item-value"><?php echo $content->option->member_teacher_student_sex?></div>
 	</td>
 	<td>
-		<div class="item-value"><?php echo $content->option->member_nation_ko?></div>
+		<div class="item-value"><?php echo esc_html(\PSCORE\Countries::label((string)$content->option->member_nation))?></div>
 	</td>
 	<td>
 		<div class="item-value subject-name">

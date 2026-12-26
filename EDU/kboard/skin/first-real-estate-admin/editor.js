@@ -104,7 +104,7 @@ function kboard_toggle_password_field(checkbox){
 }
 
 function kboard_first_real_estate_admin_member_nation(){
-	var text = jQuery('#member_nation option:selected').text();
+	var text = jQuery('#member_nation option:selected').attr('data-ko') || '';
 	jQuery('input[name="kboard_option_member_nation_ko"]').val(text);
 }
 

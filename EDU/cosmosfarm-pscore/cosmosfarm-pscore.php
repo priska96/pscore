@@ -8,6 +8,7 @@ Author: Priska by PSCORE (orig. Cosmosfarm)
 Author URI: https://github.com/priska96
 */
 
+require_once __DIR__ . '/class/Countries.php';
 require_once __DIR__ . '/admin-labels.php';
 
 include_once 'class/Pscore_Matching_Admin_Controller.class.php';
@@ -342,4 +343,9 @@ function pscore_cosmosfarm_members_login_redirect_to($redirect_to){
 	}
 
 	return $redirect_to;
+}
+
+// Keep WordPress profile edits and CSV imports consistent with registration.
+foreach (['member_nation', 'member_student_teacher_nation'] as $nation_key) {
+    add_filter('sanitize_user_meta_' . $nation_key, [\PSCORE\Countries::class, 'canonical']);
 }

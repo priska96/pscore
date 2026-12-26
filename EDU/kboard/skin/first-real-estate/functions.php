@@ -1,5 +1,6 @@
 <?php
 if(!defined('ABSPATH')) exit;
+require_once __DIR__.'/directory-filters.php';
 
 if(!defined('KBOARD_FIRST_REAL_ESTATE_VERSION')){
 	define('KBOARD_FIRST_REAL_ESTATE_VERSION', '3.0.0');
@@ -22,7 +23,9 @@ if(!function_exists('kboard_first_real_estate_geocode')){
 
 			check_ajax_referer('kboard_first_real_estate_geocode', 'security');
 
-			$cache_key = 'kboard_fre_geo_' . md5(strtolower(trim($address)) . '|' . get_locale());
+			// Keep the original query. Only response labels depend on the board language.
+			$lang = ($_REQUEST['lang'] ?? substr(get_locale(), 0, 2)) === 'en' ? 'en' : 'ko';
+			$cache_key = 'kboard_fre_geo_' . md5(strtolower(trim($address)) . '|' . $lang);
 			$cached = get_transient($cache_key);
 			if(is_array($cached)){
 				wp_send_json(array('result'=>'success', 'data'=>$cached));
@@ -36,7 +39,7 @@ if(!function_exists('kboard_first_real_estate_geocode')){
 
 			$endpoint = apply_filters('kboard_first_real_estate_nominatim_endpoint', 'https://nominatim.openstreetmap.org/search');
 			$query = add_query_arg(array(
-				'q' => $address,
+				'q' => rawurlencode($address),
 				'format' => 'jsonv2',
 				'limit' => 1,
 				'countrycodes' => 'kr',
@@ -44,25 +47,27 @@ if(!function_exists('kboard_first_real_estate_geocode')){
 			), $endpoint);
 			$response = wp_safe_remote_get($query, array(
 				'timeout' => 10,
-				'redirection' => 2,
+				'redirection' => 0,
 				'headers' => array(
-					'Accept-Language' => str_replace('_', '-', get_locale()),
+					'Accept-Language' => $lang === 'en' ? 'en,ko;q=0.8' : 'ko,en;q=0.8',
 					'User-Agent' => 'PSCORE-Education-Map/2.0 (+'.home_url('/').'; contact: '.get_option('admin_email').')',
 				),
 			));
 
-			if(!is_wp_error($response) && wp_remote_retrieve_response_code($response) === 200){
-				$data = json_decode(wp_remote_retrieve_body($response), true);
-				if(is_array($data) && isset($data[0]['lat'], $data[0]['lon'])){
-					$result = array(array(
-						'lat' => (float) $data[0]['lat'],
-						'lng' => (float) $data[0]['lon'],
-						'display_name' => isset($data[0]['display_name']) ? sanitize_text_field($data[0]['display_name']) : $address,
-					));
-					set_transient($cache_key, $result, MONTH_IN_SECONDS);
-					wp_send_json(array('result'=>'success', 'data'=>$result));
-				}
+			$status = (int) wp_remote_retrieve_response_code($response);
+			if ($status === 429) wp_send_json(['result'=>'error','code'=>'rate_limit'],429);
+			if ($status !== 200) wp_send_json(['result'=>'error','code'=>'unavailable'],503);
+			$data = json_decode(wp_remote_retrieve_body($response), true);
+			if(is_array($data) && isset($data[0]['lat'], $data[0]['lon'])){
+				$result = array(array(
+					'lat' => (float) $data[0]['lat'],
+					'lng' => (float) $data[0]['lon'],
+					'display_name' => isset($data[0]['display_name']) ? sanitize_text_field($data[0]['display_name']) : $address,
+				));
+				set_transient($cache_key, $result, MONTH_IN_SECONDS);
+				wp_send_json(array('result'=>'success', 'data'=>$result));
 			}
+			if ($data !== []) wp_send_json(['result'=>'error','code'=>'unavailable'],503);
 
 			wp_send_json(array('result'=>'error', 'message'=>'주소를 찾을 수 없습니다.'), 404);
 		}
@@ -124,7 +129,9 @@ if(!function_exists('kboard_first_real_estate_get_gps_list')){
 			$where[] = "(`status`='' OR `status` IS NULL)";
 			$where[] = "`lat`.`option_key`='map_location_lat'";
 			$where[] = "`lng`.`option_key`='map_location_lng'";
-			$where[] = "(6371*acos(cos(radians({$lat}))*cos(radians(`lat`.`option_value`))*cos(radians(`lng`.`option_value`)-radians({$lng}))+sin(radians({$lat}))*sin(radians(`lat`.`option_value`)))) < '{$distance}'";
+			if (($_POST['all_locations'] ?? '') !== '1') {
+				$where[] = "(6371*acos(cos(radians({$lat}))*cos(radians(`lat`.`option_value`))*cos(radians(`lng`.`option_value`)-radians({$lng}))+sin(radians({$lat}))*sin(radians(`lat`.`option_value`)))) < '{$distance}'";
+			}
 			$where[] = "(`content`.`status`='' OR `content`.`status` IS NULL)";
 
 			$visible_ids=function_exists('PSCORE\\public_ids')?implode(',',\PSCORE\public_ids($board_id)):'0';
@@ -135,106 +142,44 @@ if(!function_exists('kboard_first_real_estate_get_gps_list')){
             $profiles=$available=[];
             foreach ($wpdb->get_results("SELECT c.uid,c.member_uid,o.option_key,o.option_value
                 FROM {$wpdb->prefix}kboard_board_content c JOIN {$wpdb->prefix}kboard_board_option o ON c.uid=o.content_uid
-                WHERE c.board_id=$board_id AND o.option_key IN ('user_login','status','subject_name','member_week','member_lesson_start','member_lesson_end')") as $row) {
+                WHERE c.board_id=$board_id AND c.uid IN ($visible_ids) AND o.option_key IN ('region_name1','region_name2','region_name3','member_nation','user_login','status','subject_name','member_week','member_lesson_start','member_lesson_end')") as $row) {
                 $profiles[$row->uid][$row->option_key][]=$row->option_value;
                 $profiles[$row->uid]['author']=$row->member_uid;
             }
-            $requested=[];
-            foreach (($_POST['search_option']['subject_name']??[]) as $filter) {
-                if (!empty($filter['value']) && $filter['value']!=='무관') $requested[]=$filter['value'];
-            }
+            $filters=\PSCORE\Directory\filters(wp_unslash($_POST['search_option']??[]));
+            $viewer=is_user_logged_in() ? \PSCORE\Pairing::age((string)wp_get_current_user()->birthday1,wp_date('Y-m-d')) : null;
+            $genders=$nations=[];
             foreach ($profiles as $uid=>$profile) {
-                if (array_filter($profile['status']??[])) {
+                $user=get_userdata($profile['author']);
+                if (!$user || array_filter($profile['status']??[])) {
                     $excluded[]=(int)$uid;
                     continue;
                 }
-                if (!$busy) continue;
-                $login=trim($profile['user_login'][0]??'');
-                if (!$login) $login=get_userdata($profile['author'])->user_login??'';
-                $reservation=$busy[strtolower($login)]??[];
-                if (!$reservation) continue;
+                $person=\PSCORE\profile($uid,$user,$board_id===1?'teacher':'student',$profile);
+                $genders[$uid]=$person['gender'];
+                if ($user->member_nation) $profile['member_nation']=[$user->member_nation];
+                $nations[$uid]=$profile['member_nation'][0]??'';
+                $reservation=$busy[strtolower($user->user_login)]??[];
                 $open=\PSCORE\free_subjects(\PSCORE\Pairing::subjects($profile['subject_name']??[]),$reservation);
-                if (!$open || \PSCORE\fully_booked($login,$profile,$reservation) || ($requested && !\PSCORE\Pairing::sharedSubjects($requested,$open))) {
+                if (($reservation && (!$open || \PSCORE\fully_booked($user->user_login,$profile,$reservation)))
+                    || !\PSCORE\Directory\matches($filters,$person,$profile,$open,$reservation,$viewer)) {
                     $excluded[]=(int)$uid;
-                } else {
+                } elseif ($reservation) {
                     $available[$uid]=$open;
                 }
             }
             $ids=implode(',', $excluded);
             $where[]="content.uid NOT IN ($ids)";
-
-            if(!empty($_POST['search_option'])){
-				$data = $_POST['search_option'];
-
-				$target_where = array();
-				foreach($data as $key=>$value){
-					$key = esc_sql($key);
-
-					$select[] = "`{$key}`.`option_value` AS `{$key}`";
-					$from[] = "INNER JOIN `{$wpdb->prefix}kboard_board_option` AS `{$key}` ON `content`.`uid`=`{$key}`.`content_uid`";
-
-					$sub_where = array();
-					foreach($value as $item_key=>$item){
-						$item_value = esc_sql($item['value']);
-						$item_compare = esc_sql($item['compare']);
-						$item_type = esc_sql($item['type']);
-						$item_name = esc_sql($item['name']);
-
-						$search_compare = '';
-
-						switch($item_compare){
-							case 'equal': $search_compare = '='; break;
-							case 'greater': $search_compare = '>='; break;
-							case 'less': $search_compare = '<='; break;
-							case 'between': $search_compare = 'BETWEEN'; break;
-							case 'is_not_null': $search_compare = 'IS NOT NULL'; break;
-							default: $search_compare = '='; break;
-						}
-
-						if($item_type == 'number'){
-							$search_value = $item_value;
-						}
-						else if($item_type == 'id'){
-							$search_value = "'%{$item_value}%'";
-						}
-						else{
-							$search_value = "'{$item_value}'";
-						}
-
-						if($item_compare == 'both'){
-							$sub_where[] = "(`{$key}`.`option_key`='{$item_name}' AND `{$key}`.`option_value` LIKE {$search_value})";
-						}
-						else if($item_type == 'english'){
-							$sub_where[] = "(`{$key}`.`option_key`='{$item_name}' AND `{$key}`.`option_value` IN ('영어', '회화', '문법', '읽기', '쓰기', '토익', '토플'))";
-						}
-						else{
-							$sub_where[] = "(`{$key}`.`option_key`='{$item_name}' AND `{$key}`.`option_value` {$search_compare} {$search_value})";
-						}
-					}
-					$target_where[] = sprintf('(%s)', implode(' OR ', $sub_where));
-				}
-				if($target_where){
-					$where[] = implode(' AND ', $target_where);
-				}
-			}
 			$select = implode(', ', $select);
 			$from = implode(' ', $from);
 			$where = implode(' AND ', $where);
 
 			$orderby = "`distance` ASC";
-			$offset = ($pageid-1)*$rpp;
-
-			$visible_sql=" AND uid IN ($visible_ids)";
-            $total = $wpdb->get_var("SELECT COUNT(*) AS `total` FROM `{$wpdb->prefix}kboard_board_content` WHERE `board_id`='{$board_id}' AND (`status`='' OR `status` IS NULL) AND `uid` NOT IN ($ids) $visible_sql");
-// 			$results = $wpdb->get_results("SELECT {$select} FROM {$from} WHERE {$where} ORDER BY {$orderby} LIMIT {$offset},{$rpp}"); // {$offset},{$rpp}
-// 			$results = $wpdb->get_results("SELECT {$select} FROM {$from} WHERE {$where} ORDER BY {$orderby} LIMIT 100"); // {$offset},{$rpp}
-			$results = $wpdb->get_results("SELECT {$select} FROM {$from} WHERE {$where} GROUP BY `content`.`uid` ORDER BY {$orderby} LIMIT 100"); // {$offset},{$rpp}
-
-			$search_total = $wpdb->get_results("SELECT {$select} FROM {$from} WHERE {$where} GROUP BY `content`.`uid` ORDER BY {$orderby}");
-
-			$search_total = count($search_total);
-
-			$index = 0;
+            $results=$wpdb->get_results("SELECT {$select} FROM {$from} WHERE {$where} GROUP BY content.uid ORDER BY {$orderby}, content.uid");
+            $search_total=count($results);
+            $rpp=max(1,$rpp);
+            $pageid=max(1,min($pageid,(int)ceil($search_total/$rpp)));
+            $offset=($pageid-1)*$rpp;
 			// Map results are rendered in admin-ajax.php, outside the originating page.
             $lang = $_POST['lang'] ?? (function_exists('pll_current_language') ? pll_current_language('slug') : substr(get_locale(),0,2));
             $lang = $lang === 'en' ? 'en' : 'ko';
@@ -257,7 +202,7 @@ if(!function_exists('kboard_first_real_estate_get_gps_list')){
 				$additional_list['list']["{$sigungu_code}_{$status}"][$count]['lat'] = $content->option->map_location_lat;
 				$additional_list['list']["{$sigungu_code}_{$status}"][$count]['lng'] = $content->option->map_location_lng;
 				$additional_list['list']["{$sigungu_code}_{$status}"][$count]['status'] = $status;
-				$additional_list['list']["{$sigungu_code}_{$status}"][$count]['option'] = ['region_name2'=>$content->option->region_name2];
+				$additional_list['list']["{$sigungu_code}_{$status}"][$count]['option'] = ['region_name2'=>\PSCORE\Directory\place($content->option->region_name2,$lang)];
 				$additional_list['list']["{$sigungu_code}_{$status}"]['color'] = $content->option->status ? '#5a7cdd' : 'white';
 
 				if($board->meta->view_iframe){
@@ -278,7 +223,7 @@ if(!function_exists('kboard_first_real_estate_get_gps_list')){
 				}
 
 				if($status == 'wait'){
-					$index++;
+
 					$additional_list['list']["{$sigungu_code}_{$status}"][$count]['template'] = $template;
 				}
 			}
@@ -286,8 +231,8 @@ if(!function_exists('kboard_first_real_estate_get_gps_list')){
 			$additional_list['template'] = $new_template;
 			$additional_list['offset'] = $offset;
 
-			$additional_list['total_all'] = $total;
-			$additional_list['total'] = $index;
+			$additional_list['total_all'] = $search_total;
+			$additional_list['total'] = $search_total;
 			$additional_list['paging'] = kboard_first_real_estate_pagination($pageid, $search_total, $rpp);
 
 			if($search_total > $rpp){
@@ -573,75 +518,7 @@ if(!function_exists('kboard_first_real_estate_skin_field')){
 					'field_name' => '국적',
 					'class' => 'kboard-attr-room-type kboard-attr-row-half',
 					'meta_key' => 'member_nation',
-					'row' => array(
-						'무관'=>array('label'=>'무관'),
-						'Uinted States of America'=>array('label'=>'미국'),
-						'United Kingdom'=>array('label'=>'영국'),
-						'Canada'=>array('label'=>'캐나다'),
-						'Australia'=>array('label'=>'호주'),
-						'New zealand'=>array('label'=>'뉴질랜드'),
-						'Ireland'=>array('label'=>'아일랜드'),
-						'South Africa'=>array('label'=>'남아프리카 공화국'),
-						'Korea'=>array('label'=>'대한민국'),
-						'Aruba'=>array('label'=>'아루바섬'),
-						'Austria'=>array('label'=>'오스트리아'),
-						'Bahamas'=>array('label'=>'바하마'),
-						'Barbados'=>array('label'=>'바베이도스'),
-						'Belgium'=>array('label'=>'벨기에'),
-						'Bermuda'=>array('label'=>'버뮤다'),
-						'Brazil'=>array('label'=>'브라질'),
-						'Cayman Islands'=>array('label'=>'케이맨 제도'),
-						'Chile'=>array('label'=>'칠레'),
-						'China'=>array('label'=>'중국'),
-						'Costa Rica'=>array('label'=>'코스타리카'),
-						'Cyprus'=>array('label'=>'키프로스'),
-						'Denmark'=>array('label'=>'덴마크'),
-						'Egypt'=>array('label'=>'이집트'),
-						'Fiji'=>array('label'=>'피지'),
-						'Finland'=>array('label'=>'핀란드'),
-						'France'=>array('label'=>'프랑스'),
-						'Germany'=>array('label'=>'독일'),
-						'Greece'=>array('label'=>'그리스'),
-						'Greenland'=>array('label'=>'그린란드'),
-						'Guam'=>array('label'=>'괌'),
-						'Guatmale'=>array('label'=>'과테말라'),
-						'Hong Kong'=>array('label'=>'홍콩'),
-						'Iceland'=>array('label'=>'아이슬란드'),
-						'Isreal'=>array('label'=>'이스라엘'),
-						'Italy'=>array('label'=>'이탈리아'),
-						'Japan'=>array('label'=>'일본'),
-						'Kuwait'=>array('label'=>'쿠웨이트'),
-						'Luxumbourg'=>array('label'=>'룩셈부르크'),
-						'Macau'=>array('label'=>'마카오'),
-						'Malawi'=>array('label'=>'말라위'),
-						'Monaco'=>array('label'=>'모나코'),
-						'netherlands'=>array('label'=>'네덜란드'),
-						'Netherlands Antilles'=>array('label'=>'네덜란드령 안틸 제도'),
-						'New Caledonia'=>array('label'=>'뉴칼레도니아'),
-						'Nor folk Island'=>array('label'=>'노퍽 섬'),
-						'Nor way'=>array('label'=>'노르웨이'),
-						'Panama'=>array('label'=>'파나마'),
-						'Papua New Guinea'=>array('label'=>'파푸아뉴기니'),
-						'Peru'=>array('label'=>'페루'),
-						'Philippines'=>array('label'=>'필리핀'),
-						'Poland'=>array('label'=>'폴란드'),
-						'Portugal'=>array('label'=>'포르투갈'),
-						'Puerto Rico'=>array('label'=>'푸에르토리코'),
-						'Saudi Arabia'=>array('label'=>'사우디 아라비아'),
-						'Singapare'=>array('label'=>'싱가포르'),
-						'Spain'=>array('label'=>'스페인'),
-						'Sweden'=>array('label'=>'스웨덴'),
-						'Switzerland'=>array('label'=>'스위스'),
-						'Taiwan'=>array('label'=>'대만'),
-						'Thailand'=>array('label'=>'태국'),
-						'Trinidad and Tobago'=>array('label'=>'트리니다드토바고'),
-						'Turkey'=>array('label'=>'터키'),
-						'US Minor Outlying Islands'=>array('label'=>'미국령 제도'),
-						'United Arab Emirates'=>array('label'=>'아랍 에미리트 연합국'),
-						'Venezuela'=>array('label'=>'베네수엘라'),
-						'Virgin Islands(U.S.)'=>array('label'=>'미국령 버진 제도'),
-						'Other Not Shown'=>array('label'=>'기타'),
-					),
+					'row' => \PSCORE\Countries::boardRows(),
 					'default_value' => '',
 					'permission' => '',
 					'roles' => array(),

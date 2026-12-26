@@ -3,7 +3,7 @@
  */
 
 jQuery(document).ready(function(){
-	jQuery('input[name="user_login"]', '.kboard-first-real-estate-search').on('keyup', function(e){
+	jQuery('input[name="user_login"]', '.kboard-first-real-estate-search').on('input', function(e){
 		var wrap = jQuery(this).parents('.kboard-first-real-estate-target');
 		
 		if(jQuery(this).val()){
@@ -36,13 +36,13 @@ jQuery(document).ready(function(){
 		
 		if(jQuery(search_option, wrap).hasClass('all')){ // 과목 무관
 			if(jQuery(this).prop('checked')){
-				jQuery('.subject .CheckBox', wrap).addClass('disabled');
-				jQuery('.subject input[type="checkbox"]', wrap).prop('disabled', true);
-				jQuery('.subject input[type="checkbox"]', wrap).prop('checked', false);
+				jQuery('.subject .CheckBox, .main .CheckBox, .english .CheckBox', wrap).addClass('disabled');
+				jQuery('input:checkbox', wrap).not(this).prop('disabled', true);
+				jQuery('input:checkbox', wrap).not(this).prop('checked', false);
 			}
 			else{
-				jQuery('.subject .CheckBox', wrap).removeClass('disabled');
-				jQuery('.subject input[type="checkbox"]', wrap).prop('disabled', false);
+				jQuery('.subject .CheckBox, .main .CheckBox, .english .CheckBox', wrap).removeClass('disabled');
+				jQuery('input:checkbox', wrap).not(this).prop('disabled', false);
 			}
 		}
 		else if(jQuery(search_option, wrap).hasClass('main')){ // 과목 영어 선택
@@ -132,62 +132,32 @@ function kboard_real_esate_search_option_execute(form){
 }
 
 function kboard_real_esate_search_option_reset(form){
-	var reset = confirm('검색 옵션을 초기화 하시겠습니까?');
-
-	if(reset){
-		jQuery('#kboard-first-real-estate-deposit-price-slider').slider('values', [0, 100100]);
-		jQuery('#kboard-first-real-estate-monthly-price-slider').slider('values', [0, 260]);
-		jQuery('.kboard-first-real-estate-price.minimun-price').val('0원');
-		jQuery('.kboard-first-real-estate-price.maximun-price').val('무제한');
-		
-		jQuery('.kboard-first-real-estate-type').removeClass('active-button');
-		
-		jQuery('.active-search', form).each(function(){
-			jQuery(this).removeClass('active-search');
-			if(jQuery(this).prop('checked')){
-				jQuery(this).prop('checked', false);
-			}
-		});
-		
-		jQuery('select', '.kboard-first-real-estate-search').val('').prop('selected', '');
-		jQuery('input[name="keyword"]', '#kboard-first-real-estate-list').val('');
-		
-		jQuery('form', '.kboard-first-real-estate-search').submit();
-	}
+	var root = jQuery(form);
+	root.find('input:checkbox').prop({checked:false,disabled:false});
+	root.find('select, input[type="text"]').val('');
+	root.find('.active-search, .active-button, .CheckBox.disabled').removeClass('active-search active-button disabled');
+	root.find('#region_name1').trigger('change');
+	root.trigger('submit');
 }
 
-function kboard_first_real_estate_sigoon(mod){
-	var sido_code = jQuery('#region_name1 option:selected').data('code');
-	if(sido_code){
-		jQuery('select[name="region_name3"]').html('<option value="">읍면동 선택</option>');
-		
-		jQuery.post(kboard_settings.ajax_url, {action:'kboard_first_real_estate_sigoon', sido_code:sido_code, mod:mod, security:kboard_settings.ajax_security}, function(res){
-			if(res.result == 'success'){
-				jQuery('select[name="region_name2"]').html(res.html);
-			}
-			else{
-				alert(res.message);
-			}
+jQuery(function ($) {
+	var province = $('#region_name1'), district = $('#region_name2'), town = $('#region_name3');
+	var areas = province.data('areas') || {};
+	function populate(select, items) {
+		select.find('option:not(:first)').remove();
+		Object.keys(items || {}).sort().forEach(function (name) {
+			select.append(new Option(first_real_estate.lang === 'en' ? first_real_estate.places[name] || name : name, name));
 		});
+		select.val('').removeClass('active-search');
 	}
-
-	return false;
-}
-
-function kboard_first_real_estate_dong(mod){
-	var dong_code = jQuery('#region_name2 option:selected').data('code');
-	
-	if(dong_code){
-		jQuery.post(kboard_settings.ajax_url, {action:'kboard_first_real_estate_dong', dong_code:dong_code, mod:mod, security:kboard_settings.ajax_security}, function(res){
-			if(res.result == 'success'){
-				jQuery('select[name="region_name3"]').html(res.html);
-			}
-			else{
-				alert(res.message);
-			}
-		});
-	}
-}
+	province.on('change', function () {
+		populate(district, areas[this.value]);
+		populate(town);
+	});
+	district.on('change', function () {
+		populate(town, (areas[province.val()] || {})[this.value]);
+	});
+});
 
 function kboard_first_real_estate_dong2(){
 	jQuery('input[name="region_name3"]').removeClass('active-search');

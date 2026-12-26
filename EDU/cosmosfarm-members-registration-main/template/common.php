@@ -1,7 +1,7 @@
 <div class="contactPara">
 	<div class="smTit">
 		<h2 class="smIco03"><?php echo __('Common input', 'cosmosfarm-members-registration-main')?></h2>
-		<em><?php if (get_locale() === 'ko_KR') : ?>과외 희망요일과 수업가능시간에 대해 추가로 언급하실 내용이 있으시면 제일 하단에 있는 '신청동기 및 각오' 에 적어 주세요.<?php else : ?>Add any notes about your preferred days and times under “Motivation and goals” at the end of the form.<?php endif; ?></em>
+		<em><?php esc_html_e('Add any notes about your preferred days and times under “Motivation and goals” at the end of the form.', 'cosmosfarm-members-registration-main'); ?></em>
 	</div>
 	<ul class="globalFormList type1">
 		<li class="input-text wide essential">
@@ -94,7 +94,7 @@
 				<div class="add-buttons"><input name="region_name3" type="text" id="region_name3" value="<?php echo $region_name3?>" onclick="pscore_reg_open_postcode('#region_name3')" class="textbox"><div class="add-buttons-wrap"><button type="button" onclick="jQuery('#region_name3').val('')"><?php echo __('Delete', 'cosmosfarm-members-registration-main')?></button></div></div>
 				<div class="add-buttons"><input name="region_name4" type="text" id="region_name4" value="<?php echo $region_name4?>" onclick="pscore_reg_open_postcode('#region_name4')" class="textbox"><div class="add-buttons-wrap"><button type="button" onclick="jQuery('#region_name4').val('')"><?php echo __('Delete', 'cosmosfarm-members-registration-main')?></button></div></div>
 			</div>
-			<em>* Daum 우편번호 서비스로 원하는 장소가 검색되지 않을 경우(해외 등), 우편번호 서비스 창을 닫고 빈 칸에 직접 장소를 적어 주세요.</em>
+			<em><?php esc_html_e('* If Daum cannot find your location (for example, outside Korea), close the postcode search and enter the location manually.', 'cosmosfarm-members-registration-main'); ?></em>
 		</li>
 	</ul>
 </div>

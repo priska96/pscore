@@ -166,7 +166,7 @@ jQuery(document).ready(function(){
 		</li>
 		<li class="input-text">
 			<label for="member_student_place"><?php echo __('Preferred Region', 'cosmosfarm-members-registration-main')?></label>
-			<div class="div_text"><input type="text" name="member_student_place" class="member_student_place" value="<?php echo $user->member_student_place?>" placeholder="예)카페, 학생 집, 학교, 성통만사 사무실"></div>
+			<div class="div_text"><input type="text" name="member_student_place" class="member_student_place" value="<?php echo $user->member_student_place?>" placeholder="<?php esc_attr_e('e.g. a café, the student’s home, a school or the PSCORE office', 'cosmosfarm-members-registration-main'); ?>"></div>
 		</li>
 		<li class="input-text">
 			<label for=""><?php echo __('Class period', 'cosmosfarm-members-registration-main')?></label>
@@ -210,7 +210,7 @@ jQuery(document).ready(function(){
 			</div>
 		</li>
 		<li class="input-text">
-			<label for="member_teacher_motive"><?php echo get_locale() === 'ko_KR' ? '신청동기 및 각오' : 'Motivation and goals'; ?></label>
+			<label for="member_teacher_motive"><?php esc_html_e('Motivation and goals', 'cosmosfarm-members-registration-main'); ?></label>
 			<div class="div_text"><textarea cols="20" rows="5" name="member_teacher_motive" id="member_teacher_motive" class="textarea"><?php echo $user->member_teacher_motive?></textarea></div>
 		</li>
 	</ul>

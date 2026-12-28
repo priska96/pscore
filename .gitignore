@@ -16,3 +16,19 @@ EDU/currentPlugins
 /EDU/local/private/
 /EDU/local/migration/
 /EDU/local/.env
+
+# Local credentials and WordPress exports
+.env
+.env.*
+!.env.example
+!.env.sample
+wp-config.php
+*recovery*code*
+*.key
+*.p12
+*.pfx
+*.sql
+*.sql.gz
+debug.log
+backup_*-db*
+EDU/edu-deployment.zip

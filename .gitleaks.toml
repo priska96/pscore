@@ -1,0 +1,26 @@
+title = "PSCORE"
+[extend]
+useDefault = true
+
+[[rules]]
+id = "pscore-query-credential"
+description = "Credential embedded in a URL"
+regex = '''(?i)[?&](?:amp;)?(?:authkey|api_key|apikey|access_token|key)=([a-z0-9_+./%=-]{16,})'''
+secretGroup = 1
+
+[[rules]]
+id = "pscore-payment-credential"
+description = "Hard-coded payment gateway key"
+regex = '''(?i)(?:sign|merchant|api)_?key\s*=\s*["']([a-z0-9_+./%=-]{16,})["']'''
+secretGroup = 1
+
+[[rules]]
+id = "pscore-wordpress-secret"
+description = "WordPress password or salt"
+regex = '''(?i)define\s*\(\s*['"](?:DB_PASSWORD|(?:AUTH|SECURE_AUTH|LOGGED_IN|NONCE)_(?:KEY|SALT))['"]\s*,\s*['"]([^'"]+)['"]'''
+secretGroup = 1
+
+[[rules]]
+id = "pscore-google-api-key"
+description = "Google API key, including standalone values"
+regex = '''AIza[0-9A-Za-z_-]{35}'''

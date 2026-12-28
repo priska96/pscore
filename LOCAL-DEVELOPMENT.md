@@ -10,12 +10,18 @@ Run these commands in a new workspace. If you have cloned the repository already
 
 ```sh
 git clone https://github.com/priska96/pscore.git
+# Install Python 3 and Gitleaks 8.30+ first (macOS: brew install gitleaks).
+git -C pscore config --local core.hooksPath .githooks
 mkdir pscore-sandbox
 cd pscore-sandbox
 mkdir guards
 (umask 077
 printf 'DB_PASSWORD=%s\nDB_ROOT_PASSWORD=%s\n' "$(openssl rand -hex 32)" "$(openssl rand -hex 32)" > .env)
 ```
+
+**Secret checks.** Enable the hooks in each clone after reviewing `.githooks/`. For an existing checkout run `git config --local core.hooksPath .githooks` from its root. Check for existing custom hooks first. Run `.githooks/pre-commit` to check staged changes manually. The push hook checks outgoing commits, including intermediate versions. A new remote branch scans its entire reachable history. Both checks run locally and block on scanner errors. They cannot guarantee detection or protect pushes from other clones without hooks.
+
+If blocked, unstage private files with `git restore --staged -- path/to/file`. Move credentials to private configuration and stage the corrected code. Remove secrets from earlier outgoing commits before pushing. Revoke exposed credentials at the provider. Keep ZIP archives, backups and recovery codes outside the repository.
 
 Generate these passwords **once**, before starting an empty database. Replacing the file later does not change credentials in an initialized database.
 

@@ -4,7 +4,7 @@
 
 **Audience:** IT interns and website administrators  
 **Access:** [EDU WordPress admin](https://edu.pscore.org/wp-admin/) and the EDU FTP account  
-**Document version:** 2.1 — 26 December 2026
+**Document version:** 2.2 — 29 December 2026
 
 ---
 
@@ -44,7 +44,8 @@ Staff recorded pairs separately. The duplicate check was disabled, and publishin
 - KBoard, member forms, and Contact Form 7 remain Shortcodes because the shortcode represents a complete functional component.
 - The three EDU blocks handle section menus, multilingual contact details and dialogs.
 - PSCORE updated KBoard and Cosmosfarm for PHP 8.4 and WordPress 7.x.
-- Supported admin labels follow the profile language. Stored content keeps its original language.
+- The CSV plugin folder and main PHP file now use the correct spelling `migration`. The menu remains **Users → CSV management**.
+- Admin labels follow the profile language. Stored content keeps its original language.
 
 > **Working on the live site** — Preview page edits before publishing. Saving shared menus, forms or template parts can affect many pages at once.
 
@@ -313,7 +314,7 @@ Polylang provides translated menu variants. In general, maintain the existing Ko
 4. Save.
 5. Switch the site language and test again.
 
-The hidden **Cosmosfarm Members Header Menu** location belongs to the Members plugin. It is not used by the EDU template and should normally remain hidden from the editor workflow.
+The hidden **PSCORE Member Management Header Menu** location belongs to the Members plugin. It is not used by the EDU template and should normally remain hidden from the editor workflow.
 
 ---
 
@@ -359,7 +360,13 @@ Administrator workflow:
 3. Open the record.
 4. Modify fields and save.
 
-![KBoard document page](assets/16-kboard-document.png)
+![Notice detail. Use List to return to the board or Edit to change this notice.](assets/16-kboard-document.png)
+
+### Check a saved notice
+
+Open the notice from the public list in a signed-out window. Check the title, links and attachments on both a phone and a desktop. The editing controls shown above are for authorized users.
+
+If the navigation is English but the notice is Korean, check the original post. Changing the interface language does not translate the text an author wrote.
 
 ### Important KBoard settings
 
@@ -462,7 +469,7 @@ The Shortcode block on each page selects the form. Edit surrounding text in Gute
 4. Save.
 5. Coordinate a test with the recipient before submitting.
 
-![English tutoring application](assets/17-english-cf7-form.png)
+![English tutoring application with sample details. The privacy link and submit button are at the bottom.](assets/17-english-cf7-form.png)
 
 The English form:
 
@@ -489,7 +496,7 @@ Check **Mail → To** and **Mail (2)** separately for each language. The reviewe
 Membership functionality is owned by:
 
 - WP-Members,
-- Cosmosfarm Members,
+- PSCORE Member Management,
 - PSCORE Member Registration,
 - PSCORE Teacher–Student Matching,
 - PSCORE User CSV Import and Export,
@@ -570,7 +577,7 @@ See [LOCAL-DEVELOPMENT.md in the PSCORE repository](https://github.com/priska96/
 
 ### 11.4 Maintaining and testing matching
 
-**Operator workflow.** Open **Matching Management → Match planner**. Recalculate, create a draft and review **Weekly lessons (KST)**. Use **Manual match** for a pair agreed separately. Confirm both participants before publishing. Set **Classes completed** to release a placement. CF7 applications are handled separately by staff.
+**Operator workflow.** Open **Matching Management → Match planner**. Recalculate, create a draft and review **Weekly lessons (KST)**. Use **Manual match** for a pair agreed separately. Confirm with both people before publishing. Publishing sends no notifications. Set **Classes completed** to release a placement. CF7 applications are handled separately by staff.
 
 ### Where to change the implementation
 
@@ -633,7 +640,7 @@ Open **Plugins → Installed Plugins** to check what is active. These are the re
 |---|---:|---:|
 | KBoard Boards | 7.0.0 | Cosmosfarm KBoard 6.7 |
 | KBoard Comments | 6.0.0 | Cosmosfarm KBoard Comments 5.6 |
-| Cosmosfarm Members | 3.0.0 | Cosmosfarm Members 2.9 |
+| PSCORE Member Management | 3.0.0 | Cosmosfarm Members 2.9 |
 | PSCORE Member Registration | 2.0.0 | Original custom plugin 1.1.0 |
 | PSCORE User CSV Import and Export | 2.0.0 | Original migration tool 1.1.0 |
 | PSCORE Teacher–Student Matching | 2.0.0 | Original custom plugin 1.0 |
@@ -641,7 +648,9 @@ Open **Plugins → Installed Plugins** to check what is active. These are the re
 
 To check whether matching is available, look for **Matching Management → Match planner**. Earlier releases have the same version number. Check your permissions with the administrator if the menu is missing.
 
-![Plugin administration](assets/13-plugin-management.png)
+![Installed Plugins. The CSV tool appears as PSCORE User CSV Import and Export.](assets/13-plugin-management.png)
+
+**CSV plugin rename.** For an older installation, deactivate the CSV plugin before renaming its folder to `cosmosfarm-members-migration` and its main file to `cosmosfarm-members-migration.php`. Reactivate it and open **Users → CSV management**. Existing accounts need no import.
 
 ---
 
@@ -802,7 +811,7 @@ Open **wp-content/plugins/**, then look for the folder below. Preserve the exact
 | `kboard-comments/` | Board comments and comment layout |
 | `cosmosfarm-members/` | Login and member settings |
 | `cosmosfarm-members-registration-main/` | Student and teacher registration layouts |
-| `cosmosfarm-members-migragion/` | PSCORE User CSV Import and Export under **Users → CSV management** |
+| `cosmosfarm-members-migration/` | PSCORE User CSV Import and Export under **Users → CSV management** |
 | `cosmosfarm-pscore/` | PSCORE Teacher–Student Matching and member integrations. The planner screen is in `admin/planner.php`. |
 | `pscore-share-buttons/` | Active sharing component in the 2026 configuration |
 
@@ -867,7 +876,7 @@ Do not modify the page’s Shortcode block unless the form ID is wrong.
 - **ACF:** Advanced Custom Fields, which supplies the core matching fields. The plugin adds weekly times separately.
 - **CF7:** Contact Form 7.
 - **Polylang:** multilingual page and menu plugin.
-- **Cosmosfarm Members:** member account/login/registration integration.
+- **PSCORE Member Management:** member account/login/registration integration.
 - **WP-Members:** registration/profile field system.
 - **Locale:** the active language code, such as `en_US` or `ko_KR`.
 

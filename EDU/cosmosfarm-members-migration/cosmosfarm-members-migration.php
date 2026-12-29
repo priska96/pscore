@@ -1,7 +1,7 @@
 <?php
 /*
 Plugin Name: PSCORE User CSV Import and Export
-Plugin URI: https://github.com/priska96/pscore/tree/master/EDU/cosmosfarm-members-migragion
+Plugin URI: https://github.com/priska96/pscore/tree/master/EDU/cosmosfarm-members-migration
 Description: Import WordPress user accounts in bulk or export user records as CSV under Users → CSV management.
 Version: 2.0.0
 Requires PHP: 7.4

@@ -3,7 +3,7 @@
 ## EDU Interns · Tutoring and Matching
 
 **For the team coordinating teachers and students**  
-Edition 2.1 · 26 December 2026
+Edition 2.2 · 29 December 2026
 
 Start with the application inbox if someone has already requested a tutor. Start with the planner if you need to find a suitable person.
 
@@ -59,7 +59,7 @@ Hover over a red number or tap it. Under **Subject**, **+3** means three more su
 
 **Who filled in the form?** Look under **Applicant Information**. If a teacher offers to help a student, the teacher appears here. The student appears under **Registered Information**. If a student applies to a teacher, the names appear the other way around.
 
-![English application. Compare Applicant Information with Registered Information before contacting either person.](assets/17-english-cf7-form.png)
+![Example application. student01 is applying to teacher02. Check both IDs before contacting them.](assets/17-english-cf7-form.png)
 
 ### Where the message goes
 
@@ -152,16 +152,16 @@ Use this route for an agreed pair or to correct a suggestion. Both accounts must
 - **Suggested pair** — Open **Match planner → Edit drafts**. Check all preselected subjects and remove any that were not agreed.
 - **New pair** — Choose [Manual match](https://edu.pscore.org/wp-admin/post-new.php?post_type=pscore_matching) and enter a title that identifies the case without exposing personal contact details.
 
-![Manual match. Choose the student and teacher, then the shared subjects and the weekly hours.](assets/19-manual-match.png)
+![Add Match. Choose both usernames to see available hours under Weekly lessons (KST).](assets/19-manual-match.png)
 
 ### Enter the lesson details
 
 1. Search **Student username** and **Teacher username**. Check each username against the application. Make sure the student and teacher are in the right boxes.
 2. Use **Subject** to select one or more shared subjects. If the listing is missing subjects, confirm the choices with both people first.
-3. Under **Weekly lessons (KST)** select the agreed hours. Check the selection again after changing either person. See chapter 7.
+3. After selecting both people, choose their agreed **Weekly lessons (KST)**. Check the selection again after changing either person. See chapter 7.
 4. Record the matching date, lesson dates and meeting place as agreed. Check travel and preferences yourself for a manual pair.
 5. Choose **Save Draft** while waiting for confirmation. Reopen the draft and verify both usernames, subjects and hours.
-6. Once both people agree, choose **Matching in progress** and **Publish**. Send each person the confirmed details through the team’s usual channel.
+6. Once both people agree, choose **Matching in progress** and **Publish**. No notification is sent automatically. Contact both people yourself.
 
 > **Two subjects, one pair.** If the same teacher covers maths and English, select both subjects in one record. The hours belong to the pair as a whole. Tell both participants which subject is taught in each hour.
 

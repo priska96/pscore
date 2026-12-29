@@ -1,12 +1,7 @@
 <?php if(!defined('ABSPATH')) exit;?>
 <div class="wrap">
 	<div style="float:left;margin:7px 8px 0 0;width:36px;height:34px;background:url(<?php echo COSMOSFARM_MEMBERS_URL . '/images/icon-big.png'?>) left top no-repeat;"></div>
-	<h1 class="wp-heading-inline"><?php echo esc_html(edu_members_label('코스모스팜 회원관리')); ?></h1>
-	<a href="https://www.cosmosfarm.com/" class="page-title-action" onclick="window.open(this.href);return false;"><?php echo esc_html(edu_members_label('홈페이지')); ?></a>
-	<a href="https://www.cosmosfarm.com/threads" class="page-title-action" onclick="window.open(this.href);return false;"><?php echo esc_html(edu_members_label('커뮤니티')); ?></a>
-	<a href="https://www.cosmosfarm.com/support" class="page-title-action" onclick="window.open(this.href);return false;"><?php echo esc_html(edu_members_label('고객지원')); ?></a>
-	<a href="https://blog.cosmosfarm.com/" class="page-title-action" onclick="window.open(this.href);return false;"><?php echo esc_html(edu_members_label('블로그')); ?></a>
-	<p><?php echo esc_html(edu_members_label('코스모스팜 회원관리는 한국형 회원가입 레이아웃과 기능을 제공합니다.')); ?></p>
+	<h1 class="wp-heading-inline"><?php echo esc_html(edu_members_label('PSCORE 회원관리')); ?></h1>
 	
 	<hr class="wp-header-end">
 	
@@ -29,8 +24,6 @@
 							</ul>
 						</div>
 						<p class="description"><?php echo esc_html(edu_members_label('로그인, 회원가입, 회원정보 페이지의 레이아웃을 선택할 수 있습니다.')); ?></p>
-						<p class="description"><?php echo esc_html(edu_members_label('레이아웃 깨짐 또는 색상변경 등 문의는')); ?> <a href="https://www.cosmosfarm.com/threads" onclick="window.open(this.href);return false;"><?php echo esc_html(edu_members_label('워드프레스 커뮤니티')); ?></a><?php echo esc_html(edu_members_label('에 올려주시면 도움 받으실 수 있습니다.')); ?></p>
-						<p class="description"><?php echo esc_html(edu_members_label('스킨 디자인을 기증해주시면 코스모스팜 회원관리 플러그인에 추가해서 업데이트하겠습니다.')); ?> <a href="https://www.cosmosfarm.com/support" onclick="window.open(this.href);return false;"><?php echo esc_html(edu_members_label('문의하기')); ?></a></p>
 						<hr>
 						<p class="description"><?php echo esc_html(edu_members_label('로그인 폼의 레이아웃은')); ?> <code><?php echo esc_html(edu_members_label('/wp-content/plugins/cosmosfarm-members/skin/사용중인스킨/login-form.php')); ?></code> <?php echo esc_html(edu_members_label('파일을 편집해주세요.')); ?></p>
 						<p class="description"><?php echo esc_html(edu_members_label('또는 테마에')); ?> <code><?php echo esc_html(edu_members_label('/wp-content/themes/사용중인테마/cosmosfarm-members/login-form.php')); ?></code> <?php echo esc_html(edu_members_label('파일을 추가해서 편집해주세요.')); ?></p>
@@ -52,7 +45,6 @@
 						</div>
 						<p class="description"><?php echo esc_html(edu_members_label('메뉴에 로그인, 로그아웃, 회원가입, 회원정보 링크를 추가합니다. 메뉴가 없다면 먼저 생성해주세요.')); ?> <a href="<?php echo admin_url('nav-menus.php')?>"><?php echo esc_html(edu_members_label('메뉴 관리')); ?></a></p>
 						<p class="description"><?php echo esc_html(edu_members_label('메뉴를 추가할 수 없는 테마에서는')); ?> <code>[cosmosfarm_members_account_links]</code> <?php echo esc_html(edu_members_label('숏코드를 사용해서 링크를 출력할 수 있습니다.')); ?></p>
-						<p class="description"><a href="https://blog.cosmosfarm.com/?p=462" onclick="window.open(this.href);return false;"><?php echo esc_html(edu_members_label('워드프레스 메뉴에 로그인 로그아웃 추가하기')); ?></a></p>
 					</td>
 				</tr>
 				<tr valign="top">
@@ -207,19 +199,6 @@
 						<p class="description"><?php echo esc_html(edu_members_label('사용자가 직접 회원정보 페이지에서 계정을 삭제할 수 있도록 합니다.')); ?></p>
 					</td>
 				</tr>
-				<tr valign="top">
-					<th scope="row"></th>
-					<td>
-						<ul class="cosmosfarm-members-news-list">
-							<?php
-							foreach(get_cosmosfarm_members_news_list() as $news_item):?>
-							<li>
-								<a href="<?php echo esc_url($news_item->url)?>" target="<?php echo esc_attr($news_item->target)?>" style="text-decoration:none"><?php echo esc_html($news_item->title)?></a>
-							</li>
-							<?php endforeach?>
-						</ul>
-					</td>
-				</tr>
 			</tbody>
 		</table>
 		
@@ -259,7 +238,6 @@
 										<a href="https://developers.naver.com/apps/#/register" onclick="window.open(this.href);return false;">https://developers.naver.com/apps/#/register</a> <?php echo esc_html(edu_members_label('페이지에서 애플리케이션을 등록해주세요.')); ?>
 									</p>
 									<p>
-										<a href="http://blog.naver.com/chan2rrj/220959853733" onclick="window.open(this.href);return false;"><?php echo esc_html(edu_members_label('네이버 소셜 로그인 설정 방법')); ?></a>
 									</p>
 									<?php elseif($channel == 'facebook'):?>
 									<p>
@@ -278,7 +256,6 @@
 										<a href="https://developers.facebook.com/apps/" onclick="window.open(this.href);return false;">https://developers.facebook.com/apps/</a> <?php echo esc_html(edu_members_label('페이지에서 애플리케이션을 등록해주세요.')); ?>
 									</p>
 									<p>
-										<a href="http://blog.naver.com/chan2rrj/220958859734" onclick="window.open(this.href);return false;"><?php echo esc_html(edu_members_label('페이스북 소셜 로그인 설정 방법')); ?></a>
 									</p>
 									<?php elseif($channel == 'kakao'):?>
 									<p>
@@ -293,7 +270,6 @@
 										<a href="https://developers.kakao.com/apps/new" onclick="window.open(this.href);return false;">https://developers.kakao.com/apps/new</a> <?php echo esc_html(edu_members_label('페이지에서 애플리케이션을 등록해주세요.')); ?>
 									</p>
 									<p>
-										<a href="http://blog.naver.com/chan2rrj/220959998350" onclick="window.open(this.href);return false;"><?php echo esc_html(edu_members_label('카카오 소셜 로그인 설정 방법')); ?></a>
 									</p>
 									<?php elseif($channel == 'google'):?>
 									<p>
@@ -312,7 +288,6 @@
 										<a href="https://console.developers.google.com/" onclick="window.open(this.href);return false;">https://console.developers.google.com/</a> <?php echo esc_html(edu_members_label('페이지에서 프로젝트를 만들어주세요.')); ?>
 									</p>
 									<p>
-										<a href="http://blog.naver.com/chan2rrj/220959813418" onclick="window.open(this.href);return false;"><?php echo esc_html(edu_members_label('구글 소셜 로그인 설정 방법')); ?></a>
 									</p>
 									<?php elseif($channel == 'twitter'):?>
 									<p>
@@ -331,7 +306,6 @@
 										<a href="https://developer.twitter.com/en/apps/create" onclick="window.open(this.href);return false;">https://developer.twitter.com/en/apps/create</a> <?php echo esc_html(edu_members_label('페이지에서 애플리케이션을 등록해주세요.')); ?>
 									</p>
 									<p>
-										<a href="https://blog.cosmosfarm.com/?p=732" onclick="window.open(this.href);return false;"><?php echo esc_html(edu_members_label('트위터 소셜 로그인 설정 방법')); ?></a>
 									</p>
 									<?php elseif($channel == 'instagram'):?>
 									<p>
@@ -354,7 +328,6 @@
 										<a href="https://www.instagram.com/developer/clients/register/" onclick="window.open(this.href);return false;">https://www.instagram.com/developer/clients/register/</a> <?php echo esc_html(edu_members_label('페이지에서 Client를 등록해주세요.')); ?>
 									</p>
 									<p>
-										<a href="http://blog.naver.com/chan2rrj/220960406624" onclick="window.open(this.href);return false;"><?php echo esc_html(edu_members_label('인스타그램 소셜 로그인 설정 방법')); ?></a>
 									</p>
 									<?php elseif($channel == 'line'):?>
 									<p>
@@ -373,7 +346,6 @@
 										<a href="https://business.line.me/services/login" onclick="window.open(this.href);return false;">https://business.line.me/services/login</a> <?php echo esc_html(edu_members_label('페이지에서 Channel을 등록해주세요.')); ?>
 									</p>
 									<p>
-										<a href="http://blog.naver.com/chan2rrj/220960346707" onclick="window.open(this.href);return false;"><?php echo esc_html(edu_members_label('라인 소셜 로그인 설정 방법')); ?></a>
 									</p>
 									<?php endif?>
 								</li>
@@ -401,7 +373,6 @@
 										<a href="https://developers.naver.com/apps/#/register" onclick="window.open(this.href);return false;">https://developers.naver.com/apps/#/register</a> <?php echo esc_html(edu_members_label('페이지에서 애플리케이션을 등록해주세요.')); ?>
 									</p>
 									<p>
-										<a href="http://blog.naver.com/chan2rrj/220959853733" onclick="window.open(this.href);return false;"><?php echo esc_html(edu_members_label('네이버 소셜 로그인 설정 방법')); ?></a>
 									</p>
 									<?php elseif($channel == 'facebook'):?>
 									<p>
@@ -420,7 +391,6 @@
 										<a href="https://developers.facebook.com/apps/" onclick="window.open(this.href);return false;">https://developers.facebook.com/apps/</a> <?php echo esc_html(edu_members_label('페이지에서 애플리케이션을 등록해주세요.')); ?>
 									</p>
 									<p>
-										<a href="http://blog.naver.com/chan2rrj/220958859734" onclick="window.open(this.href);return false;"><?php echo esc_html(edu_members_label('페이스북 소셜 로그인 설정 방법')); ?></a>
 									</p>
 									<?php elseif($channel == 'kakao'):?>
 									<p>
@@ -435,7 +405,6 @@
 										<a href="https://developers.kakao.com/apps/new" onclick="window.open(this.href);return false;">https://developers.kakao.com/apps/new</a> <?php echo esc_html(edu_members_label('페이지에서 애플리케이션을 등록해주세요.')); ?>
 									</p>
 									<p>
-										<a href="http://blog.naver.com/chan2rrj/220959998350" onclick="window.open(this.href);return false;"><?php echo esc_html(edu_members_label('카카오 소셜 로그인 설정 방법')); ?></a>
 									</p>
 									<?php elseif($channel == 'google'):?>
 									<p>
@@ -454,7 +423,6 @@
 										<a href="https://console.developers.google.com/" onclick="window.open(this.href);return false;">https://console.developers.google.com/</a> <?php echo esc_html(edu_members_label('페이지에서 프로젝트를 만들고 Google API를 사용 설정해주세요.')); ?>
 									</p>
 									<p>
-										<a href="http://blog.naver.com/chan2rrj/220959813418" onclick="window.open(this.href);return false;"><?php echo esc_html(edu_members_label('구글 소셜 로그인 설정 방법')); ?></a>
 									</p>
 									<?php elseif($channel == 'twitter'):?>
 									<p>
@@ -473,7 +441,6 @@
 										<a href="https://developer.twitter.com/en/apps/create" onclick="window.open(this.href);return false;">https://developer.twitter.com/en/apps/create</a> <?php echo esc_html(edu_members_label('페이지에서 애플리케이션을 등록해주세요.')); ?>
 									</p>
 									<p>
-										<a href="https://blog.cosmosfarm.com/?p=732" onclick="window.open(this.href);return false;"><?php echo esc_html(edu_members_label('트위터 소셜 로그인 설정 방법')); ?></a>
 									</p>
 									<?php elseif($channel == 'instagram'):?>
 									<p>
@@ -496,7 +463,6 @@
 										<a href="https://www.instagram.com/developer/clients/register/" onclick="window.open(this.href);return false;">https://www.instagram.com/developer/clients/register/</a> <?php echo esc_html(edu_members_label('페이지에서 Client를 등록해주세요.')); ?>
 									</p>
 									<p>
-										<a href="http://blog.naver.com/chan2rrj/220960406624" onclick="window.open(this.href);return false;"><?php echo esc_html(edu_members_label('인스타그램 소셜 로그인 설정 방법')); ?></a>
 									</p>
 									<?php elseif($channel == 'line'):?>
 									<p>
@@ -515,7 +481,6 @@
 										<a href="https://business.line.me/services/login" onclick="window.open(this.href);return false;">https://business.line.me/services/login</a> <?php echo esc_html(edu_members_label('페이지에서 Channel을 등록해주세요.')); ?>
 									</p>
 									<p>
-										<a href="http://blog.naver.com/chan2rrj/220960346707" onclick="window.open(this.href);return false;"><?php echo esc_html(edu_members_label('라인 소셜 로그인 설정 방법')); ?></a>
 									</p>
 									<?php endif?>
 								</li>
@@ -523,19 +488,6 @@
 							</ul>
 						</div>
 						<p class="description"><?php echo esc_html(edu_members_label('소셜로그인 사용할 서비스를 체크하고 순서를 마우스로 드래그 하세요.')); ?></p>
-					</td>
-				</tr>
-				<tr valign="top">
-					<th scope="row"></th>
-					<td>
-						<ul class="cosmosfarm-members-news-list">
-							<?php
-							foreach(get_cosmosfarm_members_news_list() as $news_item):?>
-							<li>
-								<a href="<?php echo esc_url($news_item->url)?>" target="<?php echo esc_attr($news_item->target)?>" style="text-decoration:none"><?php echo esc_html($news_item->title)?></a>
-							</li>
-							<?php endforeach?>
-						</ul>
 					</td>
 				</tr>
 			</tbody>

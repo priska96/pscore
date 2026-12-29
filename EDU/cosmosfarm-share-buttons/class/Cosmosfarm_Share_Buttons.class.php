@@ -1,6 +1,6 @@
 <?php
 /**
- * 소셜 공유 버튼 By 코스모스팜
+ * PSCORE 소셜 공유 버튼
  * @link https://www.cosmosfarm.com/
  * @copyright Copyright 2020 Cosmosfarm. All rights reserved.
  */
@@ -26,20 +26,11 @@ final class Cosmosfarm_Share_Buttons {
 	}
 	
 	public function add_admin_menu(){
-		add_options_page('소셜 공유 버튼 By 코스모스팜', '소셜 공유 버튼', 'administrator', 'cosmosfarm-share-buttons', array($this, 'setting'));
+		add_options_page('PSCORE 소셜 공유 버튼', '소셜 공유 버튼', 'administrator', 'cosmosfarm-share-buttons', array($this, 'setting'));
 	}
 	
 	public function setting(){
 		wp_enqueue_media();
-		
-		$response = wp_remote_get('http://updates.wp-kboard.com/v1/AUTH_3529e134-c9d7-4172-8338-f64309faa5e5/kboard/news.json');
-		
-		if(!is_wp_error($response) && isset($response['body']) && $response['body']){
-			$news_list = json_decode($response['body']);
-		}
-		else{
-			$news_list = array();
-		}
 		
 		$option = new Cosmosfarm_Share_Buttons_Option();
 		include COSMOSFARM_SHARE_BUTTONS_DIR_PATH . '/admin/settings.php';

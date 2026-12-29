@@ -1,8 +1,8 @@
 <?php
 /*
-Plugin Name: Cosmosfarm Members
+Plugin Name: PSCORE Member Management
 Plugin URI: https://github.com/priska96/pscore/tree/master/EDU/cosmosfarm-members
-Description: PSCORE-maintained fork of Cosmosfarm Members 2.9. Original source: https://www.cosmosfarm.com/wpstore/product/cosmosfarm-members
+Description: Manage member accounts, login, access restrictions and subscription settings.
 Version: 3.0.0
 Author: Priska by PSCORE (orig. Cosmosfarm)
 Author URI: https://github.com/priska96
@@ -241,7 +241,7 @@ function cosmosfarm_members_admin_notices(){
 		$action = 'install-plugin';
 		$plugin = 'wp-members';
 		$install_url = wp_nonce_url(add_query_arg(array('action'=>$action, 'plugin'=>$plugin), admin_url('update.php')), $action.'_'.$plugin);
-		$message = sprintf('코스모스팜 회원관리 사용을 위해서는 먼저 <a href="%s">WP-Members</a> 플러그인을 설치하고 활성화해주세요.', $install_url);
+		$message = sprintf('PSCORE 회원관리 사용을 위해서는 먼저 <a href="%s">WP-Members</a> 플러그인을 설치하고 활성화해주세요.', $install_url);
 		
 		$class = 'notice notice-error';
 		printf('<div class="%1$s"><p>%2$s</p></div>', $class, $message);
@@ -542,28 +542,6 @@ function get_cosmosfarm_members_file_handler(){
 
 function get_cosmosfarm_members_locale(){
 	return apply_filters('cosmosfarm_members_locale', get_locale());
-}
-
-function get_cosmosfarm_members_news_list(){
-	
-	$news_list = get_transient('cosmosfarm_members_news_list');
-	
-	if($news_list){
-		return $news_list;
-	}
-	
-	$response = wp_remote_get('http://updates.wp-kboard.com/v1/AUTH_3529e134-c9d7-4172-8338-f64309faa5e5/kboard/news.json');
-	
-	if(!is_wp_error($response) && isset($response['body']) && $response['body']){
-		$news_list = json_decode($response['body']);
-	}
-	else{
-		$news_list = array();
-	}
-	
-	set_transient('cosmosfarm_members_news_list', $news_list, 60*60);
-	
-	return $news_list;
 }
 
 /**

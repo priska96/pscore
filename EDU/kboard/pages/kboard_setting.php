@@ -1,16 +1,12 @@
 <?php
 if(!defined('ABSPATH')) exit;
 if(!defined('KBOARD_COMMNETS_VERSION')){
-	die('<script>alert("KBoard 댓글 플러그인을 추가로 설치해주세요.\n코스모스팜 홈페이지(https://www.cosmosfarm.com/)에서 다운로드 가능합니다.");history.go(-1);</script>');
+	die('<script>alert("KBoard 댓글 플러그인을 추가로 설치해주세요.");history.go(-1);</script>');
 }
 ?>
 <div class="wrap">
 	<div class="kboard-header-logo"></div>
 	<h1 class="wp-heading-inline"><?php echo __('KBoard : 게시판 관리', 'kboard')?></h1>
-	<a href="https://www.cosmosfarm.com" class="page-title-action" onclick="window.open(this.href);return false;"><?php echo __('Home', 'kboard')?></a>
-	<a href="https://www.cosmosfarm.com/threads" class="page-title-action" onclick="window.open(this.href);return false;"><?php echo __('Community', 'kboard')?></a>
-	<a href="https://www.cosmosfarm.com/support" class="page-title-action" onclick="window.open(this.href);return false;"><?php echo __('Support', 'kboard')?></a>
-	<a href="https://blog.cosmosfarm.com" class="page-title-action" onclick="window.open(this.href);return false;"><?php echo __('Blog', 'kboard')?></a>
 	
 	<hr class="wp-header-end">
 	
@@ -43,7 +39,6 @@ if(!defined('KBOARD_COMMNETS_VERSION')){
 					<tr valign="top">
 						<th scope="row"></th>
 						<td>
-							<a href="https://blog.naver.com/PostView.nhn?blogId=chan2rrj&logNo=221273415599" onclick="window.open(this.href);return false;"><?php echo esc_html(edu_kboard_label('워드프레스 페이지에 게시판 삽입하기 방법')); ?></a>
 						</td>
 					</tr>
 					<?php if(!$board->id):?>
@@ -102,7 +97,6 @@ if(!defined('KBOARD_COMMNETS_VERSION')){
 							<textarea id="latest_shortcode" class="kboard-copy-text" style="width:600px;max-width:100%;" readonly>[kboard_latest id="<?php echo $board->id?>" url="<?php echo $meta->latest_target_page?esc_url(get_permalink($meta->latest_target_page)):'최신글이동페이지주소'?>" rpp="5"]</textarea>
 							<p class="description"><?php echo esc_html(edu_kboard_label('최신글 리스트를 생성합니다.')); ?> <span style="font-weight:bold">url</span> <?php echo esc_html(edu_kboard_label('부분에 게시판이 설치된 페이지의 전체 URL을 입력하고 이 숏코드를 메인페이지 또는 사이드바에 입력하세요.')); ?></p>
 							<p class="description"><?php echo esc_html(edu_kboard_label('여러 게시판의 최신글을 모아서 하나의 최신글에 보여주려면')); ?> <a href="<?php echo admin_url('admin.php?page=kboard_latestview')?>" onclick="window.open(this.href);return false;"><?php echo esc_html(edu_kboard_label('최신글 모아보기')); ?></a> <?php echo esc_html(edu_kboard_label('기능을 사용하세요.')); ?></p>
-							<p class="description"><a href="https://blog.cosmosfarm.com/?p=1145" onclick="window.open(this.href);return false;"><?php echo esc_html(edu_kboard_label('최신글 숏코드 사용 예제 알아보기')); ?></a></p>
 						</td>
 					</tr>
 					<?php endif?>
@@ -127,11 +121,7 @@ if(!defined('KBOARD_COMMNETS_VERSION')){
 								<option value="<?php echo $skin_item->name?>"<?php if($board->skin == $skin_item->name):?> selected<?php endif?>><?php echo $skin_item->name?></option>
 								<?php endforeach?>
 							</select>
-							<?php if(KBOARD_CONNECT_COSMOSFARM):?>
-							<a class="button button-small" href="<?php echo admin_url('admin.php?page=kboard_store&kbstore_category=kboard')?>" onclick="window.open(this.href);return false;"><?php echo esc_html(edu_kboard_label('스킨 더보기')); ?></a>
-							<?php endif?>
 							<p class="description"><?php echo esc_html(edu_kboard_label('게시판 스킨에 따라 모양과 기능이 변합니다.')); ?></p>
-							<p class="description"><a href="https://blog.naver.com/PostView.nhn?blogId=chan2rrj&logNo=220885880601" onclick="window.open(this.href);return false;"><?php echo esc_html(edu_kboard_label('contact-form 스킨 설정 방법 알아보기')); ?></a></p>
 						</td>
 					</tr>
 					<tr valign="top">
@@ -382,32 +372,12 @@ if(!defined('KBOARD_COMMNETS_VERSION')){
 							<p class="description"><?php echo esc_html(edu_kboard_label('일부 스킨에서는 적용되지 않습니다.')); ?></p>
 						</td>
 					</tr>
-					<tr valign="top">
-						<th scope="row"></th>
-						<td>
-							<ul class="cosmosfarm-news-list">
-								<?php
-								$upgrader = KBUpgrader::getInstance();
-								foreach($upgrader->getLatestNews() as $news_item):?>
-								<li>
-									<a href="<?php echo esc_url($news_item->url)?>" target="<?php echo esc_attr($news_item->target)?>" style="text-decoration:none"><?php echo esc_html($news_item->title)?></a>
-								</li>
-								<?php endforeach?>
-							</ul>
-						</td>
-					</tr>
 				</tbody>
 			</table>
 		</div>
 		<div class="tab-kboard-setting">
 			<table class="form-table">
 				<tbody>
-					<tr valign="top">
-						<th scope="row"></th>
-						<td>
-							<a href="https://blog.cosmosfarm.com/?p=1141" onclick="window.open(this.href);return false;"><?php echo esc_html(edu_kboard_label('워드프레스 사용자 역할과 권한 알아보기')); ?></a>
-						</td>
-					</tr>
 					<tr valign="top">
 						<th scope="row"><label for="permission_admin"><?php echo esc_html(edu_kboard_label('최고관리자그룹')); ?></label></th>
 						<td>
@@ -1622,7 +1592,6 @@ if(!defined('KBOARD_COMMNETS_VERSION')){
 					<tr valign="top">
 						<th scope="row"></th>
 						<td>
-							<?php echo esc_html(edu_kboard_label('궁금한 것은')); ?> <a href="https://www.cosmosfarm.com/threads" onclick="window.open(this.href);return false;"><?php echo esc_html(edu_kboard_label('KBoard 커뮤니티')); ?></a><?php echo esc_html(edu_kboard_label('에서 검색하고 질문해보세요.')); ?>
 						</td>
 					</tr>
 					<tr valign="top">
@@ -1637,7 +1606,6 @@ if(!defined('KBOARD_COMMNETS_VERSION')){
 							</div>
 							<p class="description"><?php echo esc_html(edu_kboard_label('게시글 본문에 글쓴이가 입력한 워드프레스 숏코드를 실행합니다.')); ?></p>
 							<p class="description"><a href="https://wordpress.org/documentation/article/audio-shortcode/" onclick="window.open(this.href);return false;">audio</a>, <a href="https://wordpress.org/documentation/article/video-shortcode/" onclick="window.open(this.href);return false;">video</a> <?php echo esc_html(edu_kboard_label('등의 숏코드를 사용할 수 있습니다.')); ?></p>
-							<p class="description"><?php echo esc_html(edu_kboard_label('관리자가 아닌 사용자가 워드프레스 내장 기능을 사용할 수 있어 보안에 주의해야 합니다.')); ?> <a href="https://blog.naver.com/PostView.nhn?blogId=chan2rrj&logNo=50179426321" onclick="window.open(this.href);return false;"><?php echo esc_html(edu_kboard_label('알아보기')); ?></a></p>
 						</td>
 					</tr>
 					<tr valign="top">
@@ -1686,7 +1654,6 @@ if(!defined('KBOARD_COMMNETS_VERSION')){
 							</select>
 							<p class="description"><?php echo esc_html(edu_kboard_label('문제가 없다면 활성화 하지 마세요.')); ?></p>
 							<p class="description"><?php echo esc_html(edu_kboard_label('특정 테마에서 content에 자동으로 P태그가 추가되어 레이아웃이 깨지는 현상이 발생됩니다.')); ?></p>
-							<p class="description"><?php echo esc_html(edu_kboard_label('활성화시 content에 P태그가 추가되기 전에 게시판을 출력시킵니다.')); ?> <a href="https://blog.naver.com/PostView.nhn?blogId=chan2rrj&logNo=50178536050" onclick="window.open(this.href);return false;"><?php echo esc_html(edu_kboard_label('알아보기')); ?></a></p>
 						</td>
 					</tr>
 					<tr valign="top">
@@ -1755,7 +1722,6 @@ if(!defined('KBOARD_COMMNETS_VERSION')){
 							<p class="description"><?php echo esc_html(edu_kboard_label('우커머스 상품 탭에 게시판을 표시합니다.')); ?></p>
 							<p class="description"><?php echo esc_html(edu_kboard_label('탭 표시 순서 값을 변경해서 표시 위치를 조절할 수 있습니다. (0~1000 숫자 입력)')); ?></p>
 							<p class="description"><?php echo esc_html(edu_kboard_label('일부 스킨에서는 적용되지 않습니다.')); ?></p>
-							<p class="description"><?php echo esc_html(edu_kboard_label('직접 코드를 작성해서 우커머스와 연결하시려면')); ?> <a href="https://blog.naver.com/PostView.nhn?blogId=chan2rrj&logNo=220986923814" onclick="window.open(this.href);return false;"><?php echo esc_html(edu_kboard_label('우커머스 상품에 KBoard 게시판 연결하기')); ?></a><?php echo esc_html(edu_kboard_label('를 참고해주세요.')); ?></p>
 						</td>
 						<tr valign="top">
 							<th scope="row"><label for="prevent_copy"><?php echo esc_html(edu_kboard_label('복사 방지 스크립트 실행')); ?></label></th>
@@ -1824,7 +1790,6 @@ if(!defined('KBOARD_COMMNETS_VERSION')){
 								<strong><?php echo esc_html(edu_kboard_label('입력하지 않으면 자동답변이 생성되지 않습니다.')); ?></strong><br>
 								<?php echo esc_html(edu_kboard_label('예:')); ?> <code>1</code><?php echo esc_html(edu_kboard_label('은 기본 관리자 계정일 수 있습니다. 별도 AI 전용 계정을 생성해 ID를 입력하는 것을 권장합니다.')); ?>
 							</p>
-							<p class="description"><a href="https://www.notion.so/cosmosfarm/Kboard-WordPress-ID-1f3c7b1cfe21803fa1f5cb1374dcfa8b" target="_blank"> <?php echo esc_html(edu_kboard_label('WordPress 사용자 ID 확인 방법')); ?></a></p>
 						</td>
 					</tr>
 					<tr valign="top">
@@ -2111,8 +2076,6 @@ if(!defined('KBOARD_COMMNETS_VERSION')){
 							<p class="description"><?php echo esc_html(edu_kboard_label('최신글이 등록되면 입력된 이메일로 알려드립니다.')); ?></p>
 							<p class="description"><?php echo esc_html(edu_kboard_label('여러명을 입력하실 경우 콤마(,)로 구분됩니다.')); ?></p>
 							<p class="description"><?php echo esc_html(edu_kboard_label('서버 환경에 따라서 이메일이 전송되지 못 할 수도 있습니다.')); ?></p>
-							<p class="description"><?php echo esc_html(edu_kboard_label('이메일 전송에 문제가 있다면')); ?> <a href="https://blog.cosmosfarm.com/?p=720" onclick="window.open(this.href);return false;"><?php echo esc_html(edu_kboard_label('워드프레스 이메일 전송 문제 해결 방법')); ?></a><?php echo esc_html(edu_kboard_label('을 참고해주세요.')); ?></p>
-							<p class="description"><a href="https://www.cosmosfarm.com/wpstore/product/cosmosfarm-telebot" onclick="window.open(this.href);return false;"><?php echo esc_html(edu_kboard_label('코스모스팜 텔레봇')); ?></a> <?php echo esc_html(edu_kboard_label('플러그인을 사용하시면 최신글 알림을')); ?> <span style="font-weight:bold"><?php echo esc_html(edu_kboard_label('텔레그램')); ?></span> <?php echo esc_html(edu_kboard_label('메신저로 받아보실 수 있습니다.')); ?></p>
 						</td>
 					</tr>
 					<tr valign="top">
@@ -2140,7 +2103,6 @@ if(!defined('KBOARD_COMMNETS_VERSION')){
 							<p class="description"><?php echo esc_html(edu_kboard_label('댓글 작성자의 이메일과 대댓글 작성자의 이메일에는 적용되지 않습니다.')); ?></p>
 							<p class="description"><?php echo esc_html(edu_kboard_label('로그인하지 않았거나 로그인 상태이지만 사용자 정보에 이메일이 없는 경우에는 이메일이 전송되지 못할 수도 있습니다.')); ?></p>
 							<p class="description"><?php echo esc_html(edu_kboard_label('서버 환경에 따라서 이메일이 전송되지 못 할 수도 있습니다.')); ?></p>
-							<p class="description"><?php echo esc_html(edu_kboard_label('이메일 전송에 문제가 있다면')); ?> <a href="https://blog.cosmosfarm.com/?p=720" onclick="window.open(this.href);return false;"><?php echo esc_html(edu_kboard_label('워드프레스 이메일 전송 문제 해결 방법')); ?></a><?php echo esc_html(edu_kboard_label('을 참고해주세요.')); ?></p>
 						</td>
 					</tr>
 					<tr valign="top">
@@ -2166,7 +2128,6 @@ if(!defined('KBOARD_COMMNETS_VERSION')){
 					<tr valign="top">
 						<th scope="row"></th>
 						<td>
-							<?php echo esc_html(edu_kboard_label('KBoard는 직접 확장 플러그인 개발이 가능하며 추가된 게시판 기능을 이곳에 표시 할 수 있습니다.')); ?> <a href="https://www.cosmosfarm.com/products/kboard/hooks" onclick="window.open(this.href);return false;"><?php echo esc_html(edu_kboard_label('더보기')); ?></a>
 						</td>
 					</tr>
 				</tbody>

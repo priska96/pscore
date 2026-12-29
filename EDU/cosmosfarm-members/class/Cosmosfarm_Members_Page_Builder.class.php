@@ -9,7 +9,7 @@ class Cosmosfarm_Members_Page_Builder {
 	static $raw_print_index = 0;
 	
 	public function __construct(){
-		register_nav_menu('cosmosfarm-members-header-menu', __('Cosmosfarm Members Header Menu', 'cosmosfarm-members'));
+		register_nav_menu('cosmosfarm-members-header-menu', __('PSCORE Member Management Header Menu', 'cosmosfarm-members'));
 		add_shortcode('cosmosfarm_members_login_form', array($this, 'shortcode_login_form'));
 		add_shortcode('cosmosfarm_members_header_menu', array($this, 'shortcode_header_menu'));
 		add_shortcode('cosmosfarm_members_notifications', array($this, 'shortcode_notifications'));

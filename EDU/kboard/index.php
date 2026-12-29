@@ -2,7 +2,7 @@
 /*
 Plugin Name: KBoard Boards
 Plugin URI: https://github.com/priska96/pscore/tree/master/EDU/kboard
-Description: PSCORE-maintained fork of Cosmosfarm KBoard 6.7. Original source: https://www.cosmosfarm.com/products/kboard
+Description: PSCORE-maintained fork of KBoard 6.7.
 Version: 7.0.0
 Author: Priska by PSCORE (orig. Cosmosfarm)
 Author URI: https://github.com/priska96
@@ -31,7 +31,7 @@ if(!defined('KBOARD_STORE_AUTH')){
 }
 
 if(!defined('KBOARD_CONNECT_COSMOSFARM')){
-	define('KBOARD_CONNECT_COSMOSFARM', true);
+	define('KBOARD_CONNECT_COSMOSFARM', false);
 }
 
 include_once 'class/KBContent.class.php';
@@ -52,10 +52,8 @@ include_once 'class/KBOrder.class.php';
 include_once 'class/KBOrderHistory.class.php';
 include_once 'class/KBOrderItem.class.php';
 include_once 'class/KBOrderSales.class.php';
-include_once 'class/KBStore.class.php';
 include_once 'class/KBTemplate.class.php';
 include_once 'class/KBUrl.class.php';
-include_once 'class/KBUpgrader.class.php';
 include_once 'class/KBRouter.class.php';
 include_once 'class/KBLatestview.class.php';
 include_once 'class/KBLatestviewList.class.php';
@@ -187,12 +185,6 @@ function kboard_admin_init(){
 	// 사용자 프로필 필드 추가
 	include_once KBOARD_DIR_PATH . '/class/KBUserProfileFields.class.php';
 	new KBUserProfileFields();
-	
-	// 스토어 연동 액세스 토큰 설정
-	if($page == 'kboard_store' && isset($_GET['access_token']) && $_GET['access_token']){
-		$_COOKIE['kboard_access_token'] = sanitize_text_field($_GET['access_token']);
-		setcookie('kboard_access_token', $_COOKIE['kboard_access_token'], 0, COOKIEPATH, COOKIE_DOMAIN, is_ssl(), true);
-	}
 }
 add_action('admin_init', 'kboard_admin_init');
 
@@ -237,15 +229,6 @@ function kboard_settings_link($links){
 add_filter('plugin_action_links_' . plugin_basename(__FILE__), 'kboard_settings_link');
 
 /**
- * 워드프레스 관리자 웰컴 패널에 KBoard 패널을 추가한다.
- */
-function kboard_welcome_panel(){
-	echo '<script>jQuery(document).ready(function(){jQuery("div.welcome-panel-content").eq(0).hide();});</script>';
-	include_once 'pages/welcome.php';
-}
-add_action('welcome_panel', 'kboard_welcome_panel');
-
-/**
  * 워드프레스 관리자 메뉴에 KBoard 추가
  */
 function kboard_settings_menu(){
@@ -263,16 +246,6 @@ function kboard_settings_menu(){
 	$category_update_label=str_starts_with(determine_locale(),'en')?'Change categories':__('카테고리 변경', 'kboard');
 	add_submenu_page('kboard_dashboard', __(KBOARD_PAGE_TITLE, 'kboard'), $category_update_label, 'manage_kboard', 'kboard_category_update', 'kboard_category_update');
 
-	if(KBOARD_CONNECT_COSMOSFARM){
-		add_submenu_page('kboard_dashboard', __(KBOARD_PAGE_TITLE, 'kboard'), __('업데이트', 'kboard'), 'manage_kboard', 'kboard_updates', 'kboard_updates');
-		
-		// 스토어 메뉴 등록
-		$_wp_last_object_menu++;
-		add_menu_page(__('스토어', 'kboard'), __('스토어', 'kboard'), 'manage_kboard', 'kboard_store', 'kboard_store', plugins_url('kboard/images/icon.png'), $_wp_last_object_menu);
-		add_submenu_page('kboard_store', __('스토어', 'kboard'), __('스토어', 'kboard'), 'manage_kboard', 'kboard_store');
-		add_submenu_page('kboard_store', __('Partners', 'kboard'), __('Partners', 'kboard'), 'manage_kboard', 'kboard_store_partners', 'kboard_store_partners');
-	}
-	
 	add_submenu_page('kboard_dashboard', __(KBOARD_PAGE_TITLE, 'kboard'), __('전체 게시글', 'kboard'), 'manage_kboard', 'kboard_content_list', 'kboard_content_list');
 	
 	// 댓글 플러그인 활성화면 댓글 리스트 페이지를 보여준다.
@@ -292,35 +265,6 @@ function kboard_settings_menu(){
 	}
 }
 add_action('admin_menu', 'kboard_settings_menu');
-
-/**
- * 스토어 상품 리스트 페이지
- */
-function kboard_store(){
-	KBStore::productsList();
-}
-
-/**
- * 파트너 페이지
- */
-function kboard_store_partners(){
-	$store_partners_list = get_transient('kboard_store_partners_list');
-	
-	if(!$store_partners_list){
-		$response = wp_remote_get('http://updates.wp-kboard.com/v1/AUTH_3529e134-c9d7-4172-8338-f64309faa5e5/kboard/partners.json');
-		
-		if(!is_wp_error($response) && isset($response['body']) && $response['body']){
-			$store_partners_list = json_decode($response['body']);
-		}
-		else{
-			$store_partners_list = array();
-		}
-		
-		set_transient('kboard_store_partners_list', $store_partners_list, 60*60);
-	}
-	
-	include_once 'pages/kboard_store_partners.php';
-}
 
 /**
  * 게시판 대시보드 페이지
@@ -445,263 +389,6 @@ function kboard_category_update(){
 	$list->initWithKeyword();
 	$board_list = $list->resource;
 	include_once 'pages/kboard_category_update.php';
-}
-
-/**
- * 플러그인 업데이트 페이지
- */
-function kboard_updates(){
-	$action = isset($_GET['action'])?kboard_htmlclear($_GET['action']):'';
-	$download_url = isset($_GET['download_url'])?kboard_htmlclear($_GET['download_url']):'';
-	$download_version = isset($_GET['download_version'])?kboard_htmlclear($_GET['download_version']):'';
-	$form_url = add_query_arg(array(
-		'page'             => 'kboard_updates',
-		'action'           => $action,
-		'download_url'     => $download_url,
-		'download_version' => $download_version
-	), admin_url('admin.php'));
-	$form_url = wp_nonce_url($form_url, 'kboard_updates');
-	
-	$upgrader = KBUpgrader::getInstance();
-	
-	if($action == 'kboard'){
-		if(!$upgrader->credentials($form_url, WP_CONTENT_DIR . KBUpgrader::$TYPE_PLUGINS)) exit;
-		
-		echo "<h1>KBoard 게시판 플러그인 설치</h1>";
-		@ob_flush();
-		@flush();
-		
-		echo "<p>다운로드 중입니다. 기다려주세요.</p>";
-		@ob_flush();
-		@flush();
-		
-		$download_file = $upgrader->getKBoard();
-		echo "<p>다운로드를 완료했습니다.</p>";
-		@ob_flush();
-		@flush();
-		
-		$install_result = $upgrader->install($download_file, KBUpgrader::$TYPE_PLUGINS);
-		echo "<p>설치를 완료했습니다.</p>";
-		@ob_flush();
-		@flush();
-		
-		echo "<p>KBoard 게시판 플러그인 설치가 완료 되었습니다.</p>";
-		@ob_flush();
-		@flush();
-		
-		echo "<p><a href=\"" . admin_url('admin.php?page=kboard_updates') . "\" class=\"button\">업데이트 메뉴로 이동</a></p>";
-		@ob_flush();
-		@flush();
-	}
-	else if($action == 'kboard-noskins'){
-		if(!$upgrader->credentials($form_url, WP_CONTENT_DIR . KBUpgrader::$TYPE_PLUGINS)) exit;
-		
-		echo "<h1>KBoard 게시판 플러그인 설치</h1>";
-		@ob_flush();
-		@flush();
-		
-		echo "<p>다운로드 중입니다. 기다려주세요.</p>";
-		@ob_flush();
-		@flush();
-		
-		$download_file = $upgrader->getKBoardNoSkins();
-		echo "<p>다운로드를 완료했습니다.</p>";
-		@ob_flush();
-		@flush();
-		
-		$install_result = $upgrader->install($download_file, KBUpgrader::$TYPE_PLUGINS);
-		echo "<p>설치를 완료했습니다.</p>";
-		@ob_flush();
-		@flush();
-		
-		echo "<p>KBoard 게시판 플러그인 설치가 완료 되었습니다.</p>";
-		@ob_flush();
-		@flush();
-		
-		echo "<p><a href=\"" . admin_url('admin.php?page=kboard_updates') . "\" class=\"button\">업데이트 메뉴로 이동</a></p>";
-		@ob_flush();
-		@flush();
-	}
-	else if($action == 'comments'){
-		if(!$upgrader->credentials($form_url, WP_CONTENT_DIR . KBUpgrader::$TYPE_PLUGINS)) exit;
-		
-		echo "<h1>KBoard 댓글 플러그인 설치</h1>";
-		@ob_flush();
-		@flush();
-		
-		echo "<p>다운로드 중입니다. 기다려주세요.</p>";
-		@ob_flush();
-		@flush();
-		
-		$download_file = $upgrader->getComments();
-		echo "<p>다운로드를 완료했습니다.</p>";
-		@ob_flush();
-		@flush();
-		
-		$install_result = $upgrader->install($download_file, KBUpgrader::$TYPE_PLUGINS);
-		echo "<p>설치를 완료했습니다.</p>";
-		@ob_flush();
-		@flush();
-		
-		echo "<p>KBoard 댓글 플러그인 설치가 완료 되었습니다.</p>";
-		@ob_flush();
-		@flush();
-		
-		echo "<p><a href=\"" . admin_url('admin.php?page=kboard_updates') . "\" class=\"button\">업데이트 메뉴로 이동</a></p>";
-		@ob_flush();
-		@flush();
-	}
-	else if($action == 'comments-noskins'){
-		if(!$upgrader->credentials($form_url, WP_CONTENT_DIR . KBUpgrader::$TYPE_PLUGINS)) exit;
-		
-		echo "<h1>KBoard 댓글 플러그인 설치</h1>";
-		@ob_flush();
-		@flush();
-		
-		echo "<p>다운로드 중입니다. 기다려주세요.</p>";
-		@ob_flush();
-		@flush();
-		
-		$download_file = $upgrader->getCommentsNoSkins();
-		echo "<p>다운로드를 완료했습니다.</p>";
-		@ob_flush();
-		@flush();
-		
-		$install_result = $upgrader->install($download_file, KBUpgrader::$TYPE_PLUGINS);
-		echo "<p>설치를 완료했습니다.</p>";
-		@ob_flush();
-		@flush();
-		
-		echo "<p>KBoard 댓글 플러그인 설치가 완료 되었습니다.</p>";
-		@ob_flush();
-		@flush();
-		
-		echo "<p><a href=\"" . admin_url('admin.php?page=kboard_updates') . "\" class=\"button\">업데이트 메뉴로 이동</a></p>";
-		@ob_flush();
-		@flush();
-	}
-	else if($action == 'plugin'){
-		if(!$upgrader->credentials($form_url, WP_CONTENT_DIR . KBUpgrader::$TYPE_PLUGINS)) exit;
-		
-		echo "<h1>플러그인 설치</h1>";
-		@ob_flush();
-		@flush();
-		
-		echo "<p>다운로드 중입니다. 기다려주세요.</p>";
-		@ob_flush();
-		@flush();
-		
-		$download_file = $upgrader->download($download_url, $download_version, KBStore::getAccessToken());
-		echo "<p>다운로드를 완료했습니다.</p>";
-		@ob_flush();
-		@flush();
-		
-		$install_result = $upgrader->install($download_file, KBUpgrader::$TYPE_PLUGINS);
-		echo "<p>설치를 완료했습니다.</p>";
-		@ob_flush();
-		@flush();
-		
-		echo "<p>플러그인 설치가 완료 되었습니다. 플러그인을 활성화해주세요.</p>";
-		@ob_flush();
-		@flush();
-		
-		echo "<p><a href=\"" . admin_url('plugins.php') . "\" class=\"button\">플러그인 메뉴로 이동</a></p>";
-		@ob_flush();
-		@flush();
-	}
-	else if($action == 'theme'){
-		if(!$upgrader->credentials($form_url, WP_CONTENT_DIR . KBUpgrader::$TYPE_THEMES)) exit;
-		
-		echo "<h1>테마 설치</h1>";
-		@ob_flush();
-		@flush();
-		
-		echo "<p>다운로드 중입니다. 기다려주세요.</p>";
-		@ob_flush();
-		@flush();
-		
-		$download_file = $upgrader->download($download_url, $download_version, KBStore::getAccessToken());
-		echo "<p>다운로드를 완료했습니다.</p>";
-		@ob_flush();
-		@flush();
-		
-		$install_result = $upgrader->install($download_file, KBUpgrader::$TYPE_THEMES);
-		echo "<p>설치를 완료했습니다.</p>";
-		@ob_flush();
-		@flush();
-		
-		echo "<p>테마 설치가 완료 되었습니다. 테마를 선택해주세요.</p>";
-		@ob_flush();
-		@flush();
-		
-		echo "<p><a href=\"" . admin_url('themes.php') . "\" class=\"button\">테마 메뉴로 이동</a></p>";
-		@ob_flush();
-		@flush();
-	}
-	else if($action == 'kboard-skin'){
-		if(!$upgrader->credentials($form_url, WP_CONTENT_DIR . KBUpgrader::$TYPE_KBOARD_SKIN)) exit;
-		
-		echo "<h1>KBoard 게시판 스킨 설치</h1>";
-		@ob_flush();
-		@flush();
-		
-		echo "<p>다운로드 중입니다. 기다려주세요.</p>";
-		@ob_flush();
-		@flush();
-		
-		$download_file = $upgrader->download($download_url, $download_version, KBStore::getAccessToken());
-		echo "<p>다운로드를 완료했습니다.</p>";
-		@ob_flush();
-		@flush();
-		
-		$install_result = $upgrader->install($download_file, KBUpgrader::$TYPE_KBOARD_SKIN);
-		echo "<p>설치를 완료했습니다.</p>";
-		@ob_flush();
-		@flush();
-		
-		echo "<p>게시판 스킨 설치가 완료 되었습니다. <code>KBoard -&gt; 게시판 목록 -&gt; 게시판 선택 -&gt; 게시판 관리</code> 페이지에서 스킨을 선택해주세요.</p>";
-		@ob_flush();
-		@flush();
-		
-		echo "<p><a href=\"" . admin_url('admin.php?page=kboard_store') . "\" class=\"button\">스토어 메뉴로 이동</a></p>";
-		@ob_flush();
-		@flush();
-	}
-	else if($action == 'comments-skin'){
-		if(!$upgrader->credentials($form_url, WP_CONTENT_DIR . KBUpgrader::$TYPE_COMMENTS_SKIN)) exit;
-		
-		echo "<h1>KBoard 댓글 스킨 설치</h1>";
-		@ob_flush();
-		@flush();
-		
-		echo "<p>다운로드 중입니다. 기다려주세요.</p>";
-		@ob_flush();
-		@flush();
-		
-		$download_file = $upgrader->download($download_url, $download_version, KBStore::getAccessToken());
-		echo "<p>다운로드를 완료했습니다.</p>";
-		@ob_flush();
-		@flush();
-		
-		$install_result = $upgrader->install($download_file, KBUpgrader::$TYPE_COMMENTS_SKIN);
-		echo "<p>설치를 완료했습니다.</p>";
-		@ob_flush();
-		@flush();
-		
-		echo "<p>댓글 스킨 설치가 완료 되었습니다. <code>KBoard -&gt; 게시판 목록 -&gt; 게시판 선택 -&gt; 게시판 관리</code> 페이지에서 스킨을 선택해주세요.</p>";
-		@ob_flush();
-		@flush();
-		
-		echo "<p><a href=\"" . admin_url('admin.php?page=kboard_store') . "\" class=\"button\">스토어 메뉴로 이동</a></p>";
-		@ob_flush();
-		@flush();
-	}
-	
-	if(!$action){
-		$upgrader->flush();
-		$version = $upgrader->getLatestVersion();
-		include_once 'pages/kboard_updates.php';
-	}
 }
 
 /**
@@ -1275,22 +962,13 @@ add_action('wp_ajax_nopriv_kboard_media_ajax_upload', 'kboard_media_ajax_upload'
  * 관리자 알림 출력
  */
 function kboard_admin_notices(){
-	if(KBOARD_CONNECT_COSMOSFARM && current_user_can('manage_kboard')){
+	if(current_user_can('manage_kboard')){
 		
 		// 관리자 알림 시작
 		include_once KBOARD_DIR_PATH . '/class/KBAdminNotices.class.php';
 		
 		if(!is_writable(WP_CONTENT_DIR . '/uploads')){
 			echo KBAdminNotices::get_upload_folder_not_writable_message();
-		}
-		
-		if(!get_option('kboard_updates_notify_disabled')){
-			$upgrader = KBUpgrader::getInstance();
-			$vsersion = $upgrader->getLatestVersion()->kboard;
-			
-			if(version_compare(KBOARD_VERSION, $vsersion, '<')){
-				echo KBAdminNotices::get_kboard_update_notice_message_message($vsersion);
-			}
 		}
 		
 		$svg_scan_pending = get_option('kboard_svg_batch_scan_pending');
@@ -1578,7 +1256,6 @@ function kboard_admin_style($hook_suffix){
 		wp_enqueue_script('jquery-ui-datepicker');
 		wp_enqueue_script('jquery-timepicker', KBOARD_URL_PATH . '/template/js/jquery.timepicker.js', array(), KBOARD_VERSION);
 	}
-	wp_enqueue_script('kboard-cosmosfarm-apis', KBOARD_URL_PATH . '/pages/cosmosfarm-apis.js', array(), KBOARD_VERSION);
 	wp_enqueue_style('kboard-admin', KBOARD_URL_PATH . '/pages/kboard-admin.css', array(), KBOARD_VERSION);
 	
 	wp_register_script('jquery-timepicker', KBOARD_URL_PATH . '/template/js/jquery.timepicker.js', array(), KBOARD_VERSION);

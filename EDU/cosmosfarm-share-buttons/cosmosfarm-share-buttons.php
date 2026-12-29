@@ -2,7 +2,7 @@
 /*
 Plugin Name: PSCORE Social Share Buttons
 Plugin URI: https://github.com/priska96/pscore/tree/master/EDU/cosmosfarm-share-buttons
-Description: PSCORE-maintained fork of Cosmosfarm Social Share Buttons 1.9. Original source: https://www.cosmosfarm.com/
+Description: PSCORE-maintained fork of Social Share Buttons 1.9.
 Version: 2.0.0
 Author: Priska by PSCORE (orig. Cosmosfarm)
 Author URI: https://github.com/priska96

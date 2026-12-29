@@ -2,13 +2,9 @@
 <div class="wrap">
 	<div style="float:left;margin:7px 8px 0 0;width:36px;height:34px;background:url(<?php echo COSMOSFARM_SHARE_BUTTONS_URL . '/images/icon-big.png'?>) left top no-repeat;"></div>
 	<h1>
-		소셜 공유 버튼 By 코스모스팜
-		<a href="https://www.cosmosfarm.com/" class="page-title-action" onclick="window.open(this.href);return false;">홈페이지</a>
-		<a href="https://www.cosmosfarm.com/threads" class="page-title-action" onclick="window.open(this.href);return false;">커뮤니티</a>
-		<a href="https://www.cosmosfarm.com/support" class="page-title-action" onclick="window.open(this.href);return false;">고객지원</a>
-		<a href="https://blog.cosmosfarm.com/" class="page-title-action" onclick="window.open(this.href);return false;">블로그</a>
+		PSCORE 소셜 공유 버튼
 	</h1>
-	<p>소셜 공유 버튼 By 코스모스팜은 국내외 SNS 공유하기 버튼을 제공합니다.</p>
+	<p>PSCORE 소셜 공유 버튼은 국내외 SNS 공유하기 버튼을 제공합니다.</p>
 	
 	<hr>
 	
@@ -97,19 +93,6 @@
 						<p class="description">우커머스 상품 상세페이지에 SNS 공유하기 버튼을 표시합니다.</p>
 					</td>
 				</tr>
-				<tr valign="top">
-					<th scope="row"></th>
-					<td>
-						<ul>
-							<?php
-							foreach($news_list as $news_item):?>
-							<li>
-								<a href="<?php echo esc_url($news_item->url)?>" target="<?php echo esc_attr($news_item->target)?>" style="text-decoration:none"><?php echo esc_html($news_item->title)?></a>
-							</li>
-							<?php endforeach?>
-						</ul>
-					</td>
-				</tr>
 			</tbody>
 		</table>
 		
@@ -173,19 +156,6 @@
 						<p class="description">숏코드의 <strong>url</strong>값과 <strong>title</strong>값을 변경해서 페이지 또는 포스트에 붙혀넣기 하세요.<br><strong>align</strong>값은 left, center, right 중 하나를 입력하거나 제거해주세요.</p>
 					</td>
 				</tr>
-				<tr valign="top">
-					<th scope="row"></th>
-					<td>
-						<ul>
-							<?php
-							foreach($news_list as $news_item):?>
-							<li>
-								<a href="<?php echo esc_url($news_item->url)?>" target="<?php echo esc_attr($news_item->target)?>" style="text-decoration:none"><?php echo esc_html($news_item->title)?></a>
-							</li>
-							<?php endforeach?>
-						</ul>
-					</td>
-				</tr>
 			</tbody>
 		</table>
 		
@@ -232,19 +202,6 @@
 						</select>
 						<a href="https://developers.naver.com/docs/openmain/#2-2-3-%EB%B2%84%ED%8A%BC-%EB%94%94%EC%9E%90%EC%9D%B8-datatype" onclick="window.open(this.href);return false;">버튼 디자인 자세히 보기</a> 
 						<p class="description">버튼 디자인을 지정하면 원하는 버튼을 웹사이트에 적용할 수 있습니다.</p>
-					</td>
-				</tr>
-				<tr valign="top">
-					<th scope="row"></th>
-					<td>
-						<ul>
-							<?php
-							foreach($news_list as $news_item):?>
-							<li>
-								<a href="<?php echo esc_url($news_item->url)?>" target="<?php echo esc_attr($news_item->target)?>" style="text-decoration:none"><?php echo esc_html($news_item->title)?></a>
-							</li>
-							<?php endforeach?>
-						</ul>
 					</td>
 				</tr>
 			</tbody>

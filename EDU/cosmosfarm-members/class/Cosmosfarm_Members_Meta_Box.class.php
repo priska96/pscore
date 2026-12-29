@@ -61,7 +61,7 @@ class Cosmosfarm_Members_Meta_Box {
 		<p class="post-attributes-label-wrapper">
 			<label class="post-attributes-label"><?php echo esc_html(edu_members_label('추가 설정')); ?></label>
 		</p>
-		<a href="<?php echo admin_url('admin.php?page=cosmosfarm_members_setting')?>"><?php echo esc_html(edu_members_label('코스모스팜 회원관리 설정으로 이동')); ?></a>
+		<a href="<?php echo admin_url('admin.php?page=cosmosfarm_members_setting')?>"><?php echo esc_html(edu_members_label('PSCORE 회원관리 설정으로 이동')); ?></a>
 	<?php }
 	
 	public function render_subscription_item_user_info($post, $box){
@@ -228,7 +228,7 @@ class Cosmosfarm_Members_Meta_Box {
 			</ul>
 			
 			<label><?php echo esc_html(edu_members_label('추가 설정')); ?></label>
-			<a href="<?php echo admin_url('admin.php?page=cosmosfarm_members_setting')?>"><?php echo esc_html(edu_members_label('코스모스팜 회원관리 설정으로 이동')); ?></a>
+			<a href="<?php echo admin_url('admin.php?page=cosmosfarm_members_setting')?>"><?php echo esc_html(edu_members_label('PSCORE 회원관리 설정으로 이동')); ?></a>
 		</div>
 	<?php }
 	
@@ -258,7 +258,7 @@ class Cosmosfarm_Members_Meta_Box {
 				<div class="description">
 					<label><?php echo esc_html(edu_members_label('추가 설정')); ?></label>
 					<br>
-					<a href="<?php echo admin_url('admin.php?page=cosmosfarm_members_setting')?>"><?php echo esc_html(edu_members_label('코스모스팜 회원관리 설정으로 이동')); ?></a>
+					<a href="<?php echo admin_url('admin.php?page=cosmosfarm_members_setting')?>"><?php echo esc_html(edu_members_label('PSCORE 회원관리 설정으로 이동')); ?></a>
 				</div>
 			</td>
 		</tr>

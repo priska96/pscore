@@ -163,9 +163,9 @@ class KBSeo {
 	 * head에 SEO 정보를 추가한다.
 	 */
 	public function head(){
-		echo "\n<!-- WordPress KBoard plugin " . KBOARD_VERSION . " - https://www.cosmosfarm.com/products/kboard -->\n";
+		echo "\n<!-- WordPress KBoard plugin " . KBOARD_VERSION . " -->\n";
 		do_action('kboard_head');
-		echo "<!-- WordPress KBoard plugin " . KBOARD_VERSION . " - https://www.cosmosfarm.com/products/kboard -->\n\n";
+		echo "<!-- WordPress KBoard plugin " . KBOARD_VERSION . " -->\n\n";
 	}
 	
 	/**

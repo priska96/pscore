@@ -1,12 +1,7 @@
 <?php if(!defined('ABSPATH')) exit;?>
 <div class="wrap">
 	<div style="float:left;margin:7px 8px 0 0;width:36px;height:34px;background:url(<?php echo COSMOSFARM_MEMBERS_URL . '/images/icon-big.png'?>) left top no-repeat;"></div>
-	<h1 class="wp-heading-inline"><?php echo esc_html(edu_members_label('코스모스팜 회원관리')); ?></h1>
-	<a href="https://www.cosmosfarm.com/" class="page-title-action" onclick="window.open(this.href);return false;"><?php echo esc_html(edu_members_label('홈페이지')); ?></a>
-	<a href="https://www.cosmosfarm.com/threads" class="page-title-action" onclick="window.open(this.href);return false;"><?php echo esc_html(edu_members_label('커뮤니티')); ?></a>
-	<a href="https://www.cosmosfarm.com/support" class="page-title-action" onclick="window.open(this.href);return false;"><?php echo esc_html(edu_members_label('고객지원')); ?></a>
-	<a href="https://blog.cosmosfarm.com/" class="page-title-action" onclick="window.open(this.href);return false;"><?php echo esc_html(edu_members_label('블로그')); ?></a>
-	<p><?php echo esc_html(edu_members_label('코스모스팜 회원관리는 한국형 회원가입 레이아웃과 기능을 제공합니다.')); ?></p>
+	<h1 class="wp-heading-inline"><?php echo esc_html(edu_members_label('PSCORE 회원관리')); ?></h1>
 	
 	<hr class="wp-header-end">
 	
@@ -24,7 +19,6 @@
 							<option value="iamport"<?php if($option->builtin_pg == 'iamport'):?> selected<?php endif?>><?php echo esc_html(edu_members_label('아임포트')); ?></option>
 						</select>
 						<p class="description"><?php echo esc_html(edu_members_label('정기결제 기능을 사용하기 위해서는 빌링결제를 선택해주세요.')); ?></p>
-						<p class="description"><a href="https://blog.cosmosfarm.com/?p=170" onclick="window.open(this.href);return false;"><?php echo esc_html(edu_members_label('PG 가입시 일반결제와 빌링결제 차이 알아보기')); ?></a></p>
 					</td>
 				</tr>
 				<?php
@@ -60,7 +54,7 @@
 					<th scope="row"><label for="cosmosfarm_members_policy_privacy"><?php echo esc_html(edu_members_label('아임포트')); ?></label></th>
 					<td>
 						<p class="description"><?php echo esc_html(edu_members_label('아임포트는 국내외 주요 PG사와의 연동을 지원합니다.')); ?><br>
-<?php echo esc_html(edu_members_label('코스모스팜은 아임포트 서비스와 연동해 쉽고 편리하게 정기결제 기능을 제공합니다.')); ?><br>
+<?php echo esc_html(edu_members_label('PSCORE는 아임포트 서비스와 연동해 쉽고 편리하게 정기결제 기능을 제공합니다.')); ?><br>
 <?php echo esc_html(edu_members_label('실제 정기결제 기능을 사용하기 위해서 아임포트와 PG사 가입이 필요합니다.')); ?><br>
 <?php echo esc_html(edu_members_label('PG사 가입은 아임포트에 문의해주세요.')); ?> <a href="https://www.iamport.kr/" onclick="window.open(this.href);return false;">https://www.iamport.kr/</a><br>
 <?php echo esc_html(edu_members_label('아임포트에 로그인 후')); ?> <a href="https://admin.iamport.kr/settings" onclick="window.open(this.href);return false;"><?php echo esc_html(edu_members_label('시스템설정')); ?></a><?php echo esc_html(edu_members_label('에 있는 정보를 입력해주세요.')); ?></p>
@@ -98,7 +92,6 @@
 							<option value="general"<?php if($option->subscription_pg_type == 'general'):?> selected<?php endif?>><?php echo esc_html(edu_members_label('일반결제 (실험적인 기능)')); ?></option>
 						</select>
 						<p class="description"><?php echo esc_html(edu_members_label('정기결제 기능을 사용하기 위해서는 빌링결제를 선택해주세요.')); ?></p>
-						<p class="description"><a href="https://blog.cosmosfarm.com/?p=170" onclick="window.open(this.href);return false;"><?php echo esc_html(edu_members_label('PG 가입시 일반결제와 빌링결제 차이 알아보기')); ?></a></p>
 					</td>
 				</tr>
 				<tr valign="top">
@@ -144,7 +137,6 @@
 					<th scope="row"></th>
 					<td>
 						<p class="description"><?php echo esc_html(edu_members_label('※ 반드시 서버에 SSL인증서가 설치되어 있고 항상 https로 접속되어야 합니다. 홈페이지를 https로 접속할 수 없다면 정기결제 기능을 사용해선 안됩니다.')); ?></p>
-						<p class="description">※ <a href="https://blog.cosmosfarm.com/?p=906" onclick="window.open(this.href);return false;"><?php echo esc_html(edu_members_label('웹호스팅 무료 SSL 인증서 설치하기 방법')); ?></a><?php echo esc_html(edu_members_label('을 참고해서 웹호스팅에 SSL 인증서를 설치해주세요.')); ?></p>
 					</td>
 				</tr>
 			</tbody>
@@ -247,20 +239,6 @@
 					<th scope="row"></th>
 					<td>
 						<p class="description"><?php echo esc_html(edu_members_label('※ 반드시 서버에 SSL인증서가 설치되어 있고 항상 https로 접속되어야 합니다. 홈페이지를 https로 접속할 수 없다면 정기결제 기능을 사용해선 안됩니다.')); ?></p>
-						<p class="description">※ <a href="https://blog.cosmosfarm.com/?p=906" onclick="window.open(this.href);return false;"><?php echo esc_html(edu_members_label('웹호스팅 무료 SSL 인증서 설치하기 방법')); ?></a><?php echo esc_html(edu_members_label('을 참고해서 웹호스팅에 SSL 인증서를 설치해주세요.')); ?></p>
-					</td>
-				</tr>
-				<tr valign="top">
-					<th scope="row"></th>
-					<td>
-						<ul class="cosmosfarm-members-news-list">
-							<?php
-							foreach(get_cosmosfarm_members_news_list() as $news_item):?>
-							<li>
-								<a href="<?php echo esc_url($news_item->url)?>" target="<?php echo esc_attr($news_item->target)?>" style="text-decoration:none"><?php echo esc_html($news_item->title)?></a>
-							</li>
-							<?php endforeach?>
-						</ul>
 					</td>
 				</tr>
 			</tbody>

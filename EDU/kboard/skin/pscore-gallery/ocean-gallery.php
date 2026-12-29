@@ -2,7 +2,7 @@
 /*
 Plugin Name: KBoard PSCORE Gallery Skin
 Plugin URI: https://github.com/priska96/pscore/tree/master/EDU/kboard/skin/pscore-gallery
-Description: PSCORE gallery skin based on Cosmosfarm Ocean Gallery 2.1. Original source: https://www.cosmosfarm.com/wpstore/product/kboard-ocean-gallery-skin
+Description: PSCORE gallery skin based on Ocean Gallery 2.1.
 Version: 3.0.0
 Author: Priska by PSCORE (orig. Cosmosfarm)
 Author URI: https://github.com/priska96

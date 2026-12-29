@@ -1,12 +1,7 @@
 <?php if(!defined('ABSPATH')) exit;?>
 <div class="wrap">
 	<div style="float:left;margin:7px 8px 0 0;width:36px;height:34px;background:url(<?php echo COSMOSFARM_MEMBERS_URL . '/images/icon-big.png'?>) left top no-repeat;"></div>
-	<h1 class="wp-heading-inline"><?php echo esc_html(edu_members_label('코스모스팜 회원관리')); ?></h1>
-	<a href="https://www.cosmosfarm.com/" class="page-title-action" onclick="window.open(this.href);return false;"><?php echo esc_html(edu_members_label('홈페이지')); ?></a>
-	<a href="https://www.cosmosfarm.com/threads" class="page-title-action" onclick="window.open(this.href);return false;"><?php echo esc_html(edu_members_label('커뮤니티')); ?></a>
-	<a href="https://www.cosmosfarm.com/support" class="page-title-action" onclick="window.open(this.href);return false;"><?php echo esc_html(edu_members_label('고객지원')); ?></a>
-	<a href="https://blog.cosmosfarm.com/" class="page-title-action" onclick="window.open(this.href);return false;"><?php echo esc_html(edu_members_label('블로그')); ?></a>
-	<p><?php echo esc_html(edu_members_label('코스모스팜 회원관리는 한국형 회원가입 레이아웃과 기능을 제공합니다.')); ?></p>
+	<h1 class="wp-heading-inline"><?php echo esc_html(edu_members_label('PSCORE 회원관리')); ?></h1>
 	
 	<hr class="wp-header-end">
 	
@@ -240,7 +235,6 @@
 				<tr valign="top">
 					<th scope="row"><label for=""><?php echo esc_html(edu_members_label('KBoard(케이보드) 연동')); ?></label></th>
 					<td>
-						<p class="description"><a href="https://blog.naver.com/PostView.nhn?blogId=chan2rrj&logNo=221184216595" onclick="window.open(this.href);return false;"><?php echo esc_html(edu_members_label('워드프레스 쪽지 보내기 게시판과 연동 방법')); ?></a></p>
 					</td>
 				</tr>
 			</tbody>
@@ -294,19 +288,6 @@
 						<?php else:?>
 						<code><?php echo esc_html(edu_members_label('페이지를 선택해주세요.')); ?></code>
 						<?php endif?>
-					</td>
-				</tr>
-				<tr valign="top">
-					<th scope="row"></th>
-					<td>
-						<ul class="cosmosfarm-members-news-list">
-							<?php
-							foreach(get_cosmosfarm_members_news_list() as $news_item):?>
-							<li>
-								<a href="<?php echo esc_url($news_item->url)?>" target="<?php echo esc_attr($news_item->target)?>" style="text-decoration:none"><?php echo esc_html($news_item->title)?></a>
-							</li>
-							<?php endforeach?>
-						</ul>
 					</td>
 				</tr>
 			</tbody>

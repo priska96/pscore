@@ -1,12 +1,7 @@
 <?php if(!defined('ABSPATH')) exit;?>
 <div class="wrap">
 	<div style="float:left;margin:7px 8px 0 0;width:36px;height:34px;background:url(<?php echo COSMOSFARM_MEMBERS_URL . '/images/icon-big.png'?>) left top no-repeat;"></div>
-	<h1 class="wp-heading-inline"><?php echo esc_html(edu_members_label('코스모스팜 회원관리')); ?></h1>
-	<a href="https://www.cosmosfarm.com/" class="page-title-action" onclick="window.open(this.href);return false;"><?php echo esc_html(edu_members_label('홈페이지')); ?></a>
-	<a href="https://www.cosmosfarm.com/threads" class="page-title-action" onclick="window.open(this.href);return false;"><?php echo esc_html(edu_members_label('커뮤니티')); ?></a>
-	<a href="https://www.cosmosfarm.com/support" class="page-title-action" onclick="window.open(this.href);return false;"><?php echo esc_html(edu_members_label('고객지원')); ?></a>
-	<a href="https://blog.cosmosfarm.com/" class="page-title-action" onclick="window.open(this.href);return false;"><?php echo esc_html(edu_members_label('블로그')); ?></a>
-	<p><?php echo esc_html(edu_members_label('코스모스팜 회원관리는 한국형 회원가입 레이아웃과 기능을 제공합니다.')); ?></p>
+	<h1 class="wp-heading-inline"><?php echo esc_html(edu_members_label('PSCORE 회원관리')); ?></h1>
 	
 	<hr class="wp-header-end">
 	
@@ -40,12 +35,6 @@
 					</td>
 				</tr>
 				<?php if($option->sms_service == 'cafe24'):?>
-				<tr valign="top">
-					<th scope="row"></th>
-					<td>
-						<a href="https://blog.naver.com/PostView.nhn?blogId=chan2rrj&logNo=221105544348" onclick="window.open(this.href);return false;"><?php echo esc_html(edu_members_label('카페24 SMS 서비스 세팅하는 방법')); ?></a>
-					</td>
-				</tr>
 				<tr valign="top">
 					<th scope="row"><label for="cosmosfarm_members_sms_caller1"><?php echo esc_html(edu_members_label('발신번호')); ?></label></th>
 					<td>
@@ -92,12 +81,6 @@
 				</tr>
 				<?php elseif($option->sms_service == 'toast_cloud'):?>
 				<tr valign="top">
-					<th scope="row"></th>
-					<td>
-						<a href="https://blog.naver.com/PostView.nhn?blogId=chan2rrj&logNo=221205995135" onclick="window.open(this.href);return false;"><?php echo esc_html(edu_members_label('토스트 클라우드 SMS 서비스 세팅하는 방법')); ?></a>
-					</td>
-				</tr>
-				<tr valign="top">
 					<th scope="row"><label for="cosmosfarm_members_sms_caller1"><?php echo esc_html(edu_members_label('발신번호')); ?></label></th>
 					<td>
 						<input type="text" id="cosmosfarm_members_sms_caller1" name="cosmosfarm_members_sms_caller1" value="<?php echo $option->sms_caller1?>" style="width:60px">
@@ -121,19 +104,6 @@
 					</td>
 				</tr>
 				<?php endif?>
-				<tr valign="top">
-					<th scope="row"></th>
-					<td>
-						<ul class="cosmosfarm-members-news-list">
-							<?php
-							foreach(get_cosmosfarm_members_news_list() as $news_item):?>
-							<li>
-								<a href="<?php echo esc_url($news_item->url)?>" target="<?php echo esc_attr($news_item->target)?>" style="text-decoration:none"><?php echo esc_html($news_item->title)?></a>
-							</li>
-							<?php endforeach?>
-						</ul>
-					</td>
-				</tr>
 			</tbody>
 		</table>
 		

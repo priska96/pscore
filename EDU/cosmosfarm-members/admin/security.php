@@ -1,12 +1,7 @@
 <?php if(!defined('ABSPATH')) exit;?>
 <div class="wrap">
 	<div style="float:left;margin:7px 8px 0 0;width:36px;height:34px;background:url(<?php echo COSMOSFARM_MEMBERS_URL . '/images/icon-big.png'?>) left top no-repeat;"></div>
-	<h1 class="wp-heading-inline"><?php echo esc_html(edu_members_label('코스모스팜 회원관리')); ?></h1>
-	<a href="https://www.cosmosfarm.com/" class="page-title-action" onclick="window.open(this.href);return false;"><?php echo esc_html(edu_members_label('홈페이지')); ?></a>
-	<a href="https://www.cosmosfarm.com/threads" class="page-title-action" onclick="window.open(this.href);return false;"><?php echo esc_html(edu_members_label('커뮤니티')); ?></a>
-	<a href="https://www.cosmosfarm.com/support" class="page-title-action" onclick="window.open(this.href);return false;"><?php echo esc_html(edu_members_label('고객지원')); ?></a>
-	<a href="https://blog.cosmosfarm.com/" class="page-title-action" onclick="window.open(this.href);return false;"><?php echo esc_html(edu_members_label('블로그')); ?></a>
-	<p><?php echo esc_html(edu_members_label('코스모스팜 회원관리는 한국형 회원가입 레이아웃과 기능을 제공합니다.')); ?></p>
+	<h1 class="wp-heading-inline"><?php echo esc_html(edu_members_label('PSCORE 회원관리')); ?></h1>
 	
 	<hr class="wp-header-end">
 	
@@ -153,19 +148,6 @@
 						<p class="description"><?php echo esc_html(edu_members_label('모든 페이지에서 로그인하지 않은 사용자는 자동으로 로그인 페이지로 이동합니다.')); ?></p>
 						<p class="description"><?php echo esc_html(edu_members_label('설정에서 로그인 페이지가 선택되어 있어야 실제로 동작합니다.')); ?></p>
 						<p class="description"><code>cosmosfarm_members_closed_site_allow_pages</code> <?php echo esc_html(edu_members_label('필터를 사용해서 접근가능한 페이지를 편집할 수 있습니다.')); ?></p>
-					</td>
-				</tr>
-				<tr valign="top">
-					<th scope="row"></th>
-					<td>
-						<ul class="cosmosfarm-members-news-list">
-							<?php
-							foreach(get_cosmosfarm_members_news_list() as $news_item):?>
-							<li>
-								<a href="<?php echo esc_url($news_item->url)?>" target="<?php echo esc_attr($news_item->target)?>" style="text-decoration:none"><?php echo esc_html($news_item->title)?></a>
-							</li>
-							<?php endforeach?>
-						</ul>
 					</td>
 				</tr>
 			</tbody>

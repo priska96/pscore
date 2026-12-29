@@ -2,10 +2,6 @@
 <div class="wrap">
 	<div class="kboard-header-logo"></div>
 	<h1 class="wp-heading-inline"><?php echo __('KBoard : 최신글 뷰 관리', 'kboard')?></h1>
-	<a href="https://www.cosmosfarm.com" class="page-title-action" onclick="window.open(this.href);return false;"><?php echo __('Home', 'kboard')?></a>
-	<a href="https://www.cosmosfarm.com/threads" class="page-title-action" onclick="window.open(this.href);return false;"><?php echo __('Community', 'kboard')?></a>
-	<a href="https://www.cosmosfarm.com/support" class="page-title-action" onclick="window.open(this.href);return false;"><?php echo __('Support', 'kboard')?></a>
-	<a href="https://blog.cosmosfarm.com" class="page-title-action" onclick="window.open(this.href);return false;"><?php echo __('Blog', 'kboard')?></a>
 	
 	<hr class="wp-header-end">
 	
@@ -105,7 +101,6 @@
 					<td>
 						<textarea style="width: 350px" id="shortcode">[kboard_latestview id="<?php echo $latestview->uid?>"]</textarea>
 						<p class="description"><?php echo esc_html(edu_kboard_label('이 코드를 메인페이지 또는 사이드바에 입력하세요. 최신글 모아보기를 출력합니다.')); ?></p>
-						<p class="description"><a href="https://blog.cosmosfarm.com/?p=1145" onclick="window.open(this.href);return false;"><?php echo esc_html(edu_kboard_label('최신글 숏코드 사용 예제 알아보기')); ?></a></p>
 					</td>
 				</tr>
 				<?php endif?>

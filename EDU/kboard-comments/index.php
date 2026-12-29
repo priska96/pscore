@@ -2,7 +2,7 @@
 /*
 Plugin Name: KBoard Comments
 Plugin URI: https://github.com/priska96/pscore/tree/master/EDU/kboard-comments
-Description: PSCORE-maintained fork of Cosmosfarm KBoard Comments 5.6. Original source: https://www.cosmosfarm.com/products/kboard
+Description: PSCORE-maintained fork of KBoard Comments 5.6.
 Version: 6.0.0
 Author: Priska by PSCORE (orig. Cosmosfarm)
 Author URI: https://github.com/priska96
@@ -197,26 +197,6 @@ function kboard_comments_field($field_html, $board, $content_uid, $comment_build
 	echo $field_html;
 }
 add_action('kboard_comments_field', 'kboard_comments_field', 10, 4);
-
-/**
- * KBoard 댓글 관리자 알림 출력
- */
-function kboard_comments_admin_notices(){
-	if(current_user_can('manage_kboard')){
-		
-		if(!get_option('kboard_updates_notify_disabled')){
-			// 관리자 알림 시작
-			include_once KBOARD_DIR_PATH . '/class/KBAdminNotices.class.php';
-			
-			$upgrader = KBUpgrader::getInstance();
-			$vsersion = $upgrader->getLatestVersion()->comments;
-			if(version_compare(KBOARD_COMMNETS_VERSION, $vsersion, '<')){
-				echo KBAdminNotices::get_comments_update_notice_message_message($vsersion);
-			}
-		}
-	}
-}
-add_action('admin_notices', 'kboard_comments_admin_notices');
 
 /**
  * KBoard 댓글 스타일 파일을 출력한다.

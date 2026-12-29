@@ -59,7 +59,7 @@ final class Cosmosfarm_Members {
 		$english=str_starts_with(determine_locale(),'en');
 		
 		$_wp_last_utility_menu++;
-		add_menu_page($english?'Cosmosfarm Members':'코스모스팜 회원관리', $english?'Member Registration':'회원가입관리', 'manage_options', 'cosmosfarm_members_setting', array($this, 'setting'), COSMOSFARM_MEMBERS_URL . '/images/icon.png', $_wp_last_utility_menu);
+		add_menu_page($english?'PSCORE Member Management':'PSCORE 회원관리', $english?'Member Registration':'회원가입관리', 'manage_options', 'cosmosfarm_members_setting', array($this, 'setting'), COSMOSFARM_MEMBERS_URL . '/images/icon.png', $_wp_last_utility_menu);
 		add_submenu_page('cosmosfarm_members_setting', $english?'Settings':'설정', $english?'Settings':'설정', 'manage_options', 'cosmosfarm_members_setting');
 		add_submenu_page('cosmosfarm_members_setting', $english?'Terms of Service':'이용약관', $english?'Terms of Service':'이용약관', 'manage_options', 'cosmosfarm_members_policy_service', array($this, 'policy_service'));
 		add_submenu_page('cosmosfarm_members_setting', $english?'Privacy Policy':'개인정보', $english?'Privacy Policy':'개인정보', 'manage_options', 'cosmosfarm_members_policy_privacy', array($this, 'policy_privacy'));
@@ -93,7 +93,7 @@ final class Cosmosfarm_Members {
 		
 		if($option->subscription_checkout_page_id){
 			$_wp_last_utility_menu++;
-			add_menu_page(edu_members_label('코스모스팜 회원관리'), edu_members_label('정기결제'), 'manage_options', 'cosmosfarm_subscription_order', array($this, 'subscription_order'), COSMOSFARM_MEMBERS_URL . '/images/icon.png', $_wp_last_utility_menu);
+			add_menu_page(edu_members_label('PSCORE 회원관리'), edu_members_label('정기결제'), 'manage_options', 'cosmosfarm_subscription_order', array($this, 'subscription_order'), COSMOSFARM_MEMBERS_URL . '/images/icon.png', $_wp_last_utility_menu);
 			add_submenu_page('cosmosfarm_subscription_order', edu_members_label('주문'), edu_members_label('주문'), 'manage_options', 'cosmosfarm_subscription_order');
 			add_submenu_page('cosmosfarm_subscription_order', edu_members_label('상품'), edu_members_label('상품'), 'manage_options', 'cosmosfarm_subscription_product', array($this, 'subscription_product'));
 			add_submenu_page('cosmosfarm_subscription_order', edu_members_label('상품 추가하기'), edu_members_label('상품 추가하기'), 'manage_options', 'cosmosfarm_subscription_product_setting', array($this, 'subscription_product_setting'));

@@ -14,7 +14,7 @@ final class Cosmosfarm_Members_API_Google {
 	
 	public function __construct(){
 		if(!class_exists('Google_Client')){
-			wp_die('<a href="https://www.cosmosfarm.com/wpstore/product/cosmosfarm-members-google-login" target="_blank">코스모스팜 회원관리 구글 소셜 로그인</a> 플러그인이 설치 및 활성화되어 있지 않습니다.', '', array('back_link'=>true));
+			wp_die('Google 로그인 플러그인이 설치 및 활성화되어 있지 않습니다.', '', array('back_link'=>true));
 		}
 		
 		$option = get_cosmosfarm_members_option();

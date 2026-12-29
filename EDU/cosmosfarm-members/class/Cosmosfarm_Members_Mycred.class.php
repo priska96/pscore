@@ -103,7 +103,7 @@ class Cosmosfarm_Members_Mycred {
 	}
 	
 	public function edit_exclude_user_fields($user){ ?>
-		<h3>코스모스팜 회원관리</h3>
+		<h3>PSCORE 회원관리</h3>
 		<table class="form-table">
 			<tr>
 				<th><label for="cosmosfarm_members_mycred_exclude">자동 등업 제외</label></th>

@@ -422,15 +422,7 @@ textarea.kboard-form-control {
 		<?php echo __('KBoard : 대시보드', 'kboard')?>
 	</h1>
 	
-	<!-- Header -->
-	<div class="kboard-header">
-		<div class="kboard-header-actions">
-			<a href="https://www.cosmosfarm.com" class="kboard-action-link" onclick="window.open(this.href);return false;"><?php echo __('Home', 'kboard')?></a>
-			<a href="https://www.cosmosfarm.com/threads" class="kboard-action-link" onclick="window.open(this.href);return false;"><?php echo __('Community', 'kboard')?></a>
-			<a href="https://www.cosmosfarm.com/support" class="kboard-action-link" onclick="window.open(this.href);return false;"><?php echo __('Support', 'kboard')?></a>
-			<a href="https://blog.cosmosfarm.com" class="kboard-action-link" onclick="window.open(this.href);return false;"><?php echo __('Blog', 'kboard')?></a>
-		</div>
-	</div>
+
 
 	<div id="welcome-panel" class="welcome-panel">
 		<?php include 'welcome.php'?>
@@ -990,9 +982,6 @@ textarea.kboard-form-control {
 					<h3 class="kboard-card-title"><?php echo esc_html(edu_kboard_label('PG: KG이니시스')); ?></h3>
 				</div>
 				<div class="kboard-card-body">
-					<p class="kboard-description mb-2">
-						<a href="https://www.funnelmoa.com/pg/?ref=kboard_to_funnelmoa_pg&utm_campaign=kboard_to_funnelmoa_pg&utm_source=wordpress&utm_medium=referral" target="_blank"><?php echo esc_html(edu_kboard_label('PG 가입하기')); ?></a> | <a href="https://blog.cosmosfarm.com/?p=1209" target="_blank"><?php echo esc_html(edu_kboard_label('Key 조회방법')); ?></a>
-					</p>
 					<div class="kboard-input-group">
 						<input type="text" class="kboard-form-control" name="option[kboard_builtin_pg_inicis_general_mid]" value="<?php echo get_option('kboard_builtin_pg_inicis_general_mid')?>" placeholder="<?php echo esc_attr(edu_kboard_label('상점아이디(MID)')); ?>">
 						<input type="text" class="kboard-form-control" name="option[kboard_builtin_pg_inicis_general_sign_key]" value="<?php echo get_option('kboard_builtin_pg_inicis_general_sign_key')?>" placeholder="Sign Key">
@@ -1014,9 +1003,6 @@ textarea.kboard-form-control {
 					<h3 class="kboard-card-title"><?php echo esc_html(edu_kboard_label('PG: 나이스페이')); ?></h3>
 				</div>
 				<div class="kboard-card-body">
-					<p class="kboard-description mb-2">
-						<a href="https://www.funnelmoa.com/pg/?ref=kboard_to_funnelmoa_pg&utm_campaign=kboard_to_funnelmoa_pg&utm_source=wordpress&utm_medium=referral" target="_blank"><?php echo esc_html(edu_kboard_label('PG 가입하기')); ?></a>
-					</p>
 					<div class="kboard-input-group">
 						<input type="text" class="kboard-form-control" name="option[kboard_builtin_pg_nicepay_general_mid]" value="<?php echo get_option('kboard_builtin_pg_nicepay_general_mid')?>" placeholder="<?php echo esc_attr(edu_kboard_label('상점아이디(MID)')); ?>">
 						<input type="text" class="kboard-form-control" name="option[kboard_builtin_pg_nicepay_general_merchant_key]" value="<?php echo get_option('kboard_builtin_pg_nicepay_general_merchant_key')?>" placeholder="Merchant Key">

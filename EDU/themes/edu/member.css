@@ -1,0 +1,109 @@
+.cosmosfarm-members-form .div_text.region_name input[type="text"]{ cursor: pointer; }
+.cosmosfarm-members-form .div_multicheckbox br,
+.cosmosfarm-members-form .div_radio br{ display: none; }
+.cosmosfarm-members-form .div_select label,
+.cosmosfarm-members-form .div_multicheckbox label,
+.cosmosfarm-members-form .div_radio label{ display: inline; }
+.wp-block-post-content .cosmosfarm-members-form form h2.top { margin: 0 0 10px 0; }
+.wp-block-post-content .cosmosfarm-members-form form h2 { margin: 50px 0 10px 0; padding: 5px 10px; width: 100%; line-height: 40px; border-top: 1px solid #e5e5e5; color: #545861; font-size: 17px; font-weight: bold; background-color: #f7f7f7; }
+.cosmosfarm-members-form .div_select.member_lesson select { display: inline; width: auto; }
+.user-register-wrap { display: none; }
+.user-edit-wrap .btn-wrap button,
+.user-register-wrap .btn-wrap button { margin: 0; padding: 0 10px; width: 130px; height: 45px; line-height: 45px; background: #5a7cdd; border: none; border-radius: 3px; box-shadow: none; color: white; font-size: 16px; font-weight: normal; cursor: pointer; vertical-align: middle; display: inline-block; text-align: center; }
+#pscore-user-register-form .globalFormList li.input-text input { color: black; }
+#pscore-user-register-form .globalFormList li.input-text input:-moz-read-only { color: #aaa9a9; }
+#pscore-user-register-form .globalFormList li.input-text input:read-only { color: #aaa9a9; }
+#pscore-user-register-form .globalFormList li.input-text input[type="date"] { width: 100%; height: 45px; border: none;	border-radius: 5px; color: #aaa9a9; }
+
+/* Shared member and contact controls. Keep the KBoard editors independent. */
+:is(.custom-signin-form,#pscore-user-register-form,.wpcf7-form,.cosmosfarm-members-form)
+:is(input[type=text],input[type=email],input[type=tel],input[type=password],input[type=date],input[type=number],select,textarea){
+  box-sizing:border-box;max-width:100%;min-height:45px;
+  background-color:#eee!important;color:#333;border:1px solid transparent!important;
+  border-radius:5px!important;padding-inline:14px!important;font-size:15px;line-height:1.4
+}
+:is(.custom-signin-form,#pscore-user-register-form,.wpcf7-form,.cosmosfarm-members-form)
+:is(input,textarea,select,button):focus-visible{outline:2px solid #3458bb!important;outline-offset:2px}
+.custom-signin-form .login-form input,
+#pscore-user-register-form .div_text input.textbox,
+.wpcf7-form .wpcf7-text{width:100%!important}
+.custom-signin-form .login-form input{margin-bottom:10px}
+.custom-signin-form .login-save p{margin-bottom:0}
+.custom-signin-form .login-body{display:flow-root}
+#pscore-user-register-form .btn-wrap,.policy-service .btn-wrap{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:10px;margin:20px 0 0
+}
+#pscore-user-register-form .btn-wrap .left-btn{
+  margin-right:auto;position:static;display:grid;place-items:center;
+  min-height:45px;line-height:1.3!important;border-radius:5px
+}
+.wpcf7-form .btnWrap.oneBtn,.wpcf7-form p:has(> .wpcf7-submit){
+  display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:8px;margin:20px 0 0
+}
+.wpcf7-form .btnWrap.oneBtn>p:has(.wpcf7-submit){margin:0}
+.wpcf7-form .wpcf7-spinner{order:-1;margin:0 4px}
+.wpcf7-form:not(.submitting) .wpcf7-spinner{display:none}
+.cosmosfarm-members-form:is(.getusername-form,.pwdreset-form,.pwdchange-form) .button_div{
+  position:static!important;width:100%!important;float:none!important;clear:both;padding-top:16px
+}
+.cosmosfarm-members-form:is(.getusername-form,.pwdreset-form) fieldset .div_text{
+  width:100%!important;margin-right:0!important;padding-left:110px;float:none!important
+}
+:is(.custom-signin-form,#pscore-user-register-form,.wpcf7-form,.cosmosfarm-members-form) :is(button,input)[type=submit],
+.policy-service .btn-wrap a.right-btn{
+  display:block!important;position:static!important;float:none!important;
+  box-sizing:border-box;width:fit-content!important;min-width:min(130px,100%);max-width:100%;
+  height:auto!important;min-height:45px;margin:0 0 0 auto!important;padding:12px 22px!important;
+  font-family:inherit;font-weight:400!important;font-size:16px!important;line-height:1.3!important;
+  text-align:center;text-decoration:none;white-space:normal;overflow-wrap:anywhere;
+  color:white!important;background:#5a7cdd!important;border:0!important;border-radius:5px!important;
+  box-shadow:none!important;cursor:pointer
+}
+:is(.custom-signin-form,#pscore-user-register-form,.wpcf7-form,.cosmosfarm-members-form) :is(button,input)[type=submit]:hover,
+.policy-service .btn-wrap a.right-btn:hover{background:#405fba!important}
+.wpcf7-form .wpcf7-submit:disabled{opacity:.65;cursor:not-allowed}
+@media(max-width:650px){
+  .cosmosfarm-members-form:is(.getusername-form,.pwdreset-form) fieldset .div_text{padding-left:0!important}
+  #pscore-user-register-form .btn-wrap :is(.left-btn,.right-btn){padding-inline:12px!important;font-size:14px!important}
+}
+
+/* Tutoring applications already have a heading above the privacy notice. */
+.wpcf7-form .contactPara .smTit:has(.smIco06) + .frame {
+  height:auto;
+  max-height:none;
+  overflow:visible;
+  padding:clamp(16px, 3vw, 26px);
+}
+.wpcf7-form .smTit:has(.smIco06) + .frame > h3:first-child {display:none}
+.wpcf7-form .smTit:has(.smIco06) + .frame a {
+  color:#355bb8;
+  font-weight:600;
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+.wpcf7-form .smTit:has(.smIco06) + .frame a:is(:hover,:focus-visible) {color:#203f92}
+
+/* Login errors share the available form width, including recovery links. */
+.cosmosfarm-members-form.loginfailed {
+  width:100%;
+  max-width:100%;
+  box-sizing:border-box;
+}
+.cosmosfarm-members-form.loginfailed .message {
+  margin:0 0 16px;
+  padding:12px 16px;
+  color:#842029;
+  background:#fff2f2;
+  text-align:left;
+  line-height:1.5;
+  overflow-wrap:anywhere;
+}
+.cosmosfarm-members-form.loginfailed .message a {
+  display:inline;
+  padding:0;
+  height:auto;
+  border:0;
+  color:#355bb8;
+  line-height:inherit;
+  text-decoration:underline;
+}

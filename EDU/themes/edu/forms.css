@@ -1,0 +1,379 @@
+input,textarea,select{color:#333 !important;}
+input[type="submit"]{color:#fff !important;}
+.member-day label{margin-right:20px;}
+
+body .logged-in-wrap{display:none !important;}
+body .logged-out-wrap{display:block !important;}
+body.logged-in .logged-in-wrap{display:block !important;}
+body.logged-in .logged-out-wrap{display:none !important;}
+
+.search-title{width: 100px; font-size: 20px; float: left;line-height: 23px;}
+.whole-search{ width: calc(100% - 100px);float: left;}
+.search-wrap input.search-input{width: calc(100% - 200px);float: left;margin-right: 30px;height: 45px;border-radius:5px;background:#eee;}
+.submit-btn{width: 150px;cursor:pointer;float: left;height: 45px;border:0;border-radius: 5px;background: #eee;background:#5a7cdd;color:rgba(255,255,255,0.4);font-size:16px;}
+.submit-btn:hover{color:#fff !important;background:#261e85;}
+.padding30{padding:30px;}
+.main-link h3{margin-top:0 !important;font-size:18px;}
+.main-link p{margin-bottom:0px !important;}
+.right-span-btn{text-align:right !important;}
+.txt-shadow .title-heading-right,.txt-shadow .title-heading-left{text-shadow: 0 0 5px rgba(0,0,0,0.7) !important;}
+.label-title .title-heading-left{position:absolute;background:#5a7cdd;padding: 10px 30px !important;top: -50px;left: 0;}
+.rLink {position: absolute;right: 0px;top: -20px;}
+.sub-txt{font-size:16px !important;color:#999 !important;}
+.center-ctn p{text-align:center !important;}
+h3.big-txt{font-size:25px !important;font-weight:400;}
+h4 span.big-txt{font-size:25px !important;font-weight:700;margin-left:10px;}
+p.big-txt{font-size:18px !important;line-height:2em !important;}
+.borderR h3{border-right:1px solid #ddd !important;}
+.hidden-con{display:none !important;}
+.footer-menu-wrap .widget.widget_nav_menu,.com-menu-wrap .widget.widget_nav_menu{margin-bottom:0 !important;}
+.footer-menu-wrap .menu li{position:relative;padding: 20px !important;border:none !important;display:inline-block !important;font-size:15px !important;}
+.footer-menu-wrap .menu li:first-child{padding-left:0 !important;}
+.footer-menu-wrap .menu li:after{content:"|";position:absolute;right:0;font-size:13px;}
+.footer-menu-wrap .menu li:last-child:after{display:none;}
+.footer-menu-wrap .menu li a{color:#777 !important;}
+.footer-menu-wrap .menu li a:before,.com-menu-wrap .menu li a:before{display:none !important;}
+.footer-info-wrap p{font-size:15px;line-height:1.8em;color:#777 !important;margin:0;}
+.footer-info-wrap p .footer-info{display:inline-block;margin-right:20px;}
+
+.globalFormList{margin:0 -5px 30px;padding-left:0;}
+.globalFormList:after{content:"";display:block;clear:both;}
+.globalFormList li label{position:absolute;left:25px;line-height:45px;color:#333;font-size:13px;}
+.globalFormList li br{display:none;}
+.globalFormList li.input-text{position:relative;background:none; width:100%; height:auto;list-style:none !important;margin-bottom:10px; padding:10px 10px 10px 230px !important;margin:0;border-bottom:1px solid #ddd;border-radius:0;}
+.globalFormList li.input-text input,.globalFormList li.input-text select,.globalFormList li.input-text textarea{background:#eee !important;padding-left:20px !important;position:relative;z-index:1;}
+.globalFormList li.input-text.wide select{width:100%;}
+.globalFormList li.input-text.short select{width:100px;margin-right:10px;}
+.globalFormList li.input-text.hidden-ctn{display:none !important;}
+.globalFormList li.input-text textarea{width:100%;min-height:250px;}
+.globalFormList li.input-text.essential:before{content:"*";position:absolute;color:#f00;z-index:3;font-size:15px;top:15px;left:15px;}
+.globalFormList li:first-child{border-top:2px solid #333;}
+.contactPara{position:relative;}
+.contactPara h2{margin-bottom:10px !important;margin-left:-5px;}
+.contactPara p{margin-bottom:0;}
+.smTit em{position:absolute;right:0;top:10px;}
+.mark{color:#f00;}
+.frame{height:300px;overflow-y:scroll;padding:30px;background:#eee;border:1px solid #ddd;}
+.acceptance-231{margin-top:10px;display:block;}
+.acceptance-231 .wpcf7-list-item-label{font-size: 15px;}
+.globalFormList li .div_text,.globalFormList li .div_text .add-buttons{position: relative !important;}
+.globalFormList li .div_text.region_name .add-buttons{margin-bottom:10px;}
+.globalFormList li .div_text .add-buttons-wrap{position: absolute;right: 10px;top: 6px;z-index: 2;}
+.globalFormList li .div_text .add-buttons-wrap button{padding:8px 30px;border:1px solid #ddd;border-radius:3px;}
+.globalFormList li .div_text label{position: relative !important;left:0 !important;display:inline-block;}
+.globalFormList li .div_text input[type="checkbox"]{margin-top:0 !important;margin-right:10px !important;}
+.globalFormList li.input-text.member_level .div_text span{display:inline-block;color:#333;margin-bottom:5px;}
+.globalFormList li.input-text.member_level .div_text span select{width:50px;margin-right:10px;}
+.globalFormList li .div_text span.txt{font-size:16px;margin-right:15px;}
+.globalFormList li .div_text span.txt.kor-txt{display:none;}
+.globalFormList li .div_text span.txt.eng-txt{display:inline-block;}
+.globalFormList li .div_text.form-with-txt span.txt{position:relative;top:-15px;}
+.globalFormList li .div_text.form-with-txt .wpcf7-list-item{font-size:16px;color:#333;position:relative;top:-15px;}
+.globalFormList li .div_text.form-with-txt input[type="checkbox"] {margin-right: 5px !important;}
+.globalFormList li .div_text.form-with-txt{
+    display:flex !important;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:6px;
+    width:100% !important;
+    max-width:100% !important;
+    min-width:0;
+    margin-top:16px;
+    row-gap:20px;
+}
+.globalFormList li .div_text.form-with-txt > p{display:contents !important;}
+.globalFormList li .div_text.form-with-txt > .wpcf7-form-control-wrap:not([data-name="nego"]),
+.globalFormList li .div_text.form-with-txt > p > .wpcf7-form-control-wrap:not([data-name="nego"]),
+.globalFormList li .div_text.form-with-txt .wpcf7-form-control-wrap:not([data-name="nego"]) .wpcf7-select-parent{
+    display:block;
+    width:70px !important;
+    min-width:0;
+}
+.globalFormList li .div_text.form-with-txt select{
+    width:100% !important;
+    min-width:0;
+    margin:0 !important;
+    padding-inline:6px !important;
+}
+.globalFormList li .div_text.form-with-txt > span.txt,
+.globalFormList li .div_text.form-with-txt > p > span.txt{
+    position:static;
+    top:auto;
+    margin:0;
+    white-space:nowrap;
+}
+.globalFormList li .div_text.form-with-txt .wpcf7-form-control-wrap[data-name="nego"]{flex:1 0 100%;}
+.globalFormList li .div_text.form-with-txt .wpcf7-form-control-wrap[data-name="nego"] .wpcf7-list-item{position:static;top:auto;}
+.globalFormList li .div_text span.txt.tit-txt{color:#333;font-weight:500;}
+.globalFormList li.short .div_text span .wpcf7-select-parent{width:auto !important;display: inline-block;}
+.globalFormList li.short .div_text span .wpcf7-select-parent .wpcf7-select{-webkit-appearance: inner-spin-button !important;}
+.globalFormList li.short .div_text span .wpcf7-select-parent .select-arrow{display:none !important;}
+
+.com-menu-wrap .menu li{border:1px solid rgba(255,255,255,0.1) !important;position:relative;padding: 15px 20px !important;display:block !important;float:left;width:160px;font-size:13px !important;text-align:center;margin-left:-1px;background:#838383;}
+.com-menu-wrap .menu li a{color:rgba(255,255,255,0.4) !important;overflow: hidden;text-overflow: ellipsis;word-break: keep-all;display: -webkit-box;-webkit-line-clamp: 1;-webkit-box-orient: vertical;word-wrap: break-word;line-height: 22px;height: 22px;width: auto;}
+.com-menu-wrap .menu li.current-menu-item,.com-menu-wrap .menu li.current-page-ancestor{background:#5a7cdd !important;}
+.com-menu-wrap .menu li.current-menu-item a,
+.com-menu-wrap .menu li.current-page-ancestor a{color:rgba(255,255,255,1) !important;}
+.com-menu-wrap .menu li:hover a{color:rgba(255,255,255,1) !important;}
+
+.center-contents{text-align:center !important;}
+.sub-page-txt p,.sub-page-txt li{font-size:16px;word-break:keep-all;line-height:1.8em;}
+.sub-page-txt ul,.sub-page-txt ol{padding-left:20px !important;}
+.logo-intro{padding:30px 20px;background:#f7f7f7;}
+.logo-intro li{padding-left:70px;position:relative;list-style:none;line-height:2em;}
+.logo-intro span.tit{position:absolute;left:0;color:#333; font-weight:500;}
+
+.sub-page-txt table{width:100%;}
+.sub-page-txt table th, .sub-page-txt table td{font-size:16px;text-align:center;border:1px solid #ddd;padding:10px;}
+.sub-page-txt .top1 th{background:#333;color:#fff;border-color:rgba(255,255,255,0.2);font-weight:500;}
+.sub-page-txt .top2 th{background:#aaa;color:#333;border-color:rgba(255,255,255,0.2);font-weight:500;}
+
+.address-txt{background:#5a7cdd !important;color:#fff;font-size:16px;padding:15px 0;}
+.address-txt p{margin-bottom:0;}
+
+.modal-sm{width:400px !important;}
+.modal-content{border-color:#5a7cdd !important;}
+.login-body{font-size:14px;}
+.login-txt{margin-bottom:20px;}
+.login-form{position:relative;}
+.login-form input{width:calc(100% - 105px);background:#eee;margin-bottom:5px;height: 40px;}
+.login-form .submit{position: absolute;width: 100px;right: 0px;top: 0;display: block;border: 0;background: #5a7cdd;height: 85px;color: #fff;text-align: center;border-radius: 5px;line-height: 85px;}
+.login-save{padding-top:5px;margin-bottom:10px;}
+.login-save p{float:right;margin-top:0;}
+.btn-find-id:after{content:"|";font-size:12px;margin:0 5px 0 7px;position:relative;top:-1px;}
+.login-save:after{content:"";display:block;clear:both;}
+.login-join-info{text-align:center;}
+.login-join-info .login-join-text{text-align:left;padding:15px; background:#f7f7f7;}
+.login-join-info .login-join-text strong{font-size:14px;margin-bottom:5px;}
+.custom-signin-form .login-join-info > a{color:#fff;background: #333;padding:10px 30px;font-size:14px;display: inline-block;margin: 20px auto 0;}
+
+.choose-role{border-bottom:1px solid #ddd;padding-bottom:30px;}
+.choose-role ul{text-align:center;padding:0;}
+.choose-role li{display:inline-block;width:20%;margin:0 10px;}
+.choose-role li a{border:1px solid #ddd;background:#ddd;width: 100%;display: block;padding-top: 20px;padding-bottom: 10px;}
+.choose-role li a span{display:block;padding:10px 0;font-size:12px;color:#aaa;}
+.choose-role li a.active,.choose-role li a:hover{border-color:#5a7cdd !important;}
+.choose-role li a.active img,.choose-role li a:hover img{visibility:hidden;}
+.choose-role li a.active span,.choose-role li a:hover span{color:#5a7cdd !important;}
+.choose-role li a#btn_member_reg_go_reg2_teacher.active,.choose-role li a#btn_member_reg_go_reg2_teacher:hover{background:#fff url(/wp-content/uploads/2020/02/reg-img_01_active.png)no-repeat center 20px;}
+.choose-role li a#btn_member_reg_go_reg2_student.active,.choose-role li a#btn_member_reg_go_reg2_student:hover{background:#fff url(/wp-content/uploads/2020/02/reg-img_02_active.png)no-repeat center 20px;}
+.choose-role li a#btn_member_reg_go_reg2_normal.active,.choose-role li a#btn_member_reg_go_reg2_normal:hover{background:#fff url(/wp-content/uploads/2020/02/reg-img_03_active.png)no-repeat center 20px;}
+.btn-wrap{margin-top: 20px; margin-bottom: 50px;position:relative;}
+.btn-wrap a{margin: 0;padding: 0 10px;width: 130px;height: 45px;line-height: 45px;background: #5a7cdd;border: none;border-radius: 3px;box-shadow: none;color: white;font-size: 16px;font-weight: normal;cursor: pointer;vertical-align: middle;display: inline-block; text-align: center;}
+.btn-wrap a.left-btn{background:#aaa;}
+.right-btn{position: absolute;right: 0;}
+
+#nav_menu-8{margin-bottom:0 !important;}
+.modal.sitemap-item .menu li{border:none !important;display:block !important;padding-left:0 !important;padding-right:0 !important;}
+.modal.sitemap-item .menu li a:before{display:none !important;}
+.modal.sitemap-item .menu>li>a{font-weight:500 !important;font-size:18px !important;}
+.modal.sitemap-item .menu>li{width:25% !important;float:left;padding-right:10px !important;padding-top:10px !important;}
+.modal.sitemap-item .menu>li>.sub-menu>li{padding-top:0 !important;padding-bottom:0 !important;position:relative;padding-left:15px !important;line-height:2em !important;}
+.modal.sitemap-item .menu>li>.sub-menu>li>a{font-size:14px !important;font-weight:500 !important;}
+.modal.sitemap-item .menu>li>.sub-menu>li:before{content:"-";position:absolute;left:0;font-size:14px !important;}
+.modal.sitemap-item .modal-title{font-weight: 900;letter-spacing: 0px;}
+
+.cosmosfarm-members-form.getusername-form,
+.cosmosfarm-members-form.pwdreset-form{width:100% !important;}
+.cosmosfarm-members-form.getusername-form fieldset,
+.cosmosfarm-members-form.pwdreset-form fieldset{padding: 30px;background: #fff;border:1px solid #ddd;position:relative;}
+.cosmosfarm-members-form.pwdreset-form fieldset{padding-bottom:20px;}
+.cosmosfarm-members-form.getusername-form fieldset .div_text{width: calc(100% - 300px);float: left;margin-right:20px;margin-bottom:0 !important;}
+.cosmosfarm-members-form.pwdreset-form fieldset .div_text{width: calc(100% - 170px);margin-right:20px;margin-bottom:10px !important;padding-left:100px;}
+.cosmosfarm-members-form.pwdreset-form fieldset label:nth-child(4):before{content:"";display:block;clear:both;}
+.cosmosfarm-members-form.getusername-form fieldset .div_text input,
+.cosmosfarm-members-form.pwdreset-form fieldset .div_text input{display: block;margin: 0;padding: 0 15px;height: 45px;min-height: 0;font-size: 13px;color: #666666;border-radius: 5px;border: none;background: #eee;line-height: 45px;box-shadow: none;box-sizing: border-box;outline: none;}
+.cosmosfarm-members-form.getusername-form button, .cosmosfarm-members-form.getusername-form input[type=submit]{width: 200px;cursor: pointer;float: left;height: 45px; border: 0; border-radius: 5px; background: #eee; background: #5a7cdd;color: rgba(255,255,255,0.4);font-size: 16px;}
+.cosmosfarm-members-form.getusername-form fieldset label{width:100px;font-size:20px;float: left;line-height: 45px;padding-bottom:0 !important;}
+.cosmosfarm-members-form.pwdreset-form fieldset label{width:100px;font-size:20px;position:absolute;line-height: 45px;padding-bottom:0 !important;}
+.cosmosfarm-members-form.getusername-form .button_div,
+.cosmosfarm-members-form.pwdreset-form .button_div{margin-bottom:0 !important;}
+.cosmosfarm-members-form.pwdreset-form .button_div{width:150px;position: absolute;right: 30px;top: 30px;}
+.cosmosfarm-members-form.pwdreset-form .link-text{display:none !important;}
+.cosmosfarm-members-form.pwdreset-form input[type=submit]{height:100px !important;border-radius:5px !important;}
+
+#kboard-first-real-estate-list .kboard-search-wrap .kboard-search-row .kboard-search-text{line-height:23px !important;}
+#kboard-first-real-estate-list .kboard-first-real-estate-search .kboard-first-real-estate-target-wrap .kboard-first-real-estate-type{font-size:13px !important;}
+#kboard-first-real-estate-list .kboard-first-real-estate-search label.select-label{width: 100% !important;font-size:13px !important;}
+#kboard-first-real-estate-list .kboard-list-item .submit, #kboard-first-real-estate-list .kboard-list-item a{font-size: 12px !important;display: inline-block !important;}
+#kboard-pscore-notice-document .kboard-document-navi .navi-arrow,
+#kboard-ocean-gallery-document .kboard-document-navi .navi-arrow,
+#kboard-free-nkreform-document .kboard-document-navi .navi-arrow{min-width: 60px;text-align: center;}
+#kboard-ocean-gallery-document .kboard-document-navi .kboard-prev-document .navi-document-title,
+#kboard-ocean-gallery-document .kboard-document-navi .kboard-next-document .navi-document-title{padding-left: 70px !important;}
+#kboard-free-nkreform-document .kboard-content .content-view .class-table tr th{width: 230px !important;font-size: 16px !important;}
+
+@media screen and (-ms-high-contrast: active), (-ms-high-contrast: none) {
+     #kboard-first-real-estate-list .kboard-first-real-estate-canvas-wrap{width:100vw;left:calc(550px - 50vw) !important;}
+}
+
+@media only screen and (max-width: 800px){
+    
+    
+    
+    #mobile-menu-main-menu-en li{position:relative;padding-top:0 !important;}
+    .caret{font-size:0px;display:block;position:absolute;width:6px;height:6px;border:1px solid #fff;transform:rotate(45deg);border-top:none;border-left:none;right:12.5px;top:12.5px;}
+    
+    .sub-page-txt p, .sub-page-txt li{font-size:12px !important;}
+    .sub-page-txt.table{max-width:100%;overflow-x:auto;}
+    .sub-page-txt.table th,.sub-page-txt.table td{font-size:10px !important;}
+    
+    h1.title-heading-center p,h1.title-heading-center{font-size:30px !important;line-height:1.3em !important;}
+    h1.title-heading-center br{display:none;}
+    h1.title-heading-left{font-size:25px !important;line-height:1.3em !important;}
+    h2.title-heading-left,.contactPara h2{font-size:22px !important;line-height:1.3em !important;}
+    h2.title-heading-left .sub-txt{font-size:12px !important;display: block;}
+    .m-margin-top-m52{margin-top:-52px !important;}
+    .m-margin-top-m40{margin-top:-40px !important;}
+    .m-padding-bottom-50{padding-bottom:50px !important;}
+    .m-padding-0{padding:0 !important;}
+    .m-padding-top-25{padding-top:25px !important;}
+    .m-padding-bottom-25{padding-bottom:25px !important;}
+    .m-br-none{word-break:keep-all !important;}
+    .m-br-none br{display:none;}
+    .main-slogan h2.title-heading-right{font-size:17px !important;line-height:1.5em !important;}
+    .label-title h2.title-heading-left{font-size:18px !important;line-height:1.5em !important;top: -47px;}
+    .bg-title h2.title-heading-center,.reg-title h3.title-heading-center{font-size:17px !important;line-height:1.5em !important;}
+    .bg-subtitle h3.title-heading-center{font-size:13px !important;line-height:1.5em !important;}
+    .address h3.title-heading-center,.address h2.title-heading-center{font-size:16px !important;line-height:1.5em !important;text-align: left !important;}
+    .m-left-contents.center-contents {text-align: left !important;}
+    
+    
+    .search-title {width: 55px;font-size: 13px;line-height: 22px;}
+    .submit-btn {width: 70px;font-size: 13px;}
+    .search-wrap input.search-input {width: calc(100% - 80px);margin-right: 10px;}
+    .whole-search {width: calc(100% - 55px);}
+    
+    .main-link h3{margin-bottom:10px !important;}
+    .main-link p{word-break:keep-all !important;}
+    .main-link p br{display:none !important;}
+    
+
+    .borderR h3 {border-right: none !important;border-bottom: 1px solid #ddd;font-size: 20px !important;padding: 5px !important;text-align:center;margin:0 !important;}
+    #menu-footer-menu-en{text-align: center;}
+    .footer-menu-wrap .menu li{padding: 10px !important;font-size: 12px !important;}
+    .footer-contents{padding:0 !important;}
+    .footer-info-wrap p{font-size:11px !important;}
+    .footer-info-wrap p .footer-info {display: block;}
+    #menu-item-4788{padding-left:10px !important;}
+    
+    .com-menu-wrap .menu li{padding: 10px 5px !important;width: 33.3%;font-size: 12px !important;}
+    .com-menu-wrap .menu li a{line-height: 18px !important;height: 18px !important;}
+    
+    .globalFormList li.input-text label{
+        position:static !important;
+        display:block;
+        width:100%;
+        margin:0 0 6px;
+        padding-left:10px;
+        line-height:1.4;
+        font-size:14px;
+        font-weight:400;
+    }
+
+    .globalFormList li.input-text.essential:before{
+        position:absolute;
+        top:17px;
+        left:0;
+    }
+    .globalFormList li.input-text{padding:10px 0 !important;}
+    .globalFormList li.input-text input,
+    .globalFormList li.input-text select,
+    .globalFormList li.input-text textarea{max-width:100%}
+    .input-checkbox span.wpcf7-list-item{margin-left:0 !important;margin-top:10px;}
+    .globalFormList li.input-text.short select{width:60px !important;padding: 0 10px !important;margin-right:5px !important;}
+    .globalFormList li.input-text.short select:last-child{margin-right:0px !important;}
+    .globalFormList li .div_text span.txt{font-size: 12px;margin-right: 5px;}
+    .globalFormList li .div_text.form-with-txt{
+        display:flex !important;
+        flex-wrap:wrap;
+        align-items:center;
+        gap:6px;
+        width:100% !important;
+        max-width:100% !important;
+        min-width:0;
+        margin-top:16px;
+        row-gap:20px;
+    }
+    .globalFormList li .div_text.form-with-txt span.txt{
+        position:static;
+        top:auto;
+        margin:0;
+        white-space:nowrap;
+    }
+    .globalFormList li .div_text.form-with-txt > .wpcf7-form-control-wrap:not([data-name="nego"]),
+    .globalFormList li .div_text.form-with-txt > p > .wpcf7-form-control-wrap:not([data-name="nego"]),
+    .globalFormList li .div_text.form-with-txt > .wpcf7-form-control-wrap:not([data-name="nego"]) .wpcf7-select-parent{
+        display:block;
+        width:70px !important;
+        min-width:0;
+    }
+    .globalFormList li .div_text.form-with-txt select{
+        width:100% !important;
+        min-width:0;
+        margin:0 !important;
+        padding-inline:6px !important;
+    }
+    .globalFormList li .div_text.form-with-txt .wpcf7-form-control-wrap[data-name="nego"]{
+        flex:1 0 100%;
+    }
+    .globalFormList li .div_text.form-with-txt .wpcf7-form-control-wrap[data-name="nego"] .wpcf7-list-item{font-size:12px;position:static;top:auto;margin-left:0 !important;}
+    .globalFormList li label[for="newsletter"]{line-height:1.5em !important;}
+    .smTit em{position: relative;top: 0;margin-bottom:10px;display:block;}
+    
+    
+    .logo-intro{padding:10px !important;}
+    .logo-intro li{padding-left:0px !important;line-height: 1.5em;margin-bottom: 10px;}
+    
+    .choose-role li {width: 100%;margin: 0 1%;margin-bottom:5px;}
+    .choose-role li a span{font-size: 12px;}
+    .globalFormList li .div_text .add-buttons-wrap button{padding: 8px 10px;}
+    .btn-wrap a,.user-edit-wrap .btn-wrap button, .user-register-wrap .btn-wrap button{width: 100px !important;height: 35px !important;line-height: 35px !important;font-size: 12px !important;}
+    
+    .cosmosfarm-members-form.getusername-form fieldset label,
+    .cosmosfarm-members-form.pwdreset-form fieldset label{width: 100%;font-size: 16px;float: none;line-height: 25px;}
+    .cosmosfarm-members-form.getusername-form fieldset .div_text,
+    .cosmosfarm-members-form.pwdreset-form fieldset .div_text{width: 100%;float: none;margin-right: 0px; margin-bottom: 10px !important;}
+    .cosmosfarm-members-form.getusername-form input[type=submit]{width:100% !important;}
+    .cosmosfarm-members-form.pwdreset-form fieldset label{position:relative;}
+    .cosmosfarm-members-form.pwdreset-form fieldset .div_text{padding-left: 0px;}
+    .cosmosfarm-members-form.pwdreset-form .button_div{width: 100%;position: relative;right: 0;top: 0;}
+    .cosmosfarm-members-form.pwdreset-form input[type=submit]{height: 45px !important;margin: 10px 0;}
+    
+    .modal.sitemap-item .menu>li{width: 100% !important;float: none;}
+    
+    .m-height-100{height:100vh !important;}
+    .login-txt{margin-bottom:15px;font-size:12px;}
+    .login-form input{width: calc(100% - 85px);}
+    .login-form .submit{width:80px;}
+    .login-body,.login-join-info a{font-size:12px;}
+    .login-save p{float:none !important;}
+    
+    .kboard-first-real-estate-title .title-on, .kboard-first-real-estate-title .title-off,
+    #kboard-first-real-estate-list .kboard-search-wrap .kboard-search-row .kboard-search-text{width:150px !important;}
+    #kboard-first-real-estate-list .kboard-first-real-estate-search .kboard-first-real-estate-target-wrap .kboard-first-real-estate-type{font-size: 11px !important;}
+    #kboard-free-nkreform-document .kboard-content .content-view .class-table tr th {width: 130px !important;font-size: 10px !important;}
+}
+
+@media only screen and (max-width:600px){
+    #kboard-default-editor .kboard-control,
+    #kboard-default-editor .kboard-control .left,
+    #kboard-default-editor .kboard-control .right,
+    #kboard-ocean-gallery-editor .kboard-control,
+    #kboard-ocean-gallery-editor .kboard-control .left,
+    #kboard-ocean-gallery-editor .kboard-control .right{
+        display:block !important;
+        float:none !important;
+        width:100% !important;
+    }
+    #kboard-default-editor .kboard-control a,
+    #kboard-default-editor .kboard-control button,
+    #kboard-ocean-gallery-editor .kboard-control a,
+    #kboard-ocean-gallery-editor .kboard-control button{
+        display:block !important;
+        width:100% !important;
+        max-width:100% !important;
+        box-sizing:border-box;
+        text-align:center;
+    }
+}

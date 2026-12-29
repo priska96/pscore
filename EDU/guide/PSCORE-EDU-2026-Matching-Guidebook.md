@@ -3,7 +3,7 @@
 ## EDU Interns · Tutoring and Matching
 
 **For the team coordinating teachers and students**  
-Edition 2.2 · 29 December 2026
+Edition 2.3 · 29 December 2026
 
 Start with the application inbox if someone has already requested a tutor. Start with the planner if you need to find a suitable person.
 
@@ -51,7 +51,7 @@ Hover over a red number or tap it. Under **Subject**, **+3** means three more su
 1. Search by area and subject. Confirm days, hours and preferences with the person. A nearby marker alone tells you little about suitability.
 2. Choose **Apply for Tutoring** on the intended row. The application opens in a new tab with details from that listing.
 3. If prompted to sign in, return to the listing after login and check that the correct person appears in the form.
-4. Check the details, review the privacy terms and submit the application once.
+4. Check both names and read the short privacy notice. The link opens the full policy in the same language. Submit the application once.
 
 > **Why does my screen look different?** If you manage the board (are logged in as admin WordPress account), you may see **Edit** instead of **Apply for Tutoring**. Teachers viewing teachers and students viewing students see **Unable to Register**. A signed-out visitor goes to login.
 
@@ -92,14 +92,16 @@ Use the steps on the next page before making someone visible to the public.
 
 ### Help a new teacher or student get started
 
-After registration, the person waits for an approval email. If they are still waiting, ask the person responsible for approvals to check their account under **Users**. Check one person at a time. An older account may belong to someone who no longer wants lessons.
+**“I saw a blue check mark. Can I sign in?”** The check mark means the registration request was received. Ask the person to choose **Go to home** and wait for the approval email. They do not need to register again.
+
+**“I haven’t received the email.”** Ask them to check their spam folder. If they are still waiting, ask the person responsible for approvals to check their account under **Users**. Check one person at a time. An older account may belong to someone who no longer wants lessons.
 
 ### Check the profile together
 
 1. Open **Matching Management → Profile Management**. Search for the username. **Add a Teacher** and **Add a Student** open this list. For a new account, ask an administrator to use **Users → Add New User**.
 2. Check that the account is **Active**. Ask whether the person wants to participate now. Choose **Available for tutoring** only if they agree.
 3. Edit **Subjects and weekly hours** directly. Include every subject and day they want to keep. Check the start and end time in Korea.
-4. Ask separately whether they agree to show their username, subjects, hours and meeting area on the website. Tick the public listing box only with their permission. Enter up to four locations under **Preferred Area**. Each recognized area can appear on the map. For students, **Preferred Meeting Place** means the type of venue, such as a café. Keep home addresses private.
+4. Agreeing to the registration terms does not give permission to publish a profile. Ask separately whether they agree to show their username, subjects, hours and meeting area on the website. Tick the public listing box only with their permission. Enter up to four locations under **Preferred Area**. Each recognized area can appear on the map. For students, **Preferred Meeting Place** means the type of venue, such as a café. Keep home addresses private.
 5. Click **Save and sync profile**. Check whether the person now appears on the correct board. For a missing entry, look for details still needed on their profile.
 
 ### Which route should you use?

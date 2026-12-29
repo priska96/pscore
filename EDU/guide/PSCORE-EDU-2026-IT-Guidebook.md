@@ -4,7 +4,7 @@
 
 **Audience:** IT interns and website administrators  
 **Access:** [EDU WordPress admin](https://edu.pscore.org/wp-admin/) and the EDU FTP account  
-**Document version:** 2.2 — 29 December 2026
+**Document version:** 2.3 — 29 December 2026
 
 ---
 
@@ -392,6 +392,8 @@ The PSCORE site uses custom KBoard skins, including:
 - `first-real-estate`
 - `default-pscore-comment`
 
+Shared editor styles live in `kboard/template/css/pscore-editor.css`. The Lesson editor translates field labels in `skin/pscore-class/editor.php`. Check **KBoard → Dashboard → Custom CSS** for older overrides that hide labels or insert English text. Back up the field and remove only confirmed duplicates.
+
 Do not move KBoard CSS fixes into the EDU theme. KBoard editor, skin, and comment behavior belongs in the KBoard/KBoard-Comments plugin files.
 
 ### KBoard editor and comments modernization
@@ -479,6 +481,10 @@ The English form:
 - links to the English Privacy Policy,
 - contains responsive mobile spacing and normal-weight labels.
 
+### Check the privacy notice
+
+The grey box belongs to the form. Keep a short explanation and a link to the full policy in the same language. Open both links as a signed-in applicant. Form templates and page text live in WordPress, so uploading theme files alone cannot update them.
+
 ### Common error
 
 If the English page shows the Korean form, inspect the Shortcode block. It must point to the English form ID `4730`, not Korean form `136`.
@@ -514,7 +520,8 @@ The maintained plugins use:
 
 - membership registration fields: WP-Members / PSCORE Member Registration code and configured fields,
 - Cosmosfarm member settings: **Member Registration → Settings**,
-- privacy/terms: the dedicated Cosmosfarm admin pages and WordPress pages,
+- registration terms under **Pages → User Agreement** (KO 288, EN 4708),
+- full privacy text under **Pages → Privacy Policy** (KO 295, EN 4703),
 - matching: **Matching Management**,
 - role permissions: **User Role Editor**,
 - menu behavior: **Appearance → Menus** plus dynamic member menu logic.
@@ -531,6 +538,18 @@ Create accounts under **Users → Add New User** and select the teacher or stude
 | Find a Student | 6 |
 
 An account can exist without a public listing. Confirm participation individually. The Area column shows matching locations. The planner compares the pair’s preferred areas independently of the map view.
+
+### Registration and sign-in
+
+Use a private window to test the public experience. Compare the Korean and English pages on a phone and a desktop. The steps below describe the updated theme and registration plugin. Check which versions are deployed before investigating a difference.
+
+![Guest confirmation while staff approval is required. Go to home returns the applicant to the same language.](assets/registration-received.png)
+
+**After registration.** With moderation enabled, signed-out visitors see the check mark, approval message and one home button on pages 437 (KO) and 4666 (EN). This message describes the registration process. Anyone can open the URL, so verify the individual account under **Users**. Signed-in visitors see **My Page** and the home button. Keep the confirmation image and button blocks when editing these pages.
+
+**Login.** Click the top menu link while signed out. The theme opens a dialog. Direct login links and restricted pages can open the separate sign-in page. A failed dialog submission should reopen it with one readable error. Test with empty fields. Check **Find ID** in both languages.
+
+**Where to look.** The EDU theme handles menu links in `blocks.php` and `functions.php`, the dialog in `site.js` and error styling in `member.css`. PSCORE Member Registration adapts the confirmation blocks. The member plugin handles account recovery labels and login messages.
 
 ### Account approval and profile synchronization
 
@@ -670,7 +689,7 @@ To check whether matching is available, look for **Matching Management → Match
 | Tutoring form fields | Contact → Contact Forms → correct language form |
 | Privacy policy text in form | Correct Contact Form 7 form |
 | Teacher/student search layout | Directory/shortcode wrapper, KBoard skin, theme directory CSS |
-| Member login/registration | WP-Members / Cosmosfarm plugin admin |
+| Member login/registration | WP-Members, PSCORE Member Registration and EDU theme dialogs |
 | Suggest or edit a tutoring pair | Matching Management → Match planner (section 11) |
 | Language relationships | Polylang → Languages and page Translation panel |
 | Theme-wide colors/layout | Appearance → Editor → Styles. Review the site-wide impact before saving. |
@@ -728,6 +747,10 @@ For missing match suggestions or reservations, see section 11.4.
 3. Check the installed plugin against the maintained version in section 13.
 4. Hard-refresh after cache purge.
 5. Remember that stored board names, post titles, user fields, and Korean content are intentionally not renamed.
+
+### Wrong language during registration
+
+The agreement box reads the published Gutenberg pages 288 and 4708. Check their Polylang pairing, then compare the box with the linked page. If it still shows the 2007 text, check the deployed registration plugin’s `template/layout.php`.
 
 ### Summernote editor is broken
 

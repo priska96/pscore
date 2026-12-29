@@ -22,7 +22,7 @@ const label=audience==='IT'?'IT Interns · Development and Maintenance':'EDU Int
    let chapter=node.tagName==='H2' && /^(?:\d+\.|Appendix)/.test(text);
    if(chapter && !/^Appendix [AC]/.test(text))title=text;
    const start=chapter && !/^Appendix [AC]/.test(text);
-   if(!main || start || (node.tagName==='H3' && /^(Old and new homepage|Responsive behavior|Footer$|Creating or editing|Important KBoard|Editing the form|Help a new teacher|Account approval and profile|11\.3|11\.4)/.test(text)) || node.querySelector('img[src*="06-gutenberg"]')){
+   if(!main || start || (node.tagName==='H3' && /^(Old and new homepage|Responsive behavior|Footer$|Creating or editing|Important KBoard|Editing the form|Help a new teacher|Registration and sign-in|Account approval and profile|11\.3|11\.4)/.test(text)) || node.querySelector('img[src*="06-gutenberg"]')){
      const section=document.createElement('section');
      document.body.append(section);
      section.innerHTML='<header><b>PSCORE EDU</b><span></span></header><main></main><footer><span>'+label+'  /  2026</span><b></b></footer>';
@@ -43,7 +43,7 @@ const label=audience==='IT'?'IT Interns · Development and Maintenance':'EDU Int
    main.append(node);
  }
  const cover=pages[0];cover.className='cover';
- cover.querySelector('header span').textContent='29 December 2026   /   Edition 2.2';
+ cover.querySelector('header span').textContent='29 December 2026   /   Edition 2.3';
  cover.querySelector('main').insertAdjacentHTML('beforeend','<h3>Contents</h3><nav></nav>');
  for(const [id,text,n] of links){
    const a=document.createElement('a');a.href='#'+id;a.textContent=text;

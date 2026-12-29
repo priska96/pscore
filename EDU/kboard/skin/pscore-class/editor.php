@@ -1,9 +1,30 @@
+<?php
+$language = function_exists('pll_current_language') ? pll_current_language('slug') : substr(get_locale(), 0, 2);
+$lesson_labels = array(
+	'author'   => 'Author',
+	'student'  => 'Student',
+	'tutor'    => 'Tutor',
+	'subject'  => 'Subject',
+	'date'     => 'Date',
+	'sessions' => 'Sessions',
+	'location' => 'Location',
+	'duration' => 'Duration',
+	'contents' => 'Lesson Comments',
+	'review'   => 'Opinion & Review',
+);
+?>
 <div id="kboard-default-editor">
 	<form class="kboard-form" method="post" action="<?php echo $url->getContentEditorExecute()?>" enctype="multipart/form-data" onsubmit="return kboard_editor_execute(this);">
 		<?php $skin->editorHeader($content, $board)?>
 		
 		<?php foreach($board->fields()->getSkinFields() as $key=>$field):?>
-			<?php echo $board->fields()->getTemplate($field, $content, $boardBuilder)?>
+			<?php
+			$meta_key = $field['meta_key'] ?? '';
+			if ($language === 'en' && isset($lesson_labels[$meta_key])) {
+				$field['field_name'] = $lesson_labels[$meta_key];
+			}
+			echo $board->fields()->getTemplate($field, $content, $boardBuilder);
+			?>
 		<?php endforeach?>
 		
 		<div class="kboard-control">

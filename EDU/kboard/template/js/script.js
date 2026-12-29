@@ -58,7 +58,7 @@ jQuery(document).ready(function(){
 						['para', ['ul', 'ol', 'paragraph']],
 						['height', ['height']],
 						['table', ['table']],
-						['insert', ['link', 'video', 'hr', 'media']],
+						['insert', ['link', 'hr', 'media']],
 						['view', ['fullscreen', 'codeview']],
 						['help', ['help']]
 					],

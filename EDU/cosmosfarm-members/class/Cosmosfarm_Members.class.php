@@ -594,6 +594,13 @@ final class Cosmosfarm_Members {
 		return $args;
 	}
 	
+	private function username_recovery_label(){
+		$language = function_exists('pll_current_language') ? pll_current_language('slug') : '';
+		$language = $language ?: substr(get_locale(), 0, 2);
+		$labels = array('ko' => '아이디 찾기', 'en' => 'Forgot Username');
+		return $labels[$language] ?? __('Forgot Username', 'cosmosfarm-members');
+	}
+
 	public function login_form_buttons($args, $action){
 		global $wpmem;
 		
@@ -601,7 +608,7 @@ final class Cosmosfarm_Members {
 			case 'login'; $button_text = $wpmem->get_text("login_button"); break;
 			case 'pwdreset'; $button_text = $wpmem->get_text("pwdreset_button"); break;
 			case 'pwdchange'; $button_text = $wpmem->get_text("pwdchg_button"); break;
-			case 'getusername'; $button_text = $wpmem->get_text("username_button"); break;
+			case 'getusername'; $button_text = esc_attr($this->username_recovery_label()); break;
 		}
 		
 		if($action == 'login'){
@@ -864,6 +871,11 @@ final class Cosmosfarm_Members {
 	}
 	
 	public function msg_dialog_arr($args, $toggle){
+		// WP-Members may already have rendered login_failed() inside this message.
+		if ($toggle === 'loginfailed' && strpos($args['msg'] ?? '', 'class="cosmosfarm-members-form loginfailed"') !== false) {
+			$args['div_before'] = $args['div_after'] = '';
+			return $args;
+		}
 		$args['div_before'] = "<div class=\"cosmosfarm-members-form {$toggle}\"><div class=\"message\">";
 		$args['div_after'] = '</div></div>';
 		return $args;
@@ -982,8 +994,8 @@ final class Cosmosfarm_Members {
 		$args['register_required'] = '<span class="req">*</span>'.__('Required', 'cosmosfarm-members');
 		$args['username_email'] = __('Email', 'cosmosfarm-members');
 		$args['username_link_before'] = '';
-		$args['username_link'] = __('Forgot Username', 'cosmosfarm-members');
-		$args['username_button'] = __('Forgot Username', 'cosmosfarm-members');
+		$args['username_link'] = $this->username_recovery_label();
+		$args['username_button'] = $this->username_recovery_label();
 		$args['usernamefailed'] = __('Email address does not exist.', 'cosmosfarm-members');
 		$args['usernamesuccess'] = __('An email was sent to %s with your username.', 'cosmosfarm-members');
 		

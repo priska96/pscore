@@ -1010,6 +1010,7 @@ function kboard_style(){
 		wp_enqueue_style("kboard-skin-{$skin_name}", $skin->url($skin_name, 'style.css'), array(), $style_version);
 	}
 	
+	wp_enqueue_style('kboard-pscore-editor', KBOARD_URL_PATH . '/template/css/pscore-editor.css', array(), filemtime(__DIR__ . '/template/css/pscore-editor.css'));
 	wp_register_style('kboard-jquery-flick-style', KBOARD_URL_PATH . '/template/css/jquery-ui.css', array(), '1.12.1');
 }
 add_action('wp_enqueue_scripts', 'kboard_style', 999);
@@ -1020,7 +1021,7 @@ add_action('kboard_switch_to_blog', 'kboard_style');
  */
 function kboard_scripts(){
 	wp_enqueue_script('jquery');
-	wp_enqueue_script('kboard-script', KBOARD_URL_PATH . '/template/js/script.js', array(), KBOARD_VERSION, true);
+	wp_enqueue_script('kboard-script', KBOARD_URL_PATH . '/template/js/script.js', array(), filemtime(__DIR__ . '/template/js/script.js'), true);
 	
 	// Tags Input 등록
 	wp_register_style('tagsinput', KBOARD_URL_PATH . '/assets/tagsinput/jquery.tagsinput.css', array(), '1.3.3');

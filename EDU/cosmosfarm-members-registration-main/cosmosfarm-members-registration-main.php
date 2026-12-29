@@ -198,17 +198,52 @@ function my_reg_redirect($fields){
 	exit;
 }
 
-/**
- * 회원가입 완료 페이지는 로그아웃된 사용자만 볼 수 있다. (로그인 사용자는 홈으로)
- */
+// Keep the page's Gutenberg banner, membership navigation and confirmation image.
+function pscore_pending_registration_block($html, $block) {
+    if (!is_page([437, 4666]) || !is_main_query() || !in_the_loop() || is_user_logged_in()
+        || !function_exists('wpmem_is_enabled') || !wpmem_is_enabled('mod_reg')) {
+        return $html;
+    }
+    $en = is_page(4666);
+    $classes = explode(' ', $block['attrs']['className'] ?? '');
+    if ($block['blockName'] === 'core/heading' && str_contains($html, 'class="sub-txt"')) {
+        $title = $en ? 'Registration received' : '회원가입 신청 완료';
+        $thanks = $en ? 'Thank you for registering with PSCORE.' : '성통만사에 가입 신청해 주셔서 감사합니다.';
+        return preg_replace('~(<h2\\b[^>]*>).*?(</h2>)~s', '$1'.$title.' <span class="sub-txt">'.$thanks.'</span>$2', $html);
+    }
+    if (in_array('reg-title', $classes, true)) {
+        return preg_replace('~(<h3\\b[^>]*>).*?(</h3>)~s', '$1'.($en ? 'Your account is awaiting approval.' : '관리자 승인 대기 중입니다.').'$2', $html);
+    }
+    if (in_array('big-txt', $classes, true)) {
+        return '<p class="big-txt">'.($en ? 'We will email you when you can sign in.' : '승인 후 로그인할 수 있습니다. 승인 시 이메일로 알려드립니다.').'</p>';
+    }
+    if (in_array('edu-row', $classes, true) && str_contains($html, 'href="#edu-login"')) {
+        return '<div class="wp-block-buttons" style="max-width:260px;margin-inline:auto"><div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="'.
+            esc_url(home_url($en ? '/en/' : '/')).'">'.($en ? 'Go to home' : '홈으로 가기').'</a></div></div>';
+    }
+    return $html;
+}
+foreach (['heading', 'paragraph', 'group'] as $block_type) {
+    add_filter('render_block_core/'.$block_type, 'pscore_pending_registration_block', 10, 2);
+}
+
+// The login dialog is only rendered for guests.
 add_filter('the_content', 'pscore_added_page_content');
 function pscore_added_page_content($content){
-    if(is_page([437,4666]) && is_main_query() && in_the_loop() && function_exists('wpmem_is_enabled') && wpmem_is_enabled('mod_reg') && !is_user_logged_in()){
-        $en=is_page(4666);
-        return '<section class="wp-block-group"><h2>'.($en?'Registration received':'회원가입 신청 완료').'</h2><p>'.($en?'Your account is awaiting approval. We will email you when you can sign in.':'관리자 승인 후 로그인할 수 있습니다. 승인 시 이메일로 알려드립니다.').'</p><a href="'.esc_url(home_url($en?'/en/':'/')).'">'.($en?'Go to home':'홈으로').'</a></section>';
+    if (is_page([437,4666]) && is_main_query() && in_the_loop()) {
+        $en = is_page(4666);
+        if (is_user_logged_in()) {
+            $profile = function_exists('pll_get_post') ? pll_get_post(376, $en ? 'en' : 'ko') : 0;
+            $url = add_query_arg('a', 'edit', get_permalink($profile ?: ($en ? 4631 : 376)));
+            return preg_replace_callback('~(<a\b[^>]*\bhref=)"#edu-login"([^>]*>).*?</a>~is',
+                static function ($match) use ($url, $en) {
+                    return $match[1].'"'.esc_url($url).'"'.$match[2].($en ? 'My Page' : '마이페이지').'</a>';
+                }, $content);
+        }
+        return $content;
     }
 	global $post;
-	if($post instanceof WP_Post && ($post->ID == '437' || $post->ID == '337' || $post->ID == '374')){ // 회원가입 완료, 회원가입 화면
+	if($post instanceof WP_Post && ($post->ID == '337' || $post->ID == '374')){ // 회원가입 완료, 회원가입 화면
 		// Do not redirect Avada's authenticated live-builder preview. The
 		// preview uses the current page inside an iframe and must be allowed to
 		// render the login page even though the editor is logged in.

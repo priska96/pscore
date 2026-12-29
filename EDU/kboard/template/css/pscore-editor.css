@@ -1,0 +1,47 @@
+/* Summernote dialogs can be attached directly to the page body. */
+.note-modal { z-index: 99999 !important; }
+.note-modal-header { padding: 20px !important; }
+.note-modal-header .close { margin-top: 0 !important; }
+.note-input { background: #eee !important; height: 40px !important; padding: 10px !important; }
+.note-modal-footer { height: auto !important; text-align: right !important; }
+.note-modal-footer .note-btn { float: none !important; }
+.note-btn-primary { background: #333 !important; }
+.note-editor.note-frame .note-editing-area .note-codable { background: #f7f7f7 !important; }
+
+/* The skins control the responsive layout. */
+:is(#kboard-default-editor, #kboard-ocean-gallery-editor, #kboard-first-real-estate-editor) .kboard-attr-row {
+	box-sizing: border-box;
+	width: 100%;
+	background: white;
+	border: 1px solid #ddd;
+	margin-top: -1px;
+	padding: 5px 0;
+}
+:is(#kboard-default-editor, #kboard-ocean-gallery-editor, #kboard-first-real-estate-editor) .kboard-attr-row .attr-name {
+	background: #eee;
+	color: #333;
+	text-align: left;
+}
+:is(#kboard-default-editor, #kboard-ocean-gallery-editor, #kboard-first-real-estate-editor) .kboard-attr-row :is(input[type=text], select) {
+	max-width: 100%;
+	box-sizing: border-box;
+	border: none;
+	border-radius: 0;
+	background: #f7f7f7;
+	padding: 0 10px;
+	min-height: 28px;
+}
+:is(#kboard-default-editor, #kboard-ocean-gallery-editor, #kboard-first-real-estate-editor) .kboard-attr-row input[type=text] {
+	width: 100%;
+}
+#kboard-default-editor .kboard-attr-row textarea.editor-textarea {
+	background: #f7f7f7;
+	min-height: 150px;
+	padding: 10px;
+	width: 100%;
+	border: none;
+	box-sizing: border-box;
+}
+#kboard-default-editor .kboard-attr-row.kboard-attr-content { border: none; margin-top: 0; }
+#kboard-default-editor .kboard-content { float: none; }
+#wp-kboard_content-media-buttons button { padding: 0 10px; }

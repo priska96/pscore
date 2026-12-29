@@ -2,6 +2,20 @@
 
 Use this workflow for any PSCORE WordPress site. The repository supplies code. An authorized UpdraftPlus backup supplies the database, pages, settings, installed plugins, themes and media for one site at one point in time. A development site reflects that snapshot until you apply newer code or migrations.
 
+## EDU quick start
+
+For **edu.pscore.org**, use the checked-in [EDU setup](EDU/local/README.md) with Docker Compose v2 and Python 3.9 or newer. Clone this repository, start Docker and put one trusted full UpdraftPlus export in `EDU/local/backups/`. Keep the original filenames for the database, plugins, themes, uploads and all split parts. Include the others archive for translations. Keep private backups out of Git.
+
+From the repository root, run:
+
+```sh
+python3 EDU/local/setup.py
+```
+
+Open [EDU](http://localhost:8081/) and [Mailpit](http://localhost:8026/). On subsequent starts use `docker compose -f EDU/local/compose.yaml up -d`. The script protects existing content and Docker volumes. The source directories are mounted directly. You can skip to [email testing](#5-test-edu-registration-email-with-mailpit).
+
+Sections 1–4 describe a separate manual sandbox for other PSCORE sites.
+
 ## 1. Prepare a private workspace
 
 Install Git and Docker with Compose v2. Obtain the approved backup set for the intended site and its WordPress, PHP and database versions. Prefer a sanitized copy with test accounts. Keep archives, personal data, database volumes and credentials outside Git and shared folders. Use a separate directory, Compose project, port and passwords for each site.
@@ -142,7 +156,7 @@ Use `docker compose stop` to pause and `docker compose up -d` to resume. Removin
 
 The example sandbox above uses port 8090 and discards mail through its mail guard. The following test applies to the EDU setup with Mailpit enabled. A successful mail call in the default sandbox produces no inbox message. Keep the guard in place until an isolated SMTP capture service is configured.
 
-On the configured EDU development site, open [WordPress](http://localhost:8081/) and [Mailpit](http://localhost:8026/). Confirm the local mail override sends only to Mailpit on port 1025 with forwarding disabled. A restored copy needs its own mail configuration. Never upload the local override to production.
+On the configured EDU development site, open [WordPress](http://localhost:8081/) and [Mailpit](http://localhost:8026/). Confirm the local mail override sends only to Mailpit on port 1025 with forwarding disabled. The EDU Compose file mounts the local mail override automatically. A manually restored copy needs its own configuration. Never upload the local override to production.
 
 1. Register a fictional applicant with a unique address ending in `@example.test`. With moderation and administrator notifications enabled, expect an applicant receipt and an administrator notification.
 2. In **Users → All Users**, choose **Activate** for that test account. Look for a third message confirming approval. Repeat with a second account in the other language. Both the receipt and approval email should follow the registration language, even if the administrator uses a different language. Check the sign-in link and remove the test accounts.

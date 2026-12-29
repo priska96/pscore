@@ -1,0 +1,68 @@
+name: edu-blocks
+services:
+  db:
+    image: mariadb:10.11
+    environment:
+      MARIADB_DATABASE: edu
+      MARIADB_USER: edu
+      MARIADB_PASSWORD: ${DB_PASS:?Missing local DB_PASS}
+      MARIADB_ROOT_PASSWORD: ${ROOT_PASS:?Missing local ROOT_PASS}
+    volumes:
+      - data:/var/lib/mysql
+
+  mailpit:
+    image: axllent/mailpit:v1.29
+    ports: ["127.0.0.1:8026:8025"]
+    networks: [default, front]
+  web:
+    image: wordpress:7.1.5-php8.4-apache
+    depends_on: [db, mailpit]
+    environment: &wp
+      WORDPRESS_TABLE_PREFIX: ${EDU_TABLE_PREFIX:-wp_}
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_USER: edu
+      WORDPRESS_DB_PASSWORD: ${DB_PASS:?Missing local DB_PASS}
+      WORDPRESS_DB_NAME: edu
+      WORDPRESS_CONFIG_EXTRA: |
+        define('WP_ENVIRONMENT_TYPE','local');
+        define('DISABLE_WP_CRON',true);
+        define('WP_HTTP_BLOCK_EXTERNAL',true);
+        define('AUTOMATIC_UPDATER_DISABLED',true);
+        define('WP_MEMORY_LIMIT','512M');
+        define('WP_HOME','http://localhost:8081');
+        define('WP_SITEURL','http://localhost:8081');
+    volumes: &mounts
+      - core:/var/www/html
+      - ./private/new:/var/www/html/wp-content
+      - ../tests:/tests:ro
+      - ./local-mailpit.php:/var/www/html/wp-content/mu-plugins/local.php:ro
+      - ./local-geocoding.php:/var/www/html/wp-content/mu-plugins/local-geocoding.php:ro
+      - ../themes/edu:/var/www/html/wp-content/themes/edu:ro
+      - ../cosmosfarm-members:/var/www/html/wp-content/plugins/cosmosfarm-members:ro
+      - ../cosmosfarm-members-registration-main:/var/www/html/wp-content/plugins/cosmosfarm-members-registration-main:ro
+      - ../cosmosfarm-members-migration:/var/www/html/wp-content/plugins/cosmosfarm-members-migration:ro
+      - ../cosmosfarm-pscore:/var/www/html/wp-content/plugins/cosmosfarm-pscore:ro
+      - ../kboard:/var/www/html/wp-content/plugins/kboard:ro
+      - ../kboard-comments:/var/www/html/wp-content/plugins/kboard-comments:ro
+      - ../pscore-share-buttons:/var/www/html/wp-content/plugins/pscore-share-buttons:ro
+  proxy:
+    image: nginx:alpine
+    networks: [front, default]
+    depends_on: [web]
+    ports: ["127.0.0.1:8081:80"]
+    volumes:
+      - ./site.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./geocoding.conf:/etc/nginx/conf.d/geocoding.conf:ro
+  cli:
+    image: wordpress:cli-php8.4
+    profiles: [tools]
+    user: "33:33"
+    environment: *wp
+    volumes: *mounts
+networks:
+  front: {}
+  default:
+    internal: true
+volumes:
+  data:
+  core:

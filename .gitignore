@@ -32,3 +32,7 @@ wp-config.php
 debug.log
 backup_*-db*
 EDU/edu-deployment.zip
+
+# Private EDU UpdraftPlus restore input
+/EDU/local/backups/*
+!/EDU/local/backups/.gitkeep

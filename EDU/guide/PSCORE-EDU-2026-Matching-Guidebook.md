@@ -16,15 +16,15 @@ A teacher has applied to help a particular student. You already have a potential
 
 If a student needs a teacher and has no candidate yet, start with the directory and the planner.
 
-| What you need | Where to go |
-|---|---|
-| See what applicants see | [EDU website](https://edu.pscore.org/) → Find a Teacher or Find a Student |
-| Review an application | EDU mailbox. See chapter 3. |
-| Check a person’s availability | [WordPress admin](https://edu.pscore.org/wp-admin/) → Matching Management → Profile Management |
-| Find a candidate | **Matching Management → Match planner** |
-| Record an agreed pair | **Manual match** in the planner |
-| Continue unfinished work | **Edit drafts** in the planner |
-| Change a lesson or close a placement | **Matching Management** → open the existing record |
+| What you need                        | Where to go                                                                                    |
+| ------------------------------------ | ---------------------------------------------------------------------------------------------- |
+| See what applicants see              | [EDU website](https://edu.pscore.org/) → Find a Teacher or Find a Student                      |
+| Review an application                | EDU mailbox. See chapter 3.                                                                    |
+| Check a person’s availability        | [WordPress admin](https://edu.pscore.org/wp-admin/) → Matching Management → Profile Management |
+| Find a candidate                     | **Matching Management → Match planner**                                                        |
+| Record an agreed pair                | **Manual match** in the planner                                                                |
+| Continue unfinished work             | **Edit drafts** in the planner                                                                 |
+| Change a lesson or close a placement | **Matching Management** → open the existing record                                             |
 
 ### What you need before starting
 
@@ -53,7 +53,7 @@ Hover over a red number or tap it. Under **Subject**, **+3** means three more su
 3. If prompted to sign in, return to the listing after login and check that the correct person appears in the form.
 4. Check the details, review the privacy terms and submit the application once.
 
-> **Why does my screen look different?** If you manage the board, you may see **Edit** instead of **Apply for Tutoring**. Teachers viewing teachers and students viewing students see **Unable to Register**. A signed-out visitor goes to login.
+> **Why does my screen look different?** If you manage the board (are logged in as admin WordPress account), you may see **Edit** instead of **Apply for Tutoring**. Teachers viewing teachers and students viewing students see **Unable to Register**. A signed-out visitor goes to login.
 
 ## 3. Follow an application from form to inbox
 
@@ -81,12 +81,12 @@ Sending the form does not book a lesson. You can arrange lessons by email. If yo
 
 ### Where to correct information
 
-| Detail | Where to change it |
-|---|---|
-| Subjects, regular hours or meeting area | **Matching Management → Profile Management**. Search for the username and open it. |
-| An old or duplicate listing | Review the current details with the person before saving. Older entries are set aside. |
+| Detail                                                      | Where to change it                                                                                              |
+| ----------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| Subjects, regular hours or meeting area                     | **Matching Management → Profile Management**. Search for the username and open it.                              |
+| An old or duplicate listing                                 | Review the current details with the person before saving. Older entries are set aside.                          |
 | Agreed hours, dates, meeting place or subjects for one pair | Open that match in **Matching Management**. Review the listing separately if general availability also changed. |
-| A teacher appears as a student, or a menu is missing | Tell your team lead which username or menu needs checking. |
+| A teacher appears as a student, or a menu is missing        | Tell your team lead which username or menu needs checking.                                                      |
 
 Use the steps on the next page before making someone visible to the public.
 
@@ -104,10 +104,10 @@ After registration, the person waits for an approval email. If they are still wa
 
 ### Which route should you use?
 
-| What the person wants | What to do |
-|---|---|
-| Help finding a match privately | Leave the public box unticked. Use **Manual match** once the account is active and the person is available. |
-| A public listing | Check consent, subjects, hours and meeting area. The planner can consider the person once their listing appears. |
+| What the person wants              | What to do                                                                                                                      |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| Help finding a match privately     | Leave the public box unticked. Use **Manual match** once the account is active and the person is available.                     |
+| A public listing                   | Check consent, subjects, hours and meeting area. The planner can consider the person once their listing appears.                |
 | A break or an end to participation | Choose **Temporarily unavailable** or **No longer participating** and save. Check existing lessons separately with both people. |
 
 **Where members give permission.** Teachers and students can opt in when registering or later on **My Page**. Under **Tutoring availability** (수업 참여 여부), tick “I agree to publish my username, subjects, weekly hours and meeting area on the tutoring board” and save. To withdraw, clear the box on **My Page** and click **Update**. Applying for tutoring alone gives no permission to publish.
@@ -130,11 +130,11 @@ The planner uses the closest combination of **Preferred Area** locations. The �
 2. Read **Suggested teacher** for the username, shared subjects, distance and first free hour in Korea. Point at a shortened line to read it in full.
 3. If you see **Check manually**, review the warning before choosing a teacher. Another student may already have the closest teacher.
 
-| To do this | Choose |
-|---|---|
-| Save the teacher you chose for one student | **Action → Create and edit draft** |
-| Save all automatic suggestions | **Create all suggested drafts**. This ignores individual changes to the lists. |
-| Review previous choices | **Edit drafts** |
+| To do this                                 | Choose                                                                         |
+| ------------------------------------------ | ------------------------------------------------------------------------------ |
+| Save the teacher you chose for one student | **Action → Create and edit draft**                                             |
+| Save all automatic suggestions             | **Create all suggested drafts**. This ignores individual changes to the lists. |
+| Review previous choices                    | **Edit drafts**                                                                |
 
 ### Why the nearest teacher may be missing
 
@@ -173,13 +173,13 @@ All times are **Korea Standard Time (KST)**. Each selection is a recurring one-h
 
 A maths teacher is available Monday 09:00–18:00. You save a draft with student A for Monday 09:00–10:00.
 
-| New request | Decision |
-|---|---|
-| Student B, Monday 09:00–10:00 | The teacher is busy, even if B needs a different subject. |
-| Student B, Monday 10:00–11:00 | Possible. The first lesson ends at 10:00. Allow travel time if the locations differ. |
-| Student C, Monday 13:00–14:00 | Possible. The teacher can teach maths again. |
-| Student A, English with another teacher at 09:00 | A is already busy. Find another hour for English. |
-| Tuesday 09:00–10:00 | Independent of Monday. Both people must be available on Tuesday. |
+| New request                                      | Decision                                                                             |
+| ------------------------------------------------ | ------------------------------------------------------------------------------------ |
+| Student B, Monday 09:00–10:00                    | The teacher is busy, even if B needs a different subject.                            |
+| Student B, Monday 10:00–11:00                    | Possible. The first lesson ends at 10:00. Allow travel time if the locations differ. |
+| Student C, Monday 13:00–14:00                    | Possible. The teacher can teach maths again.                                         |
+| Student A, English with another teacher at 09:00 | A is already busy. Find another hour for English.                                    |
+| Tuesday 09:00–10:00                              | Independent of Monday. Both people must be available on Tuesday.                     |
 
 ### Before you save
 
@@ -194,15 +194,15 @@ A maths teacher is available Monday 09:00–18:00. You save a draft with student
 
 Open the match in **Matching Management**. Choose the action below. If you have already published the match, click **Update** to save any changes.
 
-| Situation | Action and effect |
-|---|---|
-| Waiting for agreement | Keep a draft. It reserves availability in the planner. The public map stays unchanged. |
-| Pair confirmed | Publish with **Matching in progress (매칭중)**. Check the public results for remaining subjects and hours. |
-| Lessons have started | Update to **Classes in progress (수업중)**. Reservations continue. |
-| Schedule changes | Replace the old hours, save and reopen. Confirm the new schedule with both people. |
-| Only one subject ends | Remove that subject and its unused hours. Keep the other lessons active. |
-| All lessons end | Enter the end date, select **Classes completed (수업종료)** and update. Keep the record for history. |
-| An unused draft falls through | Move that draft to **Trash** to release its reservation. |
+| Situation                     | Action and effect                                                                                          |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| Waiting for agreement         | Keep a draft. It reserves availability in the planner. The public map stays unchanged.                     |
+| Pair confirmed                | Publish with **Matching in progress (매칭중)**. Check the public results for remaining subjects and hours. |
+| Lessons have started          | Update to **Classes in progress (수업중)**. Reservations continue.                                         |
+| Schedule changes              | Replace the old hours, save and reopen. Confirm the new schedule with both people.                         |
+| Only one subject ends         | Remove that subject and its unused hours. Keep the other lessons active.                                   |
+| All lessons end               | Enter the end date, select **Classes completed (수업종료)** and update. Keep the record for history.       |
+| An unused draft falls through | Move that draft to **Trash** to release its reservation.                                                   |
 
 ### When something goes wrong
 

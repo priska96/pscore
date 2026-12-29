@@ -2,6 +2,16 @@
 namespace PSCORE;
 defined('ABSPATH') || exit;
 
+add_action('post_submitbox_misc_actions', static function ($post) {
+    if ($post->post_type !== 'pscore_matching') return;
+    $title = tr('No automatic notifications', '자동 알림이 발송되지 않습니다');
+    $message = tr(
+        'Saving or publishing a match does not notify the student or teacher. Please contact both participants manually to confirm the lesson details.',
+        '매칭을 저장하거나 발행해도 학생과 선생님에게 알림이 발송되지 않습니다. 두 분께 각각 직접 연락하여 수업 내용을 확인해 주세요.'
+    );
+    echo '<div class="misc-pub-section pscore-match-notice"><strong>' . esc_html($title) . '</strong><br>' . esc_html($message) . '</div>';
+});
+
 function subject_labels() {
     $labels=[
         '수학'=>'Math', '영어'=>'English', '과학'=>'Science', '회화'=>'Conversation',

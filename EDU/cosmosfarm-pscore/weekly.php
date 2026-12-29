@@ -91,14 +91,15 @@ add_action('wp_ajax_pscore_week',static function(){
 
 add_action('add_meta_boxes_pscore_matching',static function(){
     if (!current_user_can('manage_options')) return;
-    add_meta_box('pscore-week',tr('Weekly lessons (KST)','주간 수업 시간 (한국 시간)'),static function($post){
+    // Use a fresh panel ID so saved above-title layouts do not precede the participant fields.
+    add_meta_box('pscore-weekly-lessons',tr('Weekly lessons (KST)','주간 수업 시간 (한국 시간)'),static function($post){
         wp_nonce_field('pscore_week_'.$post->ID,'pscore_week',false);
         $saved=weekly_slots(get_post_meta($post->ID,'_pscore_slots',true));
-        echo '<p>'.esc_html(tr('Choose one or more hours. Hold Ctrl or ⌘ to select separate times.','한 시간 이상 선택하세요. 여러 시간은 Ctrl 또는 ⌘ 키로 선택하세요.')).'</p>';
-        echo '<select aria-label="KST" multiple size="7" style="width:100%" name="pscore_slots[]" id="pscore-slots">';
+        echo '<p>'.esc_html(tr('Select both Student Username and Teacher Username first. Then choose the agreed weekly lesson hours from their shared availability in Korean time. Hold Ctrl or ⌘ to select multiple hours.','먼저 학생과 선생님의 아이디를 모두 선택하세요. 두 사람의 공통 가능 시간 중 매주 수업할 시간을 선택하세요. 여러 시간은 Ctrl 또는 ⌘ 키로 선택하세요.')).'</p>';
+        echo '<select aria-label="KST" disabled hidden multiple size="7" style="width:100%" name="pscore_slots[]" id="pscore-slots">';
         foreach (range(0,167) as $hour) printf('<option value="%d"%s>%s</option>',$hour,selected(in_array($hour,$saved,true),true,false),esc_html(slot_label($hour)));
         echo '</select><p role="status" id="pscore-time-note"></p>';
-    },'pscore_matching','normal','high');
+    },'pscore_matching','normal','low');
 });
 
 add_filter('manage_pscore_matching_posts_columns',static function($columns){

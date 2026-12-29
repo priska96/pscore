@@ -2,13 +2,36 @@
 add_action('init', 'pscore_register_post_type');
 function pscore_register_post_type(){
 	register_post_type('pscore_matching', array(
-		'labels'  => array('name'=>edu_matching_label('매칭 관리'), 'singular_name'=>edu_matching_label('매칭 관리')),
-		'supports' => array('title', 'thumbnail', 'excerpt', 'custom-fields'),
+		'labels' => array(
+            'name' => \PSCORE\tr('Student–Teacher Matches','학생·선생님 매칭 목록'),
+            'all_items' => \PSCORE\tr('Student–Teacher Matches','학생·선생님 매칭 목록'),
+            'search_items' => \PSCORE\tr('Search Matches','매칭 검색'),
+            'not_found' => \PSCORE\tr('No matches found.','매칭 결과가 없습니다.'),
+            'not_found_in_trash' => \PSCORE\tr('No matches found in Trash.','휴지통에 매칭이 없습니다.'),
+            'menu_name' => edu_matching_label('매칭 관리'),
+            'singular_name' => \PSCORE\tr('Match','매칭'),
+            'add_new' => \PSCORE\tr('Add Match','매칭 추가'),
+            'add_new_item' => \PSCORE\tr('Add Match','매칭 추가'),
+            'edit_item' => \PSCORE\tr('Edit Match','매칭 수정'),
+            'new_item' => \PSCORE\tr('New Match','새 매칭'),
+        ),
+        'supports' => array('title', 'thumbnail', 'excerpt', 'custom-fields'),
 		'public'  => false,
 		'show_ui' => true,
         'capabilities' => array_fill_keys(['edit_post','read_post','delete_post','edit_posts','edit_others_posts','publish_posts','read_private_posts','create_posts','delete_posts','edit_published_posts','edit_private_posts','delete_private_posts','delete_published_posts','delete_others_posts'], 'manage_options'),
 	));
 }
+
+// Keep the existing excerpt storage and WordPress save handling.
+add_action('add_meta_boxes_pscore_matching', static function () {
+    remove_meta_box('postexcerpt', 'pscore_matching', 'normal');
+    add_meta_box('postexcerpt', \PSCORE\tr('Internal Notes', '내부 메모'), static function ($post) {
+        $hint = \PSCORE\tr('For staff follow-up, such as a call to confirm lesson times. These notes do not appear on the tutoring boards.',
+            '수업 시간 확인 전화 등 담당자의 후속 조치를 기록하세요. 이 메모는 과외 게시판에 표시되지 않습니다.');
+        echo '<label for="excerpt">' . esc_html($hint) . '</label>';
+        echo '<textarea class="widefat" rows="4" name="excerpt" id="excerpt">' . esc_textarea($post->post_excerpt) . '</textarea>';
+    }, 'pscore_matching', 'normal', 'low');
+}, 20);
 
 add_filter('manage_pscore_matching_posts_columns', 'pscore_matching_columns');
 function pscore_matching_columns($columns){

@@ -49,10 +49,10 @@ jQuery(function ($) {
     function refreshTimes() {
         const request = ++version;
         const selected = new Set(Array.from(hours.selectedOptions, o => o.value));
-        hours.disabled = true; hours.style.display = "none";
-        note.text(ko ? '학생과 선생님을 선택하세요.' : 'Select both usernames.');
+        hours.disabled = true; hours.hidden = true;
+        note.text('');
         if (!student.val() || !teacher.val()) return;
-        note.text('…');
+        note.text(ko ? '공통 가능 시간을 확인하고 있습니다…' : 'Checking shared availability…');
         $.post(ajaxurl, {action:'pscore_week', id:$('#post_ID').val(), pscore_week:$('#pscore_week').val(),
             student:student.val(), teacher:teacher.val()}).done(result => {
             if (version !== request) return;
@@ -60,7 +60,7 @@ jQuery(function ($) {
             const choices = options.filter(o => open.includes(Number(o.value)));
             hours.replaceChildren(...choices);
             for (const option of choices) option.selected = selected.has(option.value);
-            hours.disabled = !open.length; hours.style.display = open.length ? "" : "none";
+            hours.disabled = !open.length; hours.hidden = !open.length;
             note.text(!open.length ? (ko ? '공통 시간이 없습니다.' : 'No shared time available.') :
                 confirm ? (ko ? '가능 시간을 양쪽에 확인하세요.' : 'Flexible or missing hours. Confirm times with both people.') : '');
         }).fail(() => {

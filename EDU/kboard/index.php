@@ -283,13 +283,6 @@ function kboard_list(){
 	else{
 		include_once 'class/KBoardListTable.class.php';
 		$table = new KBoardListTable();
-		/*
-		 if(isset($_POST['board_id']) && $table->current_action() == 'delete'){
-		 foreach($_POST['board_id'] as $key=>$value){
-		 $table->board->delete($value);
-		 }
-		 }
-		 */
 		$table->prepare_items();
 		include_once 'pages/kboard_list.php';
 	}

@@ -1,8 +1,8 @@
 <div class="kboard-attr-row <?php echo esc_attr($field['class'])?> <?php echo esc_attr($required)?>">
-	<label class="attr-name" for="kboard_option_region_name1"><span class="field-name"><?php echo esc_html($field_name)?></span> <!-- <span class="attr-required-text">*</span> --></label>
+	<label class="attr-name" for="kboard_option_region_name1"><span class="field-name"><?php echo esc_html($field_name)?></span></label>
 	<div class="attr-value">
 		<div class="attr-field-one-third region-name1">
-			<select name="kboard_option_region_name1" onchange="kboard_first_real_estate_code(this, 'sido')">
+			<select id="kboard_option_region_name1" name="kboard_option_region_name1" onchange="kboard_first_real_estate_code(this, 'sido')">
 				<option value="">시/도 선택</option>
 				<?php foreach(kboard_first_real_estate_sido() as $sido): $sido_summary = kboard_first_real_estate_sido_summary($sido->lowestAdmCodeNm);?>
 				<option value="<?php echo $sido_summary?>" data-code="<?php echo $sido->admCode?>"<?php if($content->option->region_name1 == $sido_summary):?> selected<?php endif?>><?php echo $sido_summary?></option>

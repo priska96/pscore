@@ -59,13 +59,11 @@ class KBVote {
 		if($args['user_id']){
 			$data['target_uid'] = intval($args['target_uid']);
 			$data['target_type'] = esc_sql($args['target_type']);
-			//$data['target_vote'] = esc_sql($args['target_vote']);
 			$data['user_id'] = intval($args['user_id']);
 		}
 		else{
 			$data['target_uid'] = intval($args['target_uid']);
 			$data['target_type'] = esc_sql($args['target_type']);
-			//$data['target_vote'] = esc_sql($args['target_vote']);
 			$data['ip_address'] = esc_sql($args['ip_address']);
 		}
 		
@@ -87,13 +85,11 @@ class KBVote {
 		if($args['user_id']){
 			$data['target_uid'] = intval($args['target_uid']);
 			$data['target_type'] = esc_sql($args['target_type']);
-			//$data['target_vote'] = esc_sql($args['target_vote']);
 			$data['user_id'] = intval($args['user_id']);
 		}
 		else{
 			$data['target_uid'] = intval($args['target_uid']);
 			$data['target_type'] = esc_sql($args['target_type']);
-			//$data['target_vote'] = esc_sql($args['target_vote']);
 			$data['ip_address'] = esc_sql($args['ip_address']);
 		}
 		

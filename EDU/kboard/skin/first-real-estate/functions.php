@@ -350,7 +350,6 @@ if(!function_exists('kboard_first_real_estate_skin_field')){
 				);
 			}
 
-// 			if(!isset($fields['member_week'])){
 				$fields['member_week'] = array(
 					'field_type' => 'checkbox',
 					'field_label' => '과외가능요일',
@@ -375,7 +374,6 @@ if(!function_exists('kboard_first_real_estate_skin_field')){
 					'show_document' => '1',
 					'close_button' => 'yes'
 				);
-// 			}
 
 			if(!isset($fields['member_lesson_start'])){
 				$fields['member_lesson_start'] = array(
@@ -448,7 +446,6 @@ if(!function_exists('kboard_first_real_estate_skin_field')){
 				);
 			}
 
-// 			if(!isset($fields['member_nation'])){
 				$fields['member_nation'] = array(
 					'field_type' => 'member_nation',
 					'field_label' => '국적',
@@ -464,7 +461,6 @@ if(!function_exists('kboard_first_real_estate_skin_field')){
 					'show_document' => '1',
 					'close_button' => 'yes'
 				);
-// 			}
 
 			if(!isset($fields['address'])){
 				$fields['address'] = array(
@@ -988,7 +984,6 @@ if(!function_exists('kboard_first_real_estate_keyword')){
 
 add_shortcode('kboard_first_real_estate_main_search', 'kboard_first_real_estate_main_search');
 function kboard_first_real_estate_main_search($atts){
-// 	$page_id = get_the_ID();
 	$html = '';
 
 	ob_start();

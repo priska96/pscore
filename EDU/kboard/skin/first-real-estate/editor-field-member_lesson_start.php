@@ -6,10 +6,10 @@ for($i=0; $i<=24; $i++){
 }
 ?>
 <div class="kboard-attr-row <?php echo esc_attr($field['class'])?> <?php echo esc_attr($required)?>">
-	<label class="attr-name" for="kboard_option_start_time"><span class="field-name"><?php echo esc_html($field_name)?></span> <!-- <span class="attr-required-text">*</span> --></label>
+	<label class="attr-name" for="kboard_option_member_lesson_start"><span class="field-name"><?php echo esc_html($field_name)?></span></label>
 	<div class="attr-value">
 		<div class="attr-field-half">
-			<select name="kboard_option_member_lesson_start">
+			<select id="kboard_option_member_lesson_start" name="kboard_option_member_lesson_start">
 				<option value="">선택</option>
 				<?php foreach($start_time as $time):?>
 				<option value="<?php echo $time['label']?>"<?php if($content->option->member_lesson_start == $time['label']):?> selected<?php endif?>><?php echo $time['label']?></option>

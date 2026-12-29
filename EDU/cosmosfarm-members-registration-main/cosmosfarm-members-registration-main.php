@@ -244,7 +244,6 @@ function pscore_default_registration_role($default_role){
  */
 add_action('wp_footer', 'pscore_footer');
 function pscore_footer(){
-	global $post;
 	?>
 	<script>
 	jQuery(document).ready(function(){
@@ -257,16 +256,4 @@ function pscore_footer(){
 	});
 	</script>
 	<?php
-	/*
-	if($post->ID == '134' && !is_user_logged_in()){ // 과외신청하기 페이지에서 비로그인일 경우 로그인창 표시
-		?>
-		<a href="#" id="absolute-login-modal" target="_self" data-toggle="modal" data-target=".login"></a>
-		<script>
-		jQuery(document).ready(function(){
-			jQuery('#absolute-login-modal').trigger( "click" );
-		});
-		</script>
-		<?php
-	}
-	*/
 }

@@ -3,7 +3,6 @@
  * @author https://www.cosmosfarm.com/
  */
 .cosmosfarm-members-form { display: block; margin: 0 auto; width: 50%; }
-/*.cosmosfarm-members-form:first-child { display: block; }*/
 
 .cosmosfarm-members-form form { margin: 0; padding: 0; }
 .cosmosfarm-members-form img { display: inline; border: 0; }
@@ -289,7 +288,6 @@ button.cosmosfarm-members-button:active { opacity: 0.7; }
 .cosmosfarm-members-subscription .subscription-description .subscription-first-price { color: #e91e63; }
 .cosmosfarm-members-subscription .subscription-description.subscription-type { margin: 0 0 10px 0; }
 .cosmosfarm-members-subscription .subscription-description.subscription-content p { margin: 0 0 10px 0 !important; }
-/*.cosmosfarm-members-subscription .subscription-description.subscription-content p:last-child { margin: 0 !important; }*/
 .cosmosfarm-members-subscription .subscription-description.subscription-content img { display: inline; margin: 0; vertical-align: middle; }
 .cosmosfarm-members-subscription .subscription-description.subscription-content .aligncenter { display: block; margin-right: auto; margin-left: auto; }
 .cosmosfarm-members-subscription .subscription-description.subscription-content .alignright { float:right; }

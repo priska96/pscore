@@ -9,7 +9,6 @@ class Cosmosfarm_Members_Migration_Admin_Controller {
 	
 	public function __construct(){
 		add_action('admin_post_cosmosfarm_members_migration_download', array($this, 'cosmosfarm_members_migration_download'));
-// 		add_action('admin_post_cosmosfarm_members_migration_upload', array($this, 'cosmosfarm_members_migration_upload'));
 		add_action('wp_ajax_cosmosfarm_members_migration_upload', array($this, 'cosmosfarm_members_migration_upload'));
 	}
 	
@@ -34,8 +33,6 @@ class Cosmosfarm_Members_Migration_Admin_Controller {
 			$columns[] = '이메일';
 			$columns[] = '메일링 가입';
 			$columns[] = '휴대전화';
-// 			$columns[] = '전화번호';
-// 			$columns[] = '일반/교사/학생유무';
 			$columns[] = '성별';
 			$columns[] = '직업';
 			$columns[] = '생년월일';
@@ -220,7 +217,6 @@ class Cosmosfarm_Members_Migration_Admin_Controller {
 										$user_id = wp_insert_user($userdata);
 									}
 									
-									// 									$error = array();
 									if($user_id && !is_wp_error($user_id)){
 										$args = array('ID'=>$user_id, 'user_email'=>$row[4]);
 										wp_update_user($args);
@@ -310,31 +306,19 @@ class Cosmosfarm_Members_Migration_Admin_Controller {
 											update_user_meta($user_id, 'member_lesson_consultation', 'agree');
 										}
 									}
-									// 									else{
-									// 										$error[] = $user_id;
-									// 									}
-									// 									$key_list[] = $user_login;
 								}
 							}
 						}
 						
 						fclose($handle);
 					}
-					// 					echo '<script>alert("CSV 파일을 업로드했습니다.");</script>';
 				}
-				else{
-					// 					echo '<script>alert("CSV 파일만 업로드 가능합니다.");</script>';
-				}
-			}
-			else{
-				// 				echo '<script>alert("파일 업로드에 실패했습니다");</script>';
 			}
 			
 			if($file && is_file($file)) unlink($file);
 		}
 		
 		wp_send_json(array('insert_count'=>intval($insert_count), 'total_count'=>intval($total_count), 'key'=>$key));
-		// 		wp_send_json(array('insert_count'=>intval($insert_count), 'total_count'=>intval($total_count), 'key'=>$key, 'error'=>$error, 'key_list'=>$key_list));
 		exit;
 	}
 }

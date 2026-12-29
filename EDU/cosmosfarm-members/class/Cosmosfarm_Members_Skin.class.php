@@ -247,7 +247,6 @@ class Cosmosfarm_Members_Skin {
 	}
 	
 	public function notifications(){
-		//global $post;
 		
 		$option = get_cosmosfarm_members_option();
 		$skin = $this;
@@ -283,7 +282,6 @@ class Cosmosfarm_Members_Skin {
 	}
 	
 	public function notifications_list(){
-		//global $post;
 		
 		$option = get_cosmosfarm_members_option();
 		$skin = $this;
@@ -329,7 +327,6 @@ class Cosmosfarm_Members_Skin {
 	}
 	
 	public function notifications_list_item($post_id, $item_type_default='default'){
-		//global $post;
 		
 		$option = get_cosmosfarm_members_option();
 		$skin = $this;
@@ -362,7 +359,6 @@ class Cosmosfarm_Members_Skin {
 	}
 	
 	public function messages(){
-		//global $post;
 		
 		$option = get_cosmosfarm_members_option();
 		$skin = $this;
@@ -413,7 +409,6 @@ class Cosmosfarm_Members_Skin {
 	}
 	
 	public function messages_list(){
-		//global $post;
 		
 		$option = get_cosmosfarm_members_option();
 		$skin = $this;
@@ -466,7 +461,6 @@ class Cosmosfarm_Members_Skin {
 	}
 	
 	public function messages_list_item($post_id, $item_type_default='default'){
-		//global $post;
 		
 		$option = get_cosmosfarm_members_option();
 		$skin = $this;
@@ -499,7 +493,6 @@ class Cosmosfarm_Members_Skin {
 	}
 	
 	public function orders(){
-		//global $post;
 		
 		$option = get_cosmosfarm_members_option();
 		$skin = $this;
@@ -535,7 +528,6 @@ class Cosmosfarm_Members_Skin {
 	}
 	
 	public function orders_list(){
-		//global $post;
 		
 		$option = get_cosmosfarm_members_option();
 		$skin = $this;
@@ -588,7 +580,6 @@ class Cosmosfarm_Members_Skin {
 	}
 	
 	public function orders_list_item($post_id, $item_type_default='default'){
-		//global $post;
 		
 		$option = get_cosmosfarm_members_option();
 		$skin = $this;
@@ -631,7 +622,6 @@ class Cosmosfarm_Members_Skin {
 	}
 	
 	public function users(){
-		//global $post;
 		
 		$option = get_cosmosfarm_members_option();
 		$skin = $this;
@@ -660,7 +650,6 @@ class Cosmosfarm_Members_Skin {
 	}
 	
 	public function users_list(){
-		//global $post;
 		
 		$option = get_cosmosfarm_members_option();
 		$skin = $this;
@@ -690,7 +679,6 @@ class Cosmosfarm_Members_Skin {
 	}
 	
 	public function users_list_item($user, $item_type_default='default'){
-		//global $post;
 		
 		$option = get_cosmosfarm_members_option();
 		$skin = $this;

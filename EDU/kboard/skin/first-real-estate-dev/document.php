@@ -3,21 +3,6 @@
 		<div class="kboard-document">
 			
 			<?php $media_list = kboard_first_real_estate_get_media_list($content->uid)?>
-			<?php /*
-			<div class="kboard-first-real-estate-image-gallery-wrap pc-gallery">
-				<?php if($media_list):?>
-				<div class="kboard-first-real-estate-image-gallery">
-					<!--<?php foreach($media_list as $media_item):?>
-					<div data-thumb="<?php echo kboard_resize($media_item->file_path, 200, 150)?>" data-src="<?php echo site_url($media_item->file_path)?>">
-						<img src="<?php echo kboard_resize($media_item->file_path, 800, 400)?>" alt="<?php echo esc_attr(basename($media_item->file_name))?>">
-					</div>
-					<?php endforeach?>
-				</div>
-				<?php else:?>
-				<div class="kboard-first-real-estate-no-image"></div>
-				<?php endif?>-->
-			</div>
-			*/?>
 			
 			<div class="kboard-title" itemprop="name">
 				<h1><?php echo $content->title?></h1>
@@ -319,9 +304,6 @@
 						
 					</tbody>
 				</table>
-				<?php /*
-				<?php echo $content->getDocumentOptionsHTML()?>
-				*/?>
 			</div>
 			
 			<div id="kboard-first-real-estate-wrap">

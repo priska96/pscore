@@ -903,16 +903,5 @@ function kboard_sanitize_csv_field($str){
 		$str = "'" . $str;
 	}
 	
-	// Escape double quotes by doubling them
-	//$str = str_replace('"', '""', $str);
-	
-	// Escape newlines to preserve data integrity
-	//$str = str_replace(array("\r\n", "\r", "\n"), " ", $str);
-	
-	// Enclose in double quotes if it contains commas or newlines (already handled above)
-	// if (strpos($str, ',') !== false || strpos($str, "\n") !== false || strpos($str, '"') !== false) {
-	//     $str = '"' . $str . '"';
-	// }
-	
 	return $str;
 }

@@ -1816,7 +1816,6 @@ class KBContent {
 		$url = new KBUrl();
 
 		$author_list_url = esc_url($url->set('mod', 'list')->set('author_id', $user_id)->toString());
-		// $author_comments_url = esc_url($url->getCommentsListWithAuthor($user_id));
 		
 		return '
 		<div class="kboard-author-dropdown">

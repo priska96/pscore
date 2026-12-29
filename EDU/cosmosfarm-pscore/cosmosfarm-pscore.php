@@ -26,7 +26,7 @@ function pscore_matching_admin_init(){
 add_filter('wp_get_nav_menu_items', 'pscore_nav_menu_items', 20, 3);
 function pscore_nav_menu_items($items, $menu, $args){
 	if(!is_admin()){
-		if($menu->slug == 'membership-logged-in'){ // || $menu->slug == 'top-menu-en'
+		if($menu->slug == 'membership-logged-in'){
 			foreach($items as $index=>$item){
 
 				if(is_user_logged_in()){
@@ -48,37 +48,13 @@ function pscore_nav_menu_items($items, $menu, $args){
 					}
 				}
 				else{
-					if($item->ID == '337'){ // 회원가입
-						//$items[$index]['url'] = '';
-					}
-					if($item->ID == '534'){ // 아이디 찾기
-						//$items[$index]->url = '/?page_id=521';
-					}
-					if($item->ID == '536'){ // 비번찾기
-						//$items[$index]->url = '/?page_id=523';
-					}
-
 					if($item->ID == '376'){ // 회원정보수정
 						unset($items[$index]);
 					}
 					if($item->ID == '342'){ // 회원탈퇴
 						unset($items[$index]);
 					}
-
-					/*
-					if($item->ID == '4739'){ // 회원정보수정
-						unset($items[$index]);
-					}
-					if($item->ID == '4718'){ // 회원탈퇴
-						unset($items[$index]);
-					}
-					*/
 				}
-			}
-		}
-		else if($menu->slug == 'top-menu-en'){
-			foreach($items as $index=>$item){
-				//print_r($item);
 			}
 		}
 		else if($menu->slug == 'membership-logged-in-en'){
@@ -123,77 +99,6 @@ function pscore__wp_get_nav_menu_items($items, $menu, $args){
 		}
 	}
 	return $items;
-}
-
-add_filter('wpmem_register_form_rows', 'pscore_register_form_rows_filter', 10, 2);
-function pscore_register_form_rows_filter($rows, $toggle){
-// 	 $rows['meta_key'] = array (
-// 	 'order'        => 1,
-// 	 'type'         => 'text',
-// 	 'value'        => '',
-// 	 'row_before'   => '',
-// 	 'label'        => '<label for="option_name" class="text">Field Label</label>',
-// 	 'field_before' => '<div class="div_text">',
-// 	 'field'        => '<input name="option_name" type="text" id="option_name" value="" class="textbox" />',
-// 	 'field_after'  => '</div>',
-// 	 'row_after'    => '',
-// 	 );
-
-// 	$user_type = '';
-// 	if($toggle == 'new'){
-// 		$user_type = isset($_GET['user_type']) ? sanitize_text_field($_GET['user_type']) : '';
-// 	}
-// 	else if(isset($rows['member_teacher_student_sex']['value']) && $rows['member_teacher_student_sex']['value']){
-// 		$user_type = 'teacher';
-// 	}
-// 	else if(isset($rows['member_student_level_english']['value']) && $rows['member_student_level_english']['value']){
-// 		$user_type = 'student';
-// 	}
-
-// 	if($user_type == 'teacher'){
-// 		unset($rows['member_student_level_english']);
-// 		unset($rows['member_student_place']);
-// 		unset($rows['member_student_period']);
-// 		unset($rows['member_student_teacher_nation']);
-// 		unset($rows['member_reg2_motive']);
-// 	}
-// 	else if($user_type == 'student'){
-// 		unset($rows['member_teacher_student_sex']);
-// 		unset($rows['member_teacher_period']);
-// 		unset($rows['member_nation']);
-// 		unset($rows['member_teacher_motive']);
-// 	}
-// 	else{
-// 		unset($rows['member_sex']);
-// 		unset($rows['member_job']);
-// 		unset($rows['member_school']);
-// 		unset($rows['member_major']);
-// 		unset($rows['birthday1']);
-// 		unset($rows['member_student_level_chk']);
-// 		unset($rows['member_day']);
-// 		unset($rows['member_lesson_start']);
-// 		unset($rows['member_lesson_end']);
-// 		unset($rows['member_lesson_consultation']);
-// 		unset($rows['region_name1']);
-// 		unset($rows['region_name2']);
-// 		unset($rows['region_name3']);
-// 		unset($rows['region_name4']);
-// 		unset($rows['region_name5']);
-// 		unset($rows['region_outer']);
-
-// 		unset($rows['member_student_level_english']);
-// 		unset($rows['member_student_place']);
-// 		unset($rows['member_student_period']);
-// 		unset($rows['member_student_teacher_nation']);
-// 		unset($rows['member_reg2_motive']);
-
-// 		unset($rows['member_teacher_student_sex']);
-// 		unset($rows['member_teacher_period']);
-// 		unset($rows['member_nation']);
-// 		unset($rows['member_teacher_motive']);
-// 	}
-
-	return $rows;
 }
 
 add_filter('wpmem_register_form_rows', 'pscore_register_form_rows_filter2', 10, 2);

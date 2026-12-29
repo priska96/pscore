@@ -82,19 +82,5 @@ function cosmosfarm_members_migration_upload_execute(form, key){
 			}
 		}
 	});
-// 	jQuery.post(ajaxurl, jQuery(form).serialize(), function(res){
-// 		console.log(res);
-// 		if(res.insert_count){
-// 			complete += res.insert_count;
-// 			jQuery('p.submit .status', form).html('<p>'+complete+'/'+res.total_count+' <?php echo esc_js(edu_migration_label('완료')); ?></p>');
-			
-// 			cosmosfarm_members_migration_upload_execute(form);
-// 		}
-// 		else{
-// 			jQuery('p.submit .status', form).html('<p>'+complete+'/'+res.total_count+' <?php echo esc_js(edu_migration_label('완료')); ?></p>');
-// 			jQuery('p.submit .status', form).append('<p><?php echo esc_html(edu_migration_label('마이그레이션 완료!')); ?></p>');
-// 			jQuery('p.submit .spinner', form).remove();
-// 		}
-// 	});
 }
 </script>

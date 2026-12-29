@@ -886,7 +886,6 @@ final class Cosmosfarm_Members_Controller {
 			$_POST = stripslashes_deep($_POST);
 			
 			$order_id = isset($_POST['order_id']) ? intval($_POST['order_id']) : '';
-			//$order_content = isset($_POST['order_content']) ? $_POST['order_content'] : '';
 			$order_product_id = isset($_POST['order_product_id']) ? intval($_POST['order_product_id']) : '';
 			$order_price = isset($_POST['order_price']) ? sanitize_text_field($_POST['order_price']) : '';
 			$order_status = isset($_POST['order_status']) ? sanitize_text_field($_POST['order_status']) : '';

@@ -12,7 +12,6 @@ $option = get_cosmosfarm_members_option();
 						<a class="navItem" href="/">홈</a>
 						<span class="navArrow">&gt;</span>
 						<a class="navItem" href="/programs">프로그램 예약</a>
-						<!--<a class="navItem" href="<?php echo esc_url(get_cosmosfarm_members_product_list_url())?>">미술콘텐츠몰</a>-->
 					</div>
 				</div>
 			</div>
@@ -431,109 +430,6 @@ $option = get_cosmosfarm_members_option();
 			<h6 class="icnBoxCtn">클릭 몇 번이면 전문 미술강사가 원하는 시간, 장소로 방문합니다.</h6>
 			<div class="clearfix"></div>
 		</div>
-		<!--
-		<div class="icnBoxTxt">
-			<div class="icnImg">
-				<i class="fas fa-shield-alt"></i>
-			</div>
-			<h6 class="icnBoxCtn">플랜에이를 통해 결제하면 거래 완료시까지 결제 대금을 안전하게 보호 받을 수 있습니다.</h6>
-			<div class="clearfix"></div>
-		</div>
-		<div class="sellerInfoContain">
-			<div class="sellerInfoBox">
-				<div class="sellerInfoPanel">
-					<div class="siPanelBody">
-						<div class="sipbRow">
-							<div class="siImgWrap">
-								<div class="sellerImgBox">
-									<a class="sellerImgLink" href="#">
-										<?php echo get_avatar($product->user()->ID, '', '', '', array('class'=>'sellerImg'))?>
-									</a>
-									<div class="rankImg master">
-										<a href="#">
-											<img src="/wp-content/uploads/2018/10/grade_m.png">
-										</a>
-									</div>
-								</div>
-							</div>
-						</div>
-						<div class="sipbRow">
-							<div class="siTxtWrap">
-								<h2 class="sellerName">
-									<a class="sellerNameLink" href="#"><?php echo $product->user()->user_login?></a>
-								</h2>
-								<div class="snSeparator" style="border-bottom: 2px solid #ffd400"></div>
-							</div>
-						</div>
-						<div class="sipbRow">
-							<div class="siSubtxtWrap">
-								<h5 class="subtxtTit">결제 후 플랜에이 통화 가능</h5>
-								<h5 class="subtxtTit2">연락가능시간&nbsp;:&nbsp;9시&nbsp;~&nbsp;18시</h5>
-							</div>
-						</div>
-						<div class="sipbRow">
-							<div class="siSubtxtWrap">
-								<a href="mailto:<?php echo $product->user()->user_email?>" type="button" class="slideBtn color2 fullBtn">
-									<span class="btnTxt">전문가에게 문의 <i class="far fa-envelope"></i></span>
-								</a>
-							</div>
-						</div>
-						<div class="sipbRow">
-							<div class="siDetailWrap">
-								<div class="siDetailRow">
-									<div class="siDetailCol">
-										<div class="width25">
-											<h5 class="siDetailTit">184건</h5>
-											<h6 class="siDetailTxt">총작업개수</h6>
-										</div>
-										<div class="width20">
-											<h5 class="siDetailTit">
-												<span>97%</span>
-											</h5>
-											<h6 class="siDetailTxt">만족도</h6>
-										</div>
-										<div class="width30">
-											<h5 class="siDetailTit">2시간 이내</h5>
-											<h6 class="siDetailTxt">평균응답시간</h6>
-										</div>
-										<div class="width25 lastCol">
-											<h5 class="siDetailTit">기업회원</h5>
-											<h6 class="siDetailTxt">회원구분</h6>
-										</div>
-									</div>
-								</div>
-							</div>
-						</div>
-						<div class="sipbRow">
-							<div class="siIntroWrap">
-								<ul class="siIntroBox">
-									<li class="siIntroList">
-										<h5 class="siIntroTit">
-											<b>전문가 소개</b>
-										</h5>
-										<h6 class="siIntroTxt">
-											<span class="siIntroDsc">Brand Health는 <br>브랜드의 가치를 높여 사업의 성장을 돕습니다. 사업의 본질을 진단하고 최적의 솔루션을 제공합니다.</span>
-										</h6>
-									</li>
-								</ul>
-							</div>
-						</div>
-						<div class="sipbRow" style="">
-							<div class="sipbTagWrap">
-								<h6 class="sipbTag">
-								<?php foreach($product->tags() as $tag):?>
-									<span class="sipbTagItem">
-										<a href="<?php echo esc_url($product->get_tag_link($tag->term_id))?>" class="tagBtn" title="<?php echo esc_attr($tag->name)?>">#<?php echo $tag->name?></a>
-									</span>
-								<?php endforeach?>
-								</h6>
-							</div>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-		-->
 		<div class="orderBottomBtn" style="display: block;">
 			<div class="purchaseFixedWrapper">
 				<div>

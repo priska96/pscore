@@ -324,16 +324,6 @@ class Cosmosfarm_Members_PG_Inicis extends Cosmosfarm_Members_Abstract_PG {
 				$values['offerPeriod'] = sprintf('%s-%s', $period_from, $period_to);
 			}
 			
-			/*
-			$payment_method = '';
-			$_payment_method = sanitize_text_field($_REQUEST['payment_method']);
-			foreach($this->get_payment_method_billing() as $key=>$list){
-				if($_payment_method == $list['key']){
-					$payment_method = $list['value'];
-					break;
-				}
-			}
-			*/
 			$values['acceptmethod'] = 'popreturn:BILLAUTH(card)'; //popreturn:HPP(2)
 			
 			$values['billPrint_msg'] = '';

@@ -82,7 +82,6 @@ class Cosmosfarm_Members_Activity_History_Table extends WP_List_Table {
 	}
 	
 	function get_bulk_actions(){
-		//return array('delete' => __('Delete', 'cosmosfarm-members'));
 		return array();
 	}
 	

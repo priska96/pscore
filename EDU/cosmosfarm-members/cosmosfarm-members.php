@@ -316,18 +316,6 @@ function cosmosfarm_members_register_post_type_product(){
 	
 	$wp_post_types[$post_type] = $cosmosfarm_product;
 	
-	/*
-	register_post_type($post_type, array(
-		
-		'show_ui'      => false,
-		'public'       => true,
-		'rewrite'      => array('slug'=>'cosmosfarm-product'),
-		'supports'     => array('comments'),
-		'show_in_menu' => false,
-		'has_archive'  => true
-	));
-	*/
-	
 	register_taxonomy('cosmosfarm_product_tag', $post_type, array(
 		'public'       => true,
 		'rewrite'      => array('slug'=>'cosmosfarm-product-tag'),
@@ -1123,7 +1111,6 @@ function cosmosfarm_members_activation_execute(){
 		wp_schedule_event(time(), 'hourly', 'cosmosfarm_members_subscription_again');
 	}
 	
-	//cosmosfarm_members_rewrite_rule();
 	cosmosfarm_members_register_post_type_product();
 	flush_rewrite_rules();
 }

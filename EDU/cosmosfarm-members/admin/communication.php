@@ -100,9 +100,6 @@
 					<td>
 						<input type="text" name="cosmosfarm_members_notifications_subnotify_sms_message" class="regular-text" value="<?php echo $option->notifications_subnotify_sms_message?$option->notifications_subnotify_sms_message:'새로운 알림이 등록됐습니다. 홈페이지에서 확인해주세요.'?>">
 						<p class="description"><?php echo esc_html(edu_members_label('90자 이내의 짧은 내용을 입력해주세요.')); ?></p>
-						<?php /*
-						<p class="description"><a href="<?php echo admin_url('admin.php?page=cosmosfarm_members_sms_setting')?>" onclick="window.open(this.href);return false;"><?php echo esc_html(edu_members_label('SMS 서비스 설정')); ?></a><?php echo esc_html(edu_members_label('이 카카오 알림톡일 경우 적용되지 않습니다.')); ?></p>
-						*/?>
 						<p class="description"><?php echo esc_html(edu_members_label('SMS로 알림을 보내시려면')); ?> <label for="cosmosfarm_members_notifications_subnotify_alimtalk_template" style="font-weight:bold"><?php echo esc_html(edu_members_label('알림톡 템플릿')); ?></label> <?php echo esc_html(edu_members_label('설정을 사용안함(SMS 사용)으로 세팅해주세요.')); ?></p>
 					</td>
 				</tr>
@@ -119,9 +116,6 @@
 						<?php else:?>
 						<code><?php echo esc_html(edu_members_label('등록된 템플릿이 없습니다.')); ?></code>
 						<?php endif?>
-						<?php /*
-						<p class="description"><a href="<?php echo admin_url('admin.php?page=cosmosfarm_members_sms_setting')?>" onclick="window.open(this.href);return false;"><?php echo esc_html(edu_members_label('SMS 서비스 설정')); ?></a><?php echo esc_html(edu_members_label('이 카카오 알림톡일 때만 적용됩니다.')); ?></p>
-						*/?>
 						<p class="description"><?php echo esc_html(edu_members_label('알림톡으로 알림을 보내시려면')); ?> <label for="cosmosfarm_members_notifications_subnotify_alimtalk_template" style="font-weight:bold"><?php echo esc_html(edu_members_label('알림톡 템플릿')); ?></label> <?php echo esc_html(edu_members_label('설정을 세팅해주세요.')); ?></p>
 					</td>
 				</tr>
@@ -193,9 +187,6 @@
 					<td>
 						<input type="text" name="cosmosfarm_members_messages_subnotify_sms_message" class="regular-text" value="<?php echo $option->messages_subnotify_sms_message?$option->messages_subnotify_sms_message:'새로운 쪽지가 도착했습니다. 홈페이지에서 확인해주세요.'?>">
 						<p class="description"><?php echo esc_html(edu_members_label('90자 이내의 짧은 내용을 입력해주세요.')); ?></p>
-						<?php /*
-						<p class="description"><a href="<?php echo admin_url('admin.php?page=cosmosfarm_members_sms_setting')?>" onclick="window.open(this.href);return false;"><?php echo esc_html(edu_members_label('SMS 서비스 설정')); ?></a><?php echo esc_html(edu_members_label('이 카카오 알림톡일 경우 적용되지 않습니다.')); ?></p>
-						*/?>
 						<p class="description"><?php echo esc_html(edu_members_label('SMS로 알림을 보내시려면')); ?> <label for="cosmosfarm_members_messages_subnotify_alimtalk_template" style="font-weight:bold"><?php echo esc_html(edu_members_label('알림톡 템플릿')); ?></label> <?php echo esc_html(edu_members_label('설정을 사용안함(SMS 사용)으로 세팅해주세요.')); ?></p>
 					</td>
 				</tr>
@@ -212,9 +203,6 @@
 						<?php else:?>
 						<code><?php echo esc_html(edu_members_label('등록된 템플릿이 없습니다.')); ?></code>
 						<?php endif?>
-						<?php /*
-						<p class="description"><a href="<?php echo admin_url('admin.php?page=cosmosfarm_members_sms_setting')?>" onclick="window.open(this.href);return false;"><?php echo esc_html(edu_members_label('SMS 서비스 설정')); ?></a><?php echo esc_html(edu_members_label('이 카카오 알림톡일 때만 적용됩니다.')); ?></p>
-						*/?>
 						<p class="description"><?php echo esc_html(edu_members_label('알림톡으로 알림을 보내시려면')); ?> <label for="cosmosfarm_members_messages_subnotify_alimtalk_template" style="font-weight:bold"><?php echo esc_html(edu_members_label('알림톡 템플릿')); ?></label> <?php echo esc_html(edu_members_label('설정을 세팅해주세요.')); ?></p>
 					</td>
 				</tr>

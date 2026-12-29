@@ -68,7 +68,6 @@ jQuery(document).ready(function(){
 			}
 		}
 		
-//		jQuery('form', '.kboard-first-real-estate-search').submit();
 	});
 	
 	jQuery('select', '.kboard-first-real-estate-search').on('change', function(e){

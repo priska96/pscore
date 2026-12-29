@@ -73,7 +73,6 @@ class Cosmosfarm_Members_Subscription_Product extends Cosmosfarm_Members_Subscri
 		if($this->post_id){
 			foreach($this->fields() as $key=>$field){
 				if($field['type'] == 'hr') continue;
-				//if($field['type'] == 'hidden') continue;
 				if(!$field['meta_key']) continue;
 				if(!$field['order_view']) continue; // 주문내역에 숨김, 표시 체크
 				

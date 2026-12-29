@@ -36,9 +36,6 @@
 						<div class="thumbImg-wrap">
 							<div class="thumbImg">
 								<img class="listItemImg" src="<?php echo $product->thumbnail_src()?>" />
-								<?php /*
-								<div class="thumbImg-child" style="background-image:url(<?php echo $product->thumbnail_src()?>)"></div>
-								*/?>
 							</div>
 						</div>
 						<div class="itemProfile">
@@ -110,32 +107,3 @@
 	<!-- 페이징 끝 -->
 	
 </div>
-
-<?php /*
-<div class="pagWrap">
-	<ul class="pagItemWrap mobileHiddenIB">
-		<li class="disabled"><span>«</span></li>
-		<li class="active"><span>1</span></li>
-		<li><a href="#">2</a></li>
-		<li><a href="#">3</a></li>
-		<li><a href="#">4</a></li>
-		<li><a href="#">5</a></li>
-		<li><a href="#">6</a></li>
-		<li><a href="#">7</a></li>
-		<li><a href="#">8</a></li>
-		<li class="disabled"><span>...</span></li>
-		<li><a href="#">126</a></li>
-		<li><a href="#">127</a></li>
-		<li><a href="#" rel="next">»</a></li>
-		</ul>
-		<ul class="pagItemWrap onlyMobileIB">
-		<li class="disabled"><span>«</span></li>
-		<li class="active"><span>1</span></li>
-		<li><a href="#">2</a></li>
-		<li><a href="#">3</a></li>
-		<li class="disabled"><span>...</span></li>
-		<li><a href="#">127</a></li>
-		<li><a href="#" rel="next">»</a></li>
-	</ul>
-</div>
-*/?>

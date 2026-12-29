@@ -407,14 +407,6 @@ if(!defined('KBOARD_COMMNETS_VERSION')){
 								<option value="author"<?php if($board->permission_read == 'author'):?> selected<?php endif?>>
 									<?php echo kboard_permission('author')?>
 								</option>
-								<!--
-								<option value="editor"<?php if($board->permission_read == 'editor'):?> selected<?php endif?>>
-									<?php echo kboard_permission('editor')?>
-								</option>
-								<option value="administrator"<?php if($board->permission_read == 'administrator'):?> selected<?php endif?>>
-									<?php echo kboard_permission('administrator')?>
-								</option>
-								-->
 								<option value="roles"<?php if($board->permission_read == 'roles'):?> selected<?php endif?>>
 									<?php echo kboard_permission('roles')?>
 								</option>
@@ -438,14 +430,6 @@ if(!defined('KBOARD_COMMNETS_VERSION')){
 								<option value="author"<?php if($board->permission_write == 'author'):?> selected<?php endif?>>
 									<?php echo kboard_permission('author')?>
 								</option>
-								<!--
-								<option value="editor"<?php if($board->permission_write == 'editor'):?> selected<?php endif?>>
-									<?php echo kboard_permission('editor')?>
-								</option>
-								<option value="administrator"<?php if($board->permission_write == 'administrator'):?> selected<?php endif?>>
-									<?php echo kboard_permission('administrator')?>
-								</option>
-								-->
 								<option value="roles"<?php if($board->permission_write == 'roles'):?> selected<?php endif?>>
 									<?php echo kboard_permission('roles')?>
 								</option>
@@ -1822,13 +1806,6 @@ if(!defined('KBOARD_COMMNETS_VERSION')){
 							<strong><?php echo esc_html(edu_kboard_label('답글로 달기:')); ?></strong> <?php echo esc_html(edu_kboard_label('게시글에 대한 하위 글(답글)로 AI가 새 글을 작성합니다.')); ?></p>
 						</td>
 					</tr>
-					<!-- <tr valign="top">
-						<th scope="row"><label for="sidetalk_filter_keywords"><?php echo esc_html(edu_kboard_label('필터 키워드')); ?></label></th>
-						<td>
-							<input type="text" name="sidetalk_filter_keywords" id="sidetalk_filter_keywords" class="regular-text" value="<?php echo esc_attr($meta->sidetalk_filter_keywords) ?>">
-							<p class="description"><?php echo esc_html(edu_kboard_label('쉼표(,)로 구분. 포함 시 AI 응답을 생성하지 않습니다. 예: [AI답변금지], [NOAI]')); ?></p>
-						</td>
-					</tr> -->
 					<tr valign="top">
 						<th scope="row"><label for="sidetalk_ai_reply_title"><?php echo esc_html(edu_kboard_label('자동답변 제목')); ?></label> <span style="font-size:12px;color:gray;"><?php echo esc_html(edu_kboard_label('(선택)')); ?></span></th>
 						<td>
@@ -1845,12 +1822,6 @@ if(!defined('KBOARD_COMMNETS_VERSION')){
 							<p class="description"><?php echo esc_html(edu_kboard_label('AI 답변 작성자 이름으로 표시할 이름입니다. 예:')); ?> <code><?php echo esc_html(edu_kboard_label('사이드톡 AI')); ?></code></p>
 						</td>
 					</tr>
-					<!-- <tr valign="top">
-						<th scope="row"><?php echo esc_html(edu_kboard_label('AI 댓글 스타일')); ?></th>
-						<td>
-							<p class="description"><?php echo esc_html(edu_kboard_label('자동 생성된 댓글에는')); ?> <code>ai-reply</code> <?php echo esc_html(edu_kboard_label('클래스가 추가됩니다.')); ?><br><?php echo esc_html(edu_kboard_label('CSS에서 이 클래스를 활용해 별도 스타일을 지정할 수 있습니다.')); ?></p>
-						</td>
-					</tr> -->
 				</tbody>
 			</table>
 		</div>

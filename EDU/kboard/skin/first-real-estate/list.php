@@ -33,9 +33,6 @@ if (!\PSCORE\Directory\available()) {
 							<div class="kboard-search-text"><?php echo __('Search Address', 'kboard-first-real-estate')?></div>
 							<div class="kboard-search">
 								<input type="text" name="keyword" value="<?php echo kboard_first_real_estate_keyword()?>" placeholder="<?php echo __('ex) Taepyeongno 1(il)-ga, Jung-gu, Seoul, South Korea', 'kboard-first-real-estate')?>" autocomplete="off">
-								<?php /*
-								<button type="button" class="kboard-first-real-estate-search-option-button" onclick="kboard_real_esate_search_option_toggle(this)"><img src="<?php echo $skin_path?>/images/toggle-switch.png"/></button>
-								*/?>
 							</div>
 							<div class="kboard-first-real-estate-reset mobile-hidden">
 								<button type="button" class="kboard-first-real-estate-search-button" onclick="kboard_real_esate_search_option_execute(this.form)"><?php echo __('Search', 'kboard-first-real-estate')?></button>

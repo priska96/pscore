@@ -44,10 +44,6 @@ button.kboard-first-real-estate-button-small:active { opacity: 0.7; }
 #kboard-first-real-estate-list .far,
 #kboard-first-real-estate-list .fas { font-family: "Font Awesome 5 Free" !important; font-weight: 900; }
 #kboard-first-real-estate-list form { margin: 0; padding: 0; }
-/*
-#kboard-first-real-estate-list .kboard-search { position: relative; width: 300px; box-sizing: border-box; float:left;padding: 10px 20px;border: 1px solid #ddd;}
-#kboard-first-real-estate-list .kboard-first-real-estat-filter{float: left;padding: 10px;border: 1px solid #ddd;margin-left: -1px;width: calc(100% - 300px - 118px);background: #f7f7f7;}
-*/
 #kboard-first-real-estate-list .kboard-search input { display: block; margin: 0; padding: 0 15px; height: 45px; min-height: 0; font-size: 13px; color: #666666; border-radius: 5px; border: none; background: #eee; line-height: 45px;  box-shadow: none; box-sizing: border-box; outline:none;}
 #kboard-first-real-estate-list .kboard-first-real-estate-search .kboard-first-real-estate-target-wrap { margin: 0; padding: 0; list-style: none; }
 #kboard-first-real-estate-list .kboard-first-real-estate-search .kboard-first-real-estate-target-wrap:after {clear:both;content:"";display:block;}
@@ -77,32 +73,13 @@ button.kboard-first-real-estate-button-small:active { opacity: 0.7; }
 #kboard-first-real-estate-list .kboard-first-real-estate-search .kboard-first-real-estate-target-wrap .kboard-first-real-estate-type { margin: 0; padding: 0 15px; width: auto; height: 40px; line-height: 40px; background: #fff; border: 1px solid #ddd; border-radius: 3px; box-shadow: none; color: #333; font-size: 15px; font-weight: normal; cursor: pointer; }
 #kboard-first-real-estate-list .kboard-first-real-estate-search .kboard-first-real-estate-target-wrap .kboard-first-real-estate-type.active-button { border: 1px solid #5a7cdd; color: #5a7cdd; }
 #kboard-first-real-estate-list .kboard-first-real-estate-search .kboard-first-real-estate-target-wrap .kboard-first-real-estate-type.active-button .kboard-spread { color: #00b09c; }
-/*
-#kboard-first-real-estate-list .kboard-first-real-estate-search .kboard-first-real-estate-target-wrap .kboard-first-real-estate-reset { display: inline-block; position: relative; padding: 10px 20px; cursor: pointer; border:1px solid #ddd; margin-left:-1px;float: right;width: 120px;text-align: center;}
-*/
 #kboard-first-real-estate-list .kboard-first-real-estate-search .kboard-first-real-estate-target-wrap .kboard-first-real-estate-reset-button { margin: 0; padding: 0 5px; width: 130px; height: 45px; line-height: 45px; background: none; border:none; box-shadow: none; color: #333; font-size: 16px; font-weight: normal; cursor: pointer; }
 #kboard-first-real-estate-list .kboard-first-real-estate-search label { display: block; margin: 0;  font-size: 15px; font-weight: normal; cursor: pointer; }
 #kboard-first-real-estate-list .kboard-first-real-estate-search label.select-label { padding: 0; float: left; width: 30%; height: 30px; line-height: 30px; font-weight: bold; }
 #kboard-first-real-estate-list .kboard-first-real-estate-search select.region,
 #kboard-first-real-estate-list .kboard-first-real-estate-search select.member-lesson { float: left; width: 70%; height: 30px; line-height: 30px; border: 1px solid #b4b5b4; }
 #kboard-first-real-estate-list .kboard-first-real-estate-search .kboard-first-real-estate-target-wrap .kboard-first-real-estate-target .kboard-first-real-estate-search-option-wrap .kboard-first-real-estate-search-option input[type="checkbox"] { margin: 0 10px 0 0; cursor: pointer; }
-/*
-#kboard-first-real-estate-list #kboard-first-real-estate-wrap { display: -webkit-flex; display: flex; position: relative;width: 100%; }
-*/
-/*
-#kboard-first-real-estate-list .kboard-first-real-estate-canvas-wrap,
-#kboard-first-real-estate-list .kboard-list-wrap { display: none; position:relative; flex: 0 40%; height: calc(100vh - 132px); width: 100%; *width: 30%; border-bottom: 1px solid #e8eaec;}
-#kboard-first-real-estate-list .kboard-list-wrap .kboard-list-box{padding:30px;overflow-y:auto; height: calc(100vh - 193px); }
-body.logged-in #kboard-first-real-estate-list .kboard-first-real-estate-canvas-wrap,
-body.logged-in #kboard-first-real-estate-list .kboard-list-wrap {height: calc(100vh - 164px); overflow:hidden;}
-body.logged-in #kboard-first-real-estate-list .kboard-list-wrap .kboard-list-box{height: calc(100vh - 225px); overflow-y:auto;}
-#kboard-first-real-estate-list .kboard-first-real-estate-canvas-wrap { -webkit-flex: 1; flex: 1; position: relative; overflow: hidden; }
-#kboard-first-real-estate-list .active .kboard-first-real-estate-canvas-wrap,
-*/
 #kboard-first-real-estate-list .active .kboard-list-wrap { display: block; }
-/*
-#kboard-first-real-estate-list .active .kboard-list-wrap { border-right: 1px solid #e8eaec; }
-*/
 #kboard-first-real-estate-list #kboard-first-real-estate-canvas { height: 500px; }
 body.logged-in #kboard-first-real-estate-list #kboard-first-real-estate-canvas { height: 500px; }
 #kboard-first-real-estate-list .kboard-list-header { padding: 30px 0px 5px; overflow: hidden; line-height: 30px; font-size: 15px; color: #555; }
@@ -112,13 +89,6 @@ body.logged-in #kboard-first-real-estate-list #kboard-first-real-estate-canvas {
 #kboard-first-real-estate-list .kboard-list:after{clear:both; display:block; content:"";}
 #kboard-first-real-estate-list .kboard-list-item { position: relative; margin: 0; overflow: hidden; border: 0; background: none; text-align: center;}
 #kboard-first-real-estate-list .kboard-list-item:last-child { border: 0; }
-/*
-#kboard-first-real-estate-list .kboard-list-item .kboard-first-real-estate-thumbnail { }
-#kboard-first-real-estate-list .kboard-list-item .kboard-list-thumbnail-wrap { position: relative; overflow: hidden; height:200px; background-color: #eeeeee; border-radius: 5px;}
-#kboard-first-real-estate-list .kboard-list-item .kboard-list-thumbnail { position: absolute; top: 0; left: 0; margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; }
-#kboard-first-real-estate-list .kboard-list-item .kboard-list-thumbnail .kboard-list-thumbnail-child { height: 100%; background-size: cover; background-position: center; background-repeat: no-repeat; -webkit-transition: all .5s; -moz-transition: all .5s; -o-transition: all .5s; transition: all .5s; }
-#kboard-first-real-estate-list .kboard-list-item .kboard-list-heart { position: absolute; right: 0; top: 20px; padding: 0 5px; font-size: 18px; color: #ec6469; }
-*/
 #kboard-first-real-estate-list .kboard-list-item .submit,
 #kboard-first-real-estate-list .kboard-list-item a { padding: 10px 20px; background: #5a7cdd; color: white; border: 0; border-radius: 3px; outline: 0; font-size: 14px;}
 #kboard-first-real-estate-list .kboard-list-item .submit.invalid-btn{background: #e10000 !important;}
@@ -138,10 +108,6 @@ body.logged-in #kboard-first-real-estate-list #kboard-first-real-estate-canvas {
 #kboard-first-real-estate-list .kboard-pagination .kboard-pagination-pages li.last-page a:before{position:absolute;border: solid transparent;content: " ";height: 0;width: 0;pointer-events: none;border-left-color: #333;border-width: 5px;margin-left: -5px;top: 4px; left: 8px;}
 #kboard-first-real-estate-list .kboard-pagination .kboard-pagination-pages li.last-page a:after{position:absolute;border: solid transparent;content: " ";height: 0;width: 0;pointer-events: none;border-left-color: #333;border-width: 5px;margin-left: -5px;top: 4px; left: 14px;}
 
-/*
-#kboard-first-real-estate-list .kboard-control { padding-bottom: 20px; text-align: right;position: absolute;right: 30px;top: 15px; }
-#kboard #kboard-first-real-estate-list .kboard-first-real-estate-canvas-wrap { min-height: 700px; max-height: 1000px; }
-*/
 #kboard #kboard-first-real-estate-list .kboard-list-wrap { min-height: 700px; max-height: 1000px; }
 #kboard #kboard-first-real-estate-list .kboard-list-wrap .kboard-list-box { min-height: 700px; max-height: 1000px; }
 #kboard #kboard-first-real-estate-list #kboard-first-real-estate-canvas { min-height: 700px; max-height: 1000px; }
@@ -400,10 +366,6 @@ body.page-id-4659 #kboard-first-real-estate-list { position: inherit; }
 #kboard-first-real-estate-list .kboard-first-real-estate-search .kboard-first-real-estate-target-wrap .kboard-first-real-estate-search-option-button.active img { opacity:1; }
 #kboard-first-real-estate-list .kboard-first-real-estate-search .kboard-first-real-estate-target-wrap .kboard-first-real-estate-search-button { margin: 0; padding: 0 10px; width: 130px; height: 45px; line-height: 45px; background: #5a7cdd; border: none; border-radius: 3px; box-shadow: none; color: white; font-size: 16px; font-weight: normal; cursor: pointer;  margin-right: 10px;vertical-align: middle;}
 #kboard-first-real-estate-list .kboard-first-real-estate-search .kboard-first-real-estate-target-wrap .kboard-first-real-estate-reset-button { padding: 0 10px; background: #333; color: white; border-radius: 3px; vertical-align: middle; }
-/*
-#kboard-first-real-estate-list .kboard-search-row .kboard-first-real-estat-filter { display: none; }
-#kboard-first-real-estate-list .kboard-search-row .kboard-first-real-estat-filter.active { display: block; }
-*/
 #kboard-first-real-estate-list .kboard-list-table th{color:#333;font-weight:500;padding: 20px 10px; font-size: 16px; background:#fff;border-bottom:10px solid #f7f7f7;}
 #kboard-first-real-estate-list .kboard-list-table td { padding: 15px 10px; font-size: 15px; background:#fff;border-bottom:10px solid #f7f7f7;}
 #kboard-first-real-estate-list .kboard-list-table th.num{width:90px;}

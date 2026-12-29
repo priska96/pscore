@@ -36,9 +36,6 @@
 						<div class="thumbImg-wrap">
 							<div class="thumbImg">
 								<?php echo get_the_post_thumbnail($product->ID(), '', array('class'=>'listItemImg'))?>
-								<?php /*
-								<div class="thumbImg-child" style="background-image:url(<?php echo $product->thumbnail_src()?>)"></div>
-								*/?>
 							</div>
 						</div>
 						<div class="itemProfile">

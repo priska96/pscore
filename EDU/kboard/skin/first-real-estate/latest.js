@@ -13,12 +13,6 @@ jQuery(document).ready(function(){
 				'<span aria-label="' + 'Previous' + '"><i class="fas fa-angle-left"></i></span>',
 				'<span aria-label="' + 'Next' + '"><i class="fas fa-angle-right"></i></span>'
 			],
-			/*
-			navText: [
-				'<span aria-label="' + 'Previous' + '">&#x2039;</span>',
-				'<span aria-label="' + 'Next' + '">&#x203a;</span>'
-			]
-			*/
 			items: 4,
 			itemClass: 'kboard-list-item',
 			responsiveBaseElement: list,

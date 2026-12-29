@@ -26,9 +26,6 @@
 				<?php if($content->like > 0):?>
 					<div class="kboard-list-heart"><i class="fas fa-heart"></i> +<?php echo number_format($content->like)?></div>
 					 <?php endif?>
-				<!--<?php if($content->option->address):?>
-				<div class="kboard-real-estate-contents kboard-address kboard-first-real-estate-cut-strings"><i class="fas fa-map-marker-alt"></i> <?php echo esc_html($content->option->address)?></div>
-				<?php endif?>-->
 				<div class="kboard-real-estate-contents kboard-title kboard-first-real-estate-cut-strings">
 					<?php if($content->secret):?><img src="<?php echo $skin_path?>/images/icon-lock.png" alt="<?php echo __('Secret', 'kboard')?>"><?php endif?>
 					<?php echo esc_html($content->title)?>

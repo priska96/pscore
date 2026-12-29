@@ -369,14 +369,6 @@ class Cosmosfarm_Members_Page_Builder {
 		if(!is_array($args)){
 			$args = array();
 		}
-		/*
-		if(is_user_logged_in()){
-			$profile_url = get_cosmosfarm_members_profile_url();
-			if($profile_url){
-				echo "<script>window.location.href='{$profile_url}';</script>";
-			}
-		}
-		*/
 		return $args;
 	}
 	
@@ -386,14 +378,6 @@ class Cosmosfarm_Members_Page_Builder {
 		if(!is_array($args)){
 			$args = array();
 		}
-		/*
-		if(is_user_logged_in()){
-			$profile_url = get_cosmosfarm_members_profile_url();
-			if($profile_url){
-				echo "<script>window.location.href='{$profile_url}';</script>";
-			}
-		}
-		*/
 		return $args;
 	}
 }

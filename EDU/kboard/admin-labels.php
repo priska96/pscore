@@ -7,8 +7,6 @@ function edu_kboard_label($source) {
         return $source;
     }
     static $labels = [
-        '● 선생님 찾기 - 관리' => '● Find a Teacher – Manage',
-        '● 학생찾기 - 관리' => '● Find a Student – Manage',
         '선생님 찾기' => 'Find a Teacher',
         '학생찾기' => 'Find a Student',
         '자유게시판' => 'General Discussion',

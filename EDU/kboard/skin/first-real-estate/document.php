@@ -144,7 +144,7 @@ window.location.href='<?php echo $url->set('mod', 'list')->toString()?>';
 					<tbody>
 						<tr>
 							<th>과목</th><td><?php echo is_array($content->option->subject_name) ? implode(', ', $content->option->subject_name) : $content->option->subject_name?></td>
-							<th>지역</th><td><?php echo $content->option->region_name1?> <?php echo $content->option->region_name2?> <?php echo $content->option->region_name3?></td>
+							<th><?php echo esc_html__('Area', 'kboard-first-real-estate'); ?></th><td><?php echo $content->option->region_name1?> <?php echo $content->option->region_name2?> <?php echo $content->option->region_name3?></td>
 						</tr>
 						<tr>
 							<th>과외가능요일</th><td><?php echo is_array($content->option->member_week) ? implode(', ', $content->option->member_week) : $content->option->member_week?></td>

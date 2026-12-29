@@ -9,7 +9,7 @@ function options(int $level, string $parent = ''): array {
     $staff = current_user_can('manage_options');
     if (!isset($areas[$staff])) {
         $areas[$staff] = [];
-        $visibility = 'c.board_id IN (1,6,10,11)';
+        $visibility = 'c.board_id IN (1,6)';
         if (!$staff) {
             if (!function_exists('PSCORE\\public_ids')) return [];
             $ids = array_merge(\PSCORE\public_ids(1), \PSCORE\public_ids(6), [0]);

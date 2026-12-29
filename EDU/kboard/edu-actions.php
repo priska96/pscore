@@ -9,8 +9,8 @@ function label($en,$ko){
 function create_button($board,$url){
     if (!$board->isWriter()) return;
     $id=(int)$board->id;
-    $directory=in_array($id,[1,6,10,11],true);
-    $teacher=in_array($id,[1,10],true);
+    $directory=in_array($id,[1,6],true);
+    $teacher=$id===1;
     if ($directory && function_exists('PSCORE\profile_url')){
         if (!current_user_can('manage_options')) return;
         $href=add_query_arg('kind',$teacher?'teacher':'student',\PSCORE\profile_url());
@@ -19,13 +19,12 @@ function create_button($board,$url){
     }
     $class=match($board->skin){
         'first-real-estate'=>'kboard-first-real-estate-button-small',
-        'first-real-estate-admin'=>'kboard-first-real-estate-admin-button-small',
         'pscore-gallery'=>'kboard-ocean-gallery-button-small',
         default=>'kboard-default-button-small'
     };
     $name=match($id){
-        1,10=>label('Add a Teacher','선생님 등록하기'),
-        6,11=>label('Add a Student','학생 등록하기'),
+        1=>label('Add a Teacher','선생님 등록하기'),
+        6=>label('Add a Student','학생 등록하기'),
         2=>label('New Notice','공지사항 작성'),
         5=>label('Add Photos','사진 등록'),
         9=>label('New Lesson Log','수업일지 작성'),

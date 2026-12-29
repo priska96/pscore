@@ -29,7 +29,7 @@ The 2026 EDU design uses Gutenberg and the PSCORE EDU theme. If the menus differ
 
 ### Why matching needed repair
 
-The old map ranked listings by distance from its centre. Staff had to compare student and teacher profiles manually. Management maps queried empty boards 10 and 11 without including listings from boards 1 and 6. The registration sync had no active caller, so a new account alone did not create a listing.
+The old map ranked listings by distance from its centre. Staff had to compare student and teacher profiles manually. The old management maps pointed to empty boards 10 and 11. The new setup retires those views and uses Profile Management for staff and public boards 1 and 6 for search. The registration sync had no active caller, so a new account alone did not create a listing.
 
 Staff recorded pairs separately. The duplicate check was disabled, and publishing a match did not remove the participants from the public map. Its filter could also miss multiple completed listings.
 
@@ -339,7 +339,9 @@ For a page such as Notice:
 - KBoard stores the actual records.
 - Edit an individual record through the KBoard editor or through KBoard admin.
 
-![KBoard board management](assets/11-kboard-board-management.png)
+![KBoard → Forum List. Find a Student and Find a Teacher share the first-real-estate skin.](assets/11-kboard-board-management.png)
+
+For tutoring, use **Users** for accounts and **Matching Management → Profile Management** for listings. The steps below apply to ordinary posts such as notices.
 
 ### Creating or editing KBoard records
 
@@ -380,7 +382,7 @@ The PSCORE site uses custom KBoard skins, including:
 - `pscore-notice`
 - `pscore-class`
 - `pscore-gallery`
-- `first-real-estate` and `first-real-estate-admin`
+- `first-real-estate`
 - `default-pscore-comment`
 
 Do not move KBoard CSS fixes into the EDU theme. KBoard editor, skin, and comment behavior belongs in the KBoard/KBoard-Comments plugin files.
@@ -406,16 +408,17 @@ When a KBoard screen looks old:
 
 ## 9. Teacher/student search
 
-The homepage and dedicated search pages use the KBoard `first-real-estate` component for:
+The homepage and both directories use the KBoard `first-real-estate` skin. A person can have up to four **Preferred Area** entries and several markers, but appears once in the results.
 
-- address search,
-- map,
-- teacher results,
-- student results,
-- mobile tabs,
-- result tables.
+![Find a Student. The red +1 in Area reveals one more matching location. IDs and usernames are examples.](assets/20-find-student-english.png)
 
-![English teacher search page](assets/15-find-teacher-english.png)
+### How the Area column works
+
+1. `directory-filters.php` resolves preferred areas. If none resolve, it tries the saved public board location. No second address is required.
+2. The area and radius filters narrow the list. The closest matching area to the search centre appears first. This order can differ from the profile order.
+3. `list1.php` removes duplicate area labels. The red count shows how many more distinct areas match. `list.js` and `style.css` handle the same tooltip for subjects and areas.
+
+**Test both languages.** Use a profile with three distinct areas. With all three in range, check **+2**. Filter to one district containing only one of them. The row should remain without a badge. Reset and test hover, tap, Enter and Escape.
 
 Edit surrounding headings and explanatory text in Gutenberg. Do not rewrite the search shortcode into raw HTML.
 
@@ -513,20 +516,20 @@ Do not update member plugins by installing an unreviewed upstream copy directly.
 
 ### 11.2 Prepare the directory
 
-Use **Matching Management → Profile Management** for tutoring profiles. KBoard management views help staff inspect the maps. Direct listing edits can be overwritten during synchronization.
+Create accounts under **Users → Add New User** and select the teacher or student role. Use **Matching Management → Profile Management** for tutoring details and visibility. Check the map on the public directory page.
 
-| Directory | Public board | Management board |
-|---|---|---|
-| Find a Teacher | 1 | 10, also reads board 1 |
-| Find a Student | 6 | 11, also reads board 6 |
+| Directory | KBoard ID |
+|---|---|
+| Find a Teacher | 1 |
+| Find a Student | 6 |
 
-An account can exist without a public listing. Confirm participation individually. Legacy profiles stay hidden until reviewed. See the next page for the approval and synchronization rules.
+An account can exist without a public listing. Confirm participation individually. The Area column shows matching locations. The planner compares the pair’s preferred areas independently of the map view.
 
 ### Account approval and profile synchronization
 
 **Registration.** PSCORE Member Registration supplies the Korean and English forms. WP-Members stores the account. With moderation and administrator notifications enabled, registration requests a message to the applicant and one to the configured administrator. Check the pending message on pages 437 and 4666. Under **Users**, approving one account triggers the standard approval email. A successful mail call does not establish delivery.
 
-**Public listing consent.** Registration and **My Page** call `pscore_participation` in the registration plugin’s `template/layout.php` and `template/user-edit-layout.php`. Under **Tutoring availability**, the optional checkbox below **Public meeting area** sets `_edu_public`. Saving a change records the time, actor and choice in `_edu_consent_change`. Staff can also record permission in **Profile Management**, so check who saved the latest change.
+**Public listing consent.** Registration and **My Page** call `pscore_participation` in the registration plugin’s `template/layout.php` and `template/user-edit-layout.php`. Under **Tutoring availability**, the optional checkbox sets `_edu_public`. Saving a change records the time, actor and choice in `_edu_consent_change`. All profiles use the same visibility setting. Saving without a change leaves the last recorded choice intact.
 
 **Visibility.** Check the teacher or student role, active status and participation separately from public consent. Review old accounts individually. Never bulk-activate members to populate a map.
 
@@ -537,9 +540,9 @@ An account can exist without a public listing. Confirm participation individuall
 | Active, available and consenting | A supported username, subjects, days, hours and public meeting area are required for publication. The planner reads the linked listing. |
 | Account deleted | Check affected matches marked for review. |
 
-**Where to debug.** In `cosmosfarm-pscore/`, inspect `profiles.php` for the account hooks and listing updates. The review screen is in `admin/profiles.php`. Check `_edu_participation`, `_edu_public`, `_edu_area` and `_edu_listing`. The public point is approximate. Extend `pscore_meeting_areas` with approved public places only.
+**Where to debug.** In `cosmosfarm-pscore/`, inspect `profiles.php` for the account hooks and listing updates. The review screen is in `admin/profiles.php`. Check `_edu_participation`, `_edu_public`, `region_name1` to `region_name4` and `_edu_listing`. Area centers come from `data/korea-areas.json`. The directory uses all recognized areas. If none resolve, it falls back to the existing public board location.
 
-**Duplicates.** Check the account against the historical listing login. Saving from Profile Management archives older rows. Staff must resolve conflicting details before saving. Test edits, pausing, reactivation and consent withdrawal with synthetic accounts.
+**Profile checks.** Verify the public link and contact details after saving. Test edits, pausing, reactivation and consent withdrawal with synthetic accounts.
 
 ### Optional development copy
 
@@ -555,7 +558,7 @@ See [LOCAL-DEVELOPMENT.md in the PSCORE repository](https://github.com/priska96/
 |---|---|
 | Subjects | Require a named overlap. General English accepts a specialty. A request for TOEFL requires TOEFL. |
 | Level | When the teacher specifies a level, retain subjects at that level if any qualify. Otherwise flag the pair for review. |
-| Distance | Exclude missing coordinates and pairs beyond the straight-line radius (default 20 km, range 1–500 km). |
+| Distance | Compare all Preferred Area combinations and use the shortest straight-line distance between centers. Exclude unresolved pairs and distances outside the radius (default 20 km). |
 | Time | Intersect free weekly hours. Overnight windows roll into the next day. Missing days or negotiable hours without overlap require review. Rigid schedules without overlap fail. |
 | Preferences | Test age and gender in both directions. An unmet or unverifiable stated preference requires review. |
 
@@ -578,7 +581,7 @@ See [LOCAL-DEVELOPMENT.md in the PSCORE repository](https://github.com/priska96/
 | `cosmosfarm-pscore/weekly.php` | Time editor, available hours, validation and list column |
 | `cosmosfarm-pscore/admin/planner.php` | Planner controls, suggestions and warnings |
 | `cosmosfarm-pscore/admin/match-fields.php` and `match-fields.js` | ACF username and subject controls. JavaScript also refreshes times. |
-| `kboard/skin/first-real-estate/functions.php` and the corresponding `first-real-estate-admin` file | Public availability, application links and management map status |
+| `kboard/skin/first-real-estate/functions.php` | Public availability, application links, area filters and map markers |
 
 **Storage.** The post type is `pscore_matching`. Korean subject keys share a pipe-separated text field. Post meta `_pscore_slots` holds hour numbers from 0 (Monday midnight) to 167 (Sunday 23:00), Korea time. Dates do not release hours. Untimed records reserve subjects on both sides. Unknown legacy subjects can block an entire profile.
 
@@ -795,7 +798,7 @@ Open **wp-content/plugins/**, then look for the folder below. Preserve the exact
 
 | Folder inside plugins | Responsibility |
 |---|---|
-| `kboard/` | Boards and directory search. The two map skins are in `skin/first-real-estate/` and `skin/first-real-estate-admin/`. |
+| `kboard/` | Boards and directory search. The directory skin is in `skin/first-real-estate/`. |
 | `kboard-comments/` | Board comments and comment layout |
 | `cosmosfarm-members/` | Login and member settings |
 | `cosmosfarm-members-registration-main/` | Student and teacher registration layouts |

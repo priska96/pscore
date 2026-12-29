@@ -356,7 +356,7 @@ msgid "TOEFL"
 msgstr "토플"
 
 #: template/student.php:143
-msgid "Preferred Region"
+msgid "Preferred Meeting Place"
 msgstr "희망하는 과외 장소"
 
 #: template/student.php:147

@@ -15,18 +15,27 @@ add_action('admin_post_edu_sync',static function(){
     if (!$id || !current_user_can('manage_options') || !current_user_can('edit_user',$id)) wp_die('Forbidden','',403);
     check_admin_referer('edu_sync_'.$id);
     if (!tutoring_role(get_userdata($id))) wp_die('Invalid role');
-    if (!empty($_POST['edu_edit_schedule'])){
-        $subjects=array_intersect(array_keys(Pairing::LEVELS),(array)($_POST['edu_subjects']??[]));
-        $days=array_intersect(Pairing::DAYS,(array)($_POST['edu_days']??[]));
-        $start=sanitize_text_field($_POST['edu_from']??'');
-        $end=sanitize_text_field($_POST['edu_to']??'');
-        if (!$days || !$subjects || !Pairing::hours($start,$end)) wp_die(esc_html(tr('Select subjects, days and a valid time range.','과목, 요일과 시간을 선택하세요.')),'',['back_link'=>true]);
+    $user=get_userdata($id);
+    $regions=array_map('sanitize_text_field',wp_unslash((array)($_POST['edu_regions']??[])));
+    if (count($regions)!==4 || !isset(participation_states()[$_POST['edu_state']??''])) wp_die('Invalid profile');
+    $old=explode('|',(string)$user->member_student_level_chk);
+    $custom=array_filter($old,static fn($item)=>$item!=='' && !array_intersect(Pairing::subjects([$item]),array_keys(Pairing::LEVELS)));
+    $subjects=array_intersect(array_keys(Pairing::LEVELS),(array)($_POST['edu_subjects']??[]));
+    $days=array_intersect(Pairing::DAYS,(array)($_POST['edu_days']??[]));
+    $start=sanitize_text_field($_POST['edu_from']??'');
+    $end=sanitize_text_field($_POST['edu_to']??'');
+    $existing=array_intersect(array_keys(Pairing::LEVELS),Pairing::subjects($old));
+    $oldDays=array_intersect(Pairing::DAYS,explode('|',str_replace('요일','',(string)$user->member_day)));
+    $oldTime=static fn($v)=>ctype_digit((string)$v)?sprintf('%02d',$v):'';
+    if ($subjects!==$existing || $days!==$oldDays || $start!==$oldTime($user->member_lesson_start) || $end!==$oldTime($user->member_lesson_end)) {
+        if (!$days || (!$subjects && !$custom) || !Pairing::hours($start,$end)) wp_die(esc_html(tr('Select subjects, days and a valid time range.','과목, 요일과 시간을 선택하세요.')),'',['back_link'=>true]);
         $stored=array_map(static fn($s)=>in_array($s,Pairing::ENGLISH,true)?'영어('.$s.')':$s,$subjects);
-        update_user_meta($id,'member_student_level_chk',implode('|',$stored));
+        update_user_meta($id,'member_student_level_chk',wp_slash(implode('|',array_merge($stored,$custom))));
         update_user_meta($id,'member_day',implode('|',$days));
         update_user_meta($id,'member_lesson_start',$start);
         update_user_meta($id,'member_lesson_end',$end);
     }
+    foreach (array_values($regions) as $i=>$area) update_user_meta($id,'region_name'.($i+1),wp_slash($area));
     $ok=save_participation($id,true);
     wp_safe_redirect(add_query_arg('saved',(int)$ok,profile_url($id)));
     exit;
@@ -43,35 +52,53 @@ function profiles_page(){
         if (isset($_GET['saved'])) echo '<p><strong>'.($_GET['saved']?$t('Saved. Check the board status below.','저장되었습니다. 게시 상태를 확인하세요.'):$t('Sync failed. Review details and retry.','동기화 실패. 다시 확인하세요.')).'</strong></p>';
         echo '<h2>'.esc_html($u->user_login).' · '.esc_html(tutoring_role($u)).'</h2>';
         echo '<p>'.($u->active==='1'?$t('Active','활성'):$t('Not active. Check the account before activating it under Users.','비활성. 사용자 메뉴에서 계정을 확인하세요.')).' · <a href="'.esc_url(get_edit_user_link($id)).'">'.$t('Edit account and lesson details','계정 및 수업 정보 수정').'</a></p>';
-        echo '<p>'.esc_html(implode(' · ',[$u->member_student_level_chk,$u->member_day,$u->member_lesson_start.'–'.$u->member_lesson_end.' KST'])).'</p>';
+        $labels=subject_labels();
+        $subjects=Pairing::subjects(explode('|',(string)$u->member_student_level_chk));
+        $names=array_map(static fn($s)=>$labels[$s]??preg_replace('/^기타/u',tr('Other','기타'),$s),$subjects);
+        $week=tr(['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],Pairing::DAYS);
+        $days=array_intersect(Pairing::DAYS,explode('|',str_replace('요일','',(string)$u->member_day)));
+        echo '<p>'.esc_html(implode(', ',$names).' · '.implode(', ',array_intersect_key($week,$days)).' · '.$u->member_lesson_start.'–'.$u->member_lesson_end.' KST').'</p>';
+        $uid=(int)$u->_edu_listing;
+        $teacher=tutoring_role($u)==='teacher';
+        $board=$teacher?1:6;
+        if ($uid && in_array($uid,public_ids($board),true)) {
+            $path=$teacher?tr('/en/find-a-teacher/','/선생님찾기/'):tr('/en/find-a-student/','/학생찾기/');
+            $link=add_query_arg('edu_profile',$uid,home_url($path)).'#kboard-first-real-estate-wrap';
+            echo '<p><a href="'.esc_url($link).'">'.$t('Public profile','공개 프로필').' – '.($teacher?$t('Find a Teacher','선생님 찾기'):$t('Find a Student','학생 찾기')).'</a></p>';
+        } else echo '<p>'.$t('No public profile','공개 프로필 없음').'</p>';
+        $contact=current_board_options($u);
+        foreach (['address'=>tr('Board address','게시판 주소'),'user_tel'=>tr('Board phone','게시판 연락처')] as $key=>$label)
+            if (!empty($contact[$key][0])) echo '<p>'.esc_html($label.' · '.$contact[$key][0]).'</p>';
         [, $missing]=listing_data($u);
-        if ($missing) echo '<p>'.$t('Needed for public listing','공개에 필요한 정보').' · '.esc_html($missing).'</p>';
-        foreach(member_rows($u) as $r){
-            $live=listed_member($id,$r->uid) && $r->status==='';
-            echo '<p>#'.(int)$r->uid.' · KBoard '.(int)$r->board_id.' · '.($live?$t('Published','공개'):$t('Hidden','비공개')).'</p>';
+        if ($missing) echo '<p>'.$t('Check profile details','프로필 정보 확인').' · '.esc_html($missing).'</p>';
+        foreach (preferred_names($u) as $area) {
+            if (!preferred_points((object)['region_name1'=>$area]))
+                echo '<p>'.esc_html(tr('Check preferred area','희망 지역 확인').' · '.$area).'</p>';
         }
+        foreach (preferred_points($u) as $point) if (str_starts_with($point['name'],'≈'))
+            echo '<p>'.$t('Approximate district center','지역 중심점').' '.esc_html($point['name']).'</p>';
         echo '<form method="post" style="max-width:740px" action="'.esc_url(admin_url('admin-post.php')).'"><input type="hidden" name="action" value="edu_sync"><input type="hidden" name="member" value="'.$id.'">';
         wp_nonce_field('edu_sync_'.$id);
-        echo '<details><summary>'.$t('Correct subjects and weekly hours','과목 및 주간 시간 수정').'</summary><p><label><input type="checkbox" name="edu_edit_schedule" value="1"> '.$t('Replace the account schedule and subjects with the selection below','아래 과목과 시간으로 계정 정보 변경').'</label></p>';
-        $subjects=Pairing::subjects(explode('|',(string)$u->member_student_level_chk));
+        echo '<h3>'.$t('Subjects and weekly hours','과목 및 주간 시간').'</h3>';
         foreach(subject_labels() as $key=>$name) printf('<label><input type="checkbox" name="edu_subjects[]" value="%s"%s> %s</label> ',esc_attr($key),checked(in_array($key,$subjects,true),true,false),esc_html($name));
         echo '<p>';
-        foreach(Pairing::DAYS as $i=>$key) printf('<label><input type="checkbox" name="edu_days[]" value="%s"%s> %s</label> ',$key,checked(str_contains((string)$u->member_day,$key),true,false),tr(['Mon','Tue','Wed','Thu','Fri','Sat','Sun'][$i],$key));
+        foreach(Pairing::DAYS as $i=>$key) printf('<label><input type="checkbox" name="edu_days[]" value="%s"%s> %s</label> ',$key,checked(in_array($key,$days,true),true,false),$week[$i]);
         echo '</p>';
         foreach(['edu_from'=>$u->member_lesson_start,'edu_to'=>$u->member_lesson_end] as $field=>$selected){
             echo '<label>'.($field==='edu_from'?$t('From','시작'):$t('To','종료')).' <select name="'.$field.'">';
-            foreach(range(0,$field==='edu_from'?23:24) as $h) printf('<option value="%02d"%s>%02d:00</option>',$h,selected((int)$selected,$h,false),$h);
+            if (!ctype_digit((string)$selected)) echo '<option value="">—</option>';
+            foreach(range(0,$field==='edu_from'?23:24) as $h) printf('<option value="%02d"%s>%02d:00</option>',$h,selected(ctype_digit((string)$selected) && (int)$selected===$h,true,false),$h);
             echo '</select></label> ';
         }
-        echo ' KST</details>';
+        echo ' KST';
         participation_fields($id,true);
-        echo '<p>'.$t('Confirm the person’s choices first. Saving archives older entries for this login and uses the account details for one current listing. Existing lessons stay unchanged.','본인의 동의를 확인하세요. 저장하면 기존 게시글은 보관되며 계정 정보로 하나의 프로필을 관리합니다. 기존 수업은 유지됩니다.').'</p>';
+        echo '<p>'.$t('Saving updates the profile. Existing lessons stay unchanged.','프로필 변경 시 기존 수업은 유지됩니다.').'</p>';
         submit_button(tr('Save and sync profile','저장 및 동기화'));
         echo '</form></div>';
         return;
     }
     global $wpdb;
-    $filters=['all'=>tr('All','전체'),'missing'=>tr('No listing','게시글 없음'),'duplicate'=>tr('Duplicates','중복'),'pending'=>tr('Not active','비활성'),'public'=>tr('Published','공개'),'unknown'=>tr('Unconfirmed','미확인'),'incomplete'=>tr('Incomplete','정보 부족')];
+    $filters=['all'=>tr('All','전체'),'missing'=>tr('No listing','게시글 없음'),'pending'=>tr('Not active','비활성'),'public'=>tr('Published','공개'),'unknown'=>tr('Unconfirmed','미확인'),'incomplete'=>tr('Incomplete','정보 부족')];
     $filter=sanitize_key($_GET['show']??'all');
     $term=sanitize_text_field(wp_unslash($_GET['login']??''));
     $role=sanitize_key($_GET['kind']??'');
@@ -80,13 +107,11 @@ function profiles_page(){
     if ($term!==''){ $args['search']='*'.$term.'*';$args['search_columns']=['user_login']; }
     $members=get_users($args);
     $meta=[];
-    foreach($wpdb->get_results("SELECT user_id,meta_key,meta_value FROM {$wpdb->usermeta} WHERE meta_key IN ('active','_edu_participation','_edu_area','member_student_level_chk','member_day','member_lesson_start','member_lesson_end')") as $m)
+    foreach($wpdb->get_results("SELECT user_id,meta_key,meta_value FROM {$wpdb->usermeta} WHERE meta_key IN ('active','_edu_participation','region_name1','region_name2','region_name3','region_name4','member_student_level_chk','member_day','member_lesson_start','member_lesson_end')") as $m)
         $meta[$m->user_id][$m->meta_key]=$m->meta_value;
-    $counts=[];
-    foreach($wpdb->get_results("SELECT DISTINCT c.uid,COALESCE(NULLIF(TRIM(o.option_value),''),u.user_login) AS login FROM {$wpdb->prefix}kboard_board_content c LEFT JOIN {$wpdb->prefix}kboard_board_option o ON c.uid=o.content_uid AND o.option_key='user_login' LEFT JOIN {$wpdb->users} u ON c.member_uid=u.ID WHERE c.board_id IN(1,6,10,11) AND COALESCE(c.status,'') IN ('','edu_paused')") as $r){
-        $login=strtolower($r->login??'');
-        $counts[$login]=($counts[$login]??0)+1;
-    }
+    $linked=array_flip($wpdb->get_col("SELECT DISTINCT c.member_uid FROM {$wpdb->prefix}kboard_board_content c
+        JOIN {$wpdb->usermeta} m ON m.user_id=c.member_uid AND m.meta_key='_edu_listing' AND m.meta_value=c.uid
+        WHERE c.board_id IN(1,6) AND c.status IN ('','edu_paused')"));
     $live=[];
     foreach([1,6] as $board){
         $ids=implode(',',public_ids($board));
@@ -95,15 +120,15 @@ function profiles_page(){
     $items=[];
     foreach($members as $u){
         $m=$meta[$u->ID]??[];
-        $n=$counts[strtolower($u->user_login)]??0;
+        $n=isset($linked[$u->ID]);
         $state=$m['_edu_participation']??'unknown';
         $on=($m['active']??'')==='1';
         $pub=isset($live[$u->ID]);
-        $incomplete=empty($m['_edu_area']) || empty($m['member_student_level_chk']) || empty($m['member_day']) || !Pairing::hours($m['member_lesson_start']??'',$m['member_lesson_end']??'');
-        if (match($filter){'missing'=>!$n,'duplicate'=>$n>1,'pending'=>!$on,'public'=>$pub,'unknown'=>$state==='unknown','incomplete'=>$incomplete,default=>true})
+        $incomplete=!preferred_points((object)$m) || empty($m['member_student_level_chk']) || empty($m['member_day']) || !Pairing::hours($m['member_lesson_start']??'',$m['member_lesson_end']??'');
+        if (match($filter){'missing'=>!$n,'pending'=>!$on,'public'=>$pub,'unknown'=>$state==='unknown','incomplete'=>$incomplete,default=>true})
             $items[]=[$u,$n,$on,$pub,$state,$incomplete];
     }
-    echo '<p>'.$t('Select a username to review participation, public consent and duplicate listings. Account approval is separate.','아이디를 선택하여 참여, 공개 동의, 중복을 확인하세요. 계정 승인은 별도입니다.').'</p>';
+    echo '<p>'.$t('Select a username to review participation, preferred areas and board visibility. Account approval is separate.','아이디를 선택하여 참여, 희망 지역, 공개 상태을 확인하세요. 계정 승인은 별도입니다.').'</p>';
     echo '<form><input type="hidden" name="post_type" value="pscore_matching"><input type="hidden" name="page" value="edu-profiles"><input name="login" placeholder="'.$t('Username','아이디').'" value="'.esc_attr($term).'">';
     foreach(['kind'=>[''=>tr('Both roles','전체 역할'),'teacher'=>tr('Teacher','선생님'),'student'=>tr('Student','학생')],'show'=>$filters] as $name=>$choices){
         echo ' <select name="'.$name.'">';
@@ -116,7 +141,7 @@ function profiles_page(){
     foreach(array_slice($items,($page-1)*25,25) as [$u,$n,$on,$pub,$state,$incomplete]){
         $r=tutoring_role(get_userdata($u->ID));
         echo '<tr><td><a href="'.esc_url(profile_url($u->ID)).'">'.esc_html($u->user_login).'</a></td>';
-        foreach([$r==='teacher'?tr('Teacher','선생님'):tr('Student','학생'),$on?tr('Active','활성'):tr('Not active','비활성'),participation_states()[$state]??'—',$pub?tr('Published','공개'):($n?tr('Hidden','비공개'):tr('Missing','없음')),implode(' · ',array_filter([$n>1?$filters['duplicate'].' ×'.$n:'',$incomplete?$filters['incomplete']:'']))] as $v) echo '<td>'.esc_html($v).'</td>';
+        foreach([$r==='teacher'?tr('Teacher','선생님'):tr('Student','학생'),$on?tr('Active','활성'):tr('Not active','비활성'),participation_states()[$state]??'—',$pub?tr('Published','공개'):($n?tr('Hidden','비공개'):tr('Missing','없음')),implode(' · ',array_filter([$incomplete?$filters['incomplete']:'']))] as $v) echo '<td>'.esc_html($v).'</td>';
         echo '</tr>';
     }
     echo '</tbody></table><p>'.wp_kses_post(paginate_links(['base'=>add_query_arg('pg','%#%'),'format'=>'','current'=>$page,'total'=>ceil(count($items)/25)])??'').'</p></div>';

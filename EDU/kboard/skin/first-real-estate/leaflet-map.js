@@ -11,7 +11,7 @@
 	// Match the same city, district and neighborhood names as the Area dropdown.
 	function findArea(query) {
 		var places = first_real_estate.places;
-		var tree = $('#region_name1').data('areas') || {};
+		var tree = $('.kboard-first-real-estate-search select#region_name1').data('areas') || {};
 		function normalize(text) {
 			return text.toLowerCase().replace(/서울특별시/g, '서울').replace(/광역시/g, '').replace(/[\s,-]+/g, '');
 		}
@@ -253,7 +253,7 @@
 				var options = collectSearchOptions();
 				if (lookup) lookup.abort();
 				localArea = findArea(keyword);
-				fitArea = !!localArea || (!keyword && !!lastKeyword);
+				fitArea = !!localArea || (!keyword && (!!lastKeyword || !!options.region_name1));
 				if (!keyword || localArea) {
 					lastKeyword = '';
 					loadMarkers(options);
@@ -287,7 +287,13 @@
 			}
 		}
 
-		loadMarkers({});
+		const profile = new URLSearchParams(window.location.search).get('edu_profile');
+		if (profile && /^[1-9][0-9]*$/.test(profile)) {
+			fitArea = true;
+			loadMarkers({edu_profile: [{value: profile}]});
+		} else {
+			loadMarkers({});
+		}
 	};
 
 	$(window.kboard_first_real_estate_init_map);

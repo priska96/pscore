@@ -92,7 +92,15 @@ final class Pairing {
         $hours = $schedule ? reset($schedule) : [];
         // For overnight windows only group days which share the displayed hours.
         if ($schedule) $days=array_keys(array_filter($schedule,fn($h)=>$h===$hours));
-        $km = self::distance($s,$t);
+        $km = null;
+        $areas = [];
+        foreach ($s['areas'] ?? [$s] as $a) foreach ($t['areas'] ?? [$t] as $b) {
+            $distance = self::distance($a,$b);
+            if ($distance!==null && ($km===null || $distance<$km)) {
+                $km=$distance;
+                $areas=[$a['name']??'', $b['name']??''];
+            }
+        }
         if ($km===null || $km>$radius) return null;
         $review = [];
         foreach ([[$s,$t],[$t,$s]] as [$a,$b]) {
@@ -113,7 +121,7 @@ final class Pairing {
         // A further compatible subject offsets up to 1 km of additional travel.
         $cost += 1000 * (count(self::LEVELS)-count($subjects));
         return ['slots'=>$common,'subjects'=>array_values($subjects),'days'=>array_values($days),'hours'=>array_values($hours),
-            'km'=>$km,'review'=>array_keys($review),'cost'=>$cost];
+            'areas'=>$areas,'km'=>$km,'review'=>array_keys($review),'cost'=>$cost];
     }
 
     // Successive shortest augmenting paths. Reverse edges let a student switch

@@ -2,20 +2,24 @@
 $gender = (string)($genders[$content->uid]??'');
 $nation = (string)($nations[$content->uid]??'');
 $nation = $nation === '무관' ? '' : \PSCORE\Countries::label($nation, $lang);
-$location = [];
-foreach (['region_name1','region_name2','region_name3'] as $field) {
-    if ($content->option->$field) $location[]=\PSCORE\Directory\place($content->option->$field,$lang);
+$addresses=[];
+foreach ($locations as $area) {
+    $parts=[];
+    foreach (['region_name1','region_name2','region_name3'] as $field) {
+        if ($area[$field]) $parts[]=\PSCORE\Directory\place($area[$field],$lang);
+    }
+    $addresses[]=implode($lang==='en'?', ':' ',$parts);
 }
-$address = implode($lang==='en'?', ':' ',$location);
+$addresses=array_values(array_unique(array_filter($addresses)));
 $subjects = \PSCORE\Directory\subject_labels($open_subjects ?? $content->option->subject_name,$lang);
-$more = array_slice($subjects,1);
+
 if ($lang === 'en') {
     $gender = ['남'=>'Male','여'=>'Female'][$gender] ?? $gender;
 }
 if (!$gender) $gender = '—';
 if (!$nation) $nation = '—';
 ?>
-<tr class="kboard-list-item<?php if($content->uid == kboard_uid()):?> kboard-list-selected<?php endif?>" data-lat="<?php echo esc_attr($content->option->map_location_lat)?>" data-lng="<?php echo esc_attr($content->option->map_location_lng)?>">
+<tr class="kboard-list-item<?php if($content->uid == kboard_uid()):?> kboard-list-selected<?php endif?>" data-lat="<?php echo esc_attr($locations[0]['map_location_lat'])?>" data-lng="<?php echo esc_attr($locations[0]['map_location_lng'])?>">
 	<td class="kboard-uid">
 		<div class="item-value"><?php echo $content->uid?></div>
 	</td>
@@ -29,24 +33,10 @@ if (!$nation) $nation = '—';
 		<div class="item-value"><?php echo esc_html($nation)?></div>
 	</td>
 	<td class="subject-name">
-		<div class="item-value subject-name">
-			<?php echo esc_html($subjects[0]??"—")?>
-
-			<?php if($more):?>
-				<span class="item-value-count">
-					+<?php echo count($more)?>
-				</span>
-			<?php endif?>
-
-			<?php if($more):?>
-				<div class="item-value-tooltip">
-					<?php echo esc_html(implode(', ',$more))?>
-				</div>
-			<?php endif?>
-		</div>
+		<div class="item-value directory-values subject-name"><?php \PSCORE\Directory\compact_labels($subjects, $lang==='en' ? 'More subjects' : '추가 과목'); ?></div>
 	</td>
 	<td class="kboard-region">
-		<div class="item-value"><?php echo esc_html($address)?></div>
+		<div class="item-value directory-values kboard-region"><?php \PSCORE\Directory\compact_labels($addresses, $lang==='en' ? 'More areas' : '추가 지역'); ?></div>
 	</td>
 	<td class="kboard-mobile">
 		<div class="kboard-mobile-contents">
@@ -59,22 +49,10 @@ if (!$nation) $nation = '—';
 			<span class="contents-item kboard-nation"><strong><?php echo __('Nationality', 'kboard-first-real-estate')?></strong><?php echo esc_html($nation)?></span>
 			</div>
 			<div class="kboard-row">
-			<span class="contents-item kboard-region"><?php echo esc_html($address)?></span>
+			<span class="contents-item directory-values kboard-region"><?php \PSCORE\Directory\compact_labels($addresses, $lang==='en' ? 'More areas' : '추가 지역'); ?></span>
 			</div>
 			<div class="kboard-row">
-			<span class="contents-item subject-name"><?php echo esc_html($subjects[0]??"—")?>
-
-			<?php if($more):?>
-				<span class="item-value-count">
-					+<?php echo count($more)?>
-				</span>
-			<?php endif?>
-
-			<?php if($more):?>
-				<div class="item-value-tooltip">
-					<?php echo esc_html(implode(', ',$more))?>
-				</div>
-			<?php endif?></span>
+			<span class="contents-item directory-values subject-name"><?php \PSCORE\Directory\compact_labels($subjects, $lang==='en' ? 'More subjects' : '추가 과목'); ?></span>
 			</div>
 		</div>
 	</td>

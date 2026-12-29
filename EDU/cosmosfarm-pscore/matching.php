@@ -109,7 +109,7 @@ function profile($uid,$user,$role,$o) {
         'days'=>$any || !$days ? Pairing::DAYS : $days,'unknown_days'=>!$any && !$days,
         'hours'=>$hours,'flex'=>!empty($o['member_lesson_nego'][0]) || $start==='무관' || $end==='무관'
             || (!isset($o['member_lesson_start']) && (bool)$user->member_lesson_consultation),
-        'lat'=>$o['map_location_lat'][0]??null,'lng'=>$o['map_location_lng'][0]??null,
+        'areas'=>preferred_points($user),
         'age'=>Pairing::age($user->birthday1,wp_date('Y-m-d')),'gender'=>$user->member_sex,
         'levels'=>$levels,'preferred_level'=>$user->member_teacher_student_level,
         'preferred_age'=>$age,'preferred_gender'=>$gender,
@@ -124,7 +124,7 @@ function directory_profiles($exclude=0) {
     $reserved=busy($exclude,true);
     $rows=$wpdb->get_results("SELECT c.uid,c.board_id,c.member_uid,o.option_key,o.option_value
         FROM {$p}kboard_board_content c JOIN {$p}kboard_board_option o ON c.uid=o.content_uid
-        WHERE c.board_id IN (1,6,10,11) AND COALESCE(c.status,'')=''
+        WHERE c.board_id IN (1,6) AND COALESCE(c.status,'')=''
         AND o.option_key IN ('user_login','subject_name','member_week','member_lesson_start','member_lesson_end',
         'member_lesson_nego','map_location_lat','map_location_lng','status','member_student_teacher_age','member_teacher_student_sex')
         ORDER BY c.uid DESC");
@@ -136,7 +136,7 @@ function directory_profiles($exclude=0) {
     foreach ($boards as $uid=>$item) {
         $r=$item['row'];
         $o=$item['options'];
-        $role=in_array($r->board_id,[1,10])?'teacher':'student';
+        $role=(int)$r->board_id===1?'teacher':'student';
         $login=trim($o['user_login'][0]??'');
         $u=$login ? get_user_by('login',$login) : get_userdata($r->member_uid);
         if (!$u || !in_array($role,$u->roles,true) || isset($seen[$u->ID])) continue;

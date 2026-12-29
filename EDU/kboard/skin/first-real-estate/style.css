@@ -422,7 +422,6 @@ body.page-id-4659 #kboard-first-real-estate-list { position: inherit; }
 .kboard-list-item .item-value.subject-name { cursor: default }
 .kboard-list-item .item-value .item-value-count { padding: 0 5px; border-radius: 5px; background: #e10000; color: white; font-size: 11px; vertical-align: top; position: relative; left: -3px; top: 3px;}
 .kboard-list-item .item-value .item-value-tooltip { display:none; opacity:0; position: absolute; bottom: 35px; left: 0; z-index: 99999; padding: 8px 10px; width: 100%; font-size: 11px; background: #333; color: #fff; border-radius: 5px; word-break: keep-all; transition:all 0.5s; -webkit-transition:all 0.5s; -moz-transition:all 0.5s; -o-transition:all 0.5s; -ms-transition:all 0.5s;}
-.kboard-list-item .item-value:hover .item-value-tooltip { display:block; opacity:1; }
 .kboard-list-item .item-value .item-value-tooltip:after { position: absolute; bottom: -16px; left: 50%; margin-left: -8px; border: solid transparent; content: " "; height: 0; width: 0; pointer-events: none; border-color: rgba(51, 51, 51, 0); border-top-color: #333; border-width: 8px; }
 .kboard-list-item th,
 .kboard-list-item td { padding: 0; }
@@ -468,7 +467,6 @@ body.page-id-4659 #kboard-first-real-estate-list { position: inherit; }
 	.kboard-mobile .contents-item.subject-name { cursor: default; font-weight:700; color:#333; }
 	.kboard-mobile .contents-item .item-value-count { padding: 0 5px; border-radius: 5px; background: #e10000; color: white; font-size: 10px; vertical-align: top; position: relative; }
 	.kboard-mobile .contents-item .item-value-tooltip { display:none; opacity:0; position: absolute; bottom: 35px; left: 0; z-index: 99999; padding: 8px 10px; width: 100%; font-size: 11px; background: #333; color: #fff; border-radius: 5px; word-break: keep-all; transition:all 0.5s; -webkit-transition:all 0.5s; -moz-transition:all 0.5s; -o-transition:all 0.5s; -ms-transition:all 0.5s;}
-	.kboard-mobile .contents-item:hover .item-value-tooltip { display:block; opacity:1; }
 	.kboard-mobile .contents-item .item-value-tooltip:after { position: absolute; bottom: -16px; left: 50%; margin-left: -8px; border: solid transparent; content: " "; height: 0; width: 0; pointer-events: none; border-color: rgba(51, 51, 51, 0); border-top-color: #333; border-width: 8px; }
   #kboard-first-real-estate-list .kboard-list-item .submit, #kboard-first-real-estate-list .kboard-list-item a{font-size:12px !important;}
 
@@ -547,3 +545,45 @@ body.page-id-4659 #kboard-first-real-estate-list { position: inherit; }
 .kboard-leaflet-cluster span { display: block; width: 38px; height: 38px; margin: 5px; border-radius: 50%; background: #5a7cdd; color: #fff; font: 700 15px/38px Arial, sans-serif; text-align: center; }
 .kboard-map .leaflet-control-attribution,
 .kboard-editor-map .leaflet-control-attribution { font-size: 10px; }
+
+#kboard-first-real-estate-list .edu-area .select-label,
+#kboard-first-real-estate-list .edu-area select.region {
+    float: none;
+    width: 100%;
+    display: block;
+    box-sizing: border-box;
+}
+#kboard-first-real-estate-list .edu-area select.region {
+    height: 36px;
+    line-height: normal;
+    padding: 0 8px;
+    cursor: pointer;
+    appearance: auto;
+}
+#kboard-first-real-estate-list .edu-area select.region:disabled {
+    background: #f3f4f6;
+    color: #626974;
+    cursor: default;
+    opacity: 1;
+}
+#kboard-first-real-estate-list .kboard-first-real-estate-type > span:first-child:not(.kboard-spread) {
+    display: inline-block;
+    max-width: 78%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    vertical-align: middle;
+}
+
+.kboard-list-item .directory-values { position: relative; }
+.kboard-list-item .directory-values button.item-value-count {
+    border: 0; min-height: 0; min-width: 0; margin: 0; line-height: 1.35; cursor: pointer;
+}
+.kboard-list-item .directory-values .item-value-tooltip {
+    box-sizing: border-box; bottom: calc(100% + 8px); line-height: 1.5;
+    white-space: normal; overflow-wrap: anywhere; text-align: center;
+}
+.kboard-list-item .directory-values [aria-expanded="true"] + .item-value-tooltip {
+    display: block; opacity: 1;
+}
+.kboard-list-item .kboard-mobile .directory-values { display: inline-block; width: 100%; }

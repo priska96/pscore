@@ -119,63 +119,22 @@ if(!function_exists('kboard_first_real_estate_get_gps_list')){
 			$distance = kboard_first_real_estate_get_distance($lat, $lng, $south_east_lat, $south_east_lng);
 			$distance = apply_filters('kboard_first_real_estate_distance', $distance, $board_id, $board); // 킬로미터
 
-			$select[] = "`content`.`uid`, `content`.`title`, `lat`.`option_value`, `lng`.`option_value`, (6371*acos(cos(radians({$lat}))*cos(radians(`lat`.`option_value`))*cos(radians(`lng`.`option_value`)-radians({$lng}))+sin(radians({$lat}))*sin(radians(`lat`.`option_value`)))) AS `distance`";
-
-			$from[] = "`{$wpdb->prefix}kboard_board_content` AS `content`";
-			$from[] = "INNER JOIN `{$wpdb->prefix}kboard_board_option` AS `lat` ON `content`.`uid`=`lat`.`content_uid`";
-			$from[] = "INNER JOIN `{$wpdb->prefix}kboard_board_option` AS `lng` ON `content`.`uid`=`lng`.`content_uid`";
-
-			$where[] = "`board_id`='{$board_id}'";
-			$where[] = "(`status`='' OR `status` IS NULL)";
-			$where[] = "`lat`.`option_key`='map_location_lat'";
-			$where[] = "`lng`.`option_key`='map_location_lng'";
-			if (($_POST['all_locations'] ?? '') !== '1') {
-				$where[] = "(6371*acos(cos(radians({$lat}))*cos(radians(`lat`.`option_value`))*cos(radians(`lng`.`option_value`)-radians({$lng}))+sin(radians({$lat}))*sin(radians(`lat`.`option_value`)))) < '{$distance}'";
-			}
-			$where[] = "(`content`.`status`='' OR `content`.`status` IS NULL)";
-
-			$visible_ids=function_exists('PSCORE\\public_ids')?implode(',',\PSCORE\public_ids($board_id)):'0';
-            $where[]="content.uid IN ($visible_ids)";
-            // Combine legacy flags with active matches without overwriting manual flags.
-            $busy = function_exists('PSCORE\\busy') ? \PSCORE\busy() : [];
-            $excluded = [0];
-            $profiles=$available=[];
-            foreach ($wpdb->get_results("SELECT c.uid,c.member_uid,o.option_key,o.option_value
-                FROM {$wpdb->prefix}kboard_board_content c JOIN {$wpdb->prefix}kboard_board_option o ON c.uid=o.content_uid
-                WHERE c.board_id=$board_id AND c.uid IN ($visible_ids) AND o.option_key IN ('region_name1','region_name2','region_name3','member_nation','user_login','status','subject_name','member_week','member_lesson_start','member_lesson_end')") as $row) {
-                $profiles[$row->uid][$row->option_key][]=$row->option_value;
-                $profiles[$row->uid]['author']=$row->member_uid;
-            }
+            $center=['lat'=>$lat,'lng'=>$lng];
+            $radius=($_POST['all_locations']??'')==='1' ? null : (float)$distance;
             $filters=\PSCORE\Directory\filters(wp_unslash($_POST['search_option']??[]));
             $viewer=is_user_logged_in() ? \PSCORE\Pairing::age((string)wp_get_current_user()->birthday1,wp_date('Y-m-d')) : null;
-            $genders=$nations=[];
-            foreach ($profiles as $uid=>$profile) {
-                $user=get_userdata($profile['author']);
-                if (!$user || array_filter($profile['status']??[])) {
-                    $excluded[]=(int)$uid;
-                    continue;
-                }
+            $results=$genders=$nations=$available=[];
+            foreach (\PSCORE\Directory\listings($board_id) as $uid=>[$user,$profile,$open,$reservation,$areas]) {
+                $locations=\PSCORE\Directory\matching_areas($areas,$filters,$center,$radius);
+                if (!$locations) continue;
                 $person=\PSCORE\profile($uid,$user,$board_id===1?'teacher':'student',$profile);
+                if (!\PSCORE\Directory\matches($filters,$person,$profile,$open,$reservation,$viewer)) continue;
                 $genders[$uid]=$person['gender'];
-                if ($user->member_nation) $profile['member_nation']=[$user->member_nation];
                 $nations[$uid]=$profile['member_nation'][0]??'';
-                $reservation=$busy[strtolower($user->user_login)]??[];
-                $open=\PSCORE\free_subjects(\PSCORE\Pairing::subjects($profile['subject_name']??[]),$reservation);
-                if (($reservation && (!$open || \PSCORE\fully_booked($user->user_login,$profile,$reservation)))
-                    || !\PSCORE\Directory\matches($filters,$person,$profile,$open,$reservation,$viewer)) {
-                    $excluded[]=(int)$uid;
-                } elseif ($reservation) {
-                    $available[$uid]=$open;
-                }
+                if ($reservation) $available[$uid]=$open;
+                $results[]=['uid'=>$uid,'locations'=>$locations,'distance'=>$locations[0]['distance']];
             }
-            $ids=implode(',', $excluded);
-            $where[]="content.uid NOT IN ($ids)";
-			$select = implode(', ', $select);
-			$from = implode(' ', $from);
-			$where = implode(' AND ', $where);
-
-			$orderby = "`distance` ASC";
-            $results=$wpdb->get_results("SELECT {$select} FROM {$from} WHERE {$where} GROUP BY content.uid ORDER BY {$orderby}, content.uid");
+            usort($results,static fn($a,$b)=>($a['distance']<=>$b['distance']) ?: ($a['uid']<=>$b['uid']));
             $search_total=count($results);
             $rpp=max(1,$rpp);
             $pageid=max(1,min($pageid,(int)ceil($search_total/$rpp)));
@@ -186,47 +145,24 @@ if(!function_exists('kboard_first_real_estate_get_gps_list')){
             $application_id = function_exists('pll_get_post') ? pll_get_post(134, $lang) : 0;
             $application_url = get_permalink($application_id ?: ($lang === 'en' ? 4726 : 134));
 			$new_template = '';
-			foreach($results as $count=>$row){
-				$url = new KBUrl(wp_get_referer());
-
-				$content = new KBContent();
-				$content->initWithUID($row->uid);
-
-				$sigungu = $content->option->region_name2 ? $content->option->region_name2 : 'sigungu';
-				$sigungu_code = $content->option->region_code2 ? $content->option->region_code2 : 'sigungu_code';
-
-				$status = $content->option->status ? 'success' : 'wait';
-
-				$additional_list['list']["{$sigungu_code}_{$status}"][$count]['uid'] = $content->uid;
-				$additional_list['list']["{$sigungu_code}_{$status}"][$count]['title'] = $content->title;
-				$additional_list['list']["{$sigungu_code}_{$status}"][$count]['lat'] = $content->option->map_location_lat;
-				$additional_list['list']["{$sigungu_code}_{$status}"][$count]['lng'] = $content->option->map_location_lng;
-				$additional_list['list']["{$sigungu_code}_{$status}"][$count]['status'] = $status;
-				$additional_list['list']["{$sigungu_code}_{$status}"][$count]['option'] = ['region_name2'=>\PSCORE\Directory\place($content->option->region_name2,$lang)];
-				$additional_list['list']["{$sigungu_code}_{$status}"]['color'] = $content->option->status ? '#5a7cdd' : 'white';
-
-				if($board->meta->view_iframe){
-					$additional_list['list']["{$sigungu_code}_{$status}"][$count]['urls'] = $url->set('uid', $content->uid)->set('mod', 'document')->set('kboard_id', $content->board_id)->set('view_iframe', '1')->toString();
-				}
-				else{
-					$additional_list['list']["{$sigungu_code}_{$status}"][$count]['urls'] = $url->getDocumentURLWithUID($content->uid);
-				}
-
-				ob_start();
-				$open_subjects=$available[$content->uid]??$content->option->subject_name;
-				include 'list1.php';
-				$template = ob_get_clean();
-				$template = preg_replace('/(\>)\s*(\<)/m', '$1$2', $template);
-
-				if($count >= $offset && ($rpp*$pageid) > $count){
-					$new_template .= $template;
-				}
-
-				if($status == 'wait'){
-
-					$additional_list['list']["{$sigungu_code}_{$status}"][$count]['template'] = $template;
-				}
-			}
+            foreach ($results as $count=>$row) {
+                $locations=$row['locations'];
+                foreach ($locations as $area) {
+                    $additional_list['list']['available'][]=[
+                        'uid'=>$row['uid'],'status'=>'wait',
+                        'lat'=>$area['map_location_lat'],'lng'=>$area['map_location_lng'],
+                        'option'=>['region_name2'=>\PSCORE\Directory\place($area['region_name2'],$lang)],
+                    ];
+                }
+                if ($count<$offset || $count>=$offset+$rpp) continue;
+                $url=new KBUrl(wp_get_referer());
+                $content=new KBContent();
+                $content->initWithUID($row['uid']);
+                $open_subjects=$available[$content->uid]??$content->option->subject_name;
+                ob_start();
+                include 'list1.php';
+                $new_template.=preg_replace('/(>)\\s*(<)/m','$1$2',ob_get_clean());
+            }
 
 			$additional_list['template'] = $new_template;
 			$additional_list['offset'] = $offset;

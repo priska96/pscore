@@ -141,21 +141,38 @@ function kboard_real_esate_search_option_reset(form){
 }
 
 jQuery(function ($) {
-	var province = $('#region_name1'), district = $('#region_name2'), town = $('#region_name3');
-	var areas = province.data('areas') || {};
-	function populate(select, items) {
-		select.find('option:not(:first)').remove();
-		Object.keys(items || {}).sort().forEach(function (name) {
-			select.append(new Option(first_real_estate.lang === 'en' ? first_real_estate.places[name] || name : name, name));
+	$('.kboard-first-real-estate-search .edu-area').each(function () {
+		const panel = $(this);
+		const province = panel.find('[name="region_name1"]');
+		const district = panel.find('[name="region_name2"]');
+		const town = panel.find('[name="region_name3"]');
+		const areas = province.data('areas') || {};
+		const en = first_real_estate.lang === 'en';
+		const label = name => en ? first_real_estate.places[name] || name : name;
+		const button = panel.prev('button');
+		const title = button.text().trim();
+		const caption = $('<span>').text(title);
+		button.contents().filter(function () { return this.nodeType === 3; }).remove();
+		button.prepend(caption);
+		function populate(select, items, prompt) {
+			const keys = Object.keys(items || {}).sort((a,b) => label(a).localeCompare(label(b), en ? 'en' : 'ko'));
+			const placeholder = items ? (en ? 'All' : '전체') : prompt;
+			select.empty().append(new Option(placeholder, '')).prop('disabled', !keys.length).removeClass('active-search');
+			keys.forEach(name => select.append(new Option(label(name), name)));
+		}
+		province.on('change', function () {
+			populate(district, areas[this.value], en ? 'Choose a city first' : '시·도 먼저 선택');
+			populate(town, null, en ? 'Choose a district first' : '시·군·구 먼저 선택');
 		});
-		select.val('').removeClass('active-search');
-	}
-	province.on('change', function () {
-		populate(district, areas[this.value]);
-		populate(town);
-	});
-	district.on('change', function () {
-		populate(town, (areas[province.val()] || {})[this.value]);
+		district.on('change', function () {
+			populate(town, (areas[province.val()] || {})[this.value], en ? 'Choose a district first' : '시·군·구 먼저 선택');
+		});
+		panel.on('change', 'select', function (event) {
+			const selected = town.val() || district.val() || province.val();
+			caption.text(selected ? label(selected) : title);
+			button.toggleClass('active-button', !!selected);
+			if (event.originalEvent) $(this.form).trigger('submit');
+		});
 	});
 });
 
@@ -169,3 +186,22 @@ function kboard_first_real_estate_check_subject_etc(obj){
 		alert('기타과목의 신청은 전화로 문의주세요');
 	}
 }
+// Rows are replaced by the map search after each filter change.
+jQuery(function ($) {
+    const group = '.kboard-list-item .directory-values';
+    const trigger = group + ' button.item-value-count';
+    function close() {
+        $(trigger + '[aria-expanded="true"]').attr('aria-expanded', 'false');
+    }
+    $(document).on('pointerenter pointerleave', group, function (event) {
+        if (event.originalEvent.pointerType !== 'mouse') return;
+        $(this).find('button.item-value-count').attr('aria-expanded', String(event.type === 'pointerenter'));
+    }).on('click', function (event) {
+        const button = $(event.target).closest(trigger);
+        const open = button.attr('aria-expanded') === 'true';
+        close();
+        if (button.length) button.attr('aria-expanded', String(!open || event.originalEvent?.pointerType === 'mouse'));
+    }).on('keydown', function (event) {
+        if (event.key === 'Escape') close();
+    }).on('focusout', trigger, close);
+});

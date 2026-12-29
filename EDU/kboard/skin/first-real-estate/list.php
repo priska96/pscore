@@ -64,27 +64,27 @@
 
 							<div class="kboard-first-real-estate-target">
 								<button type="button" class="kboard-first-real-estate-type"><?php echo __('Area', 'kboard-first-real-estate')?> <span class="kboard-spread"><i class="fas fa-chevron-down"></i></span></button>
-								<div class="kboard-first-real-estate-search-option-wrap">
-									<div class="kboard-first-real-estate-search-option-title"><?php echo __('Choose Area', 'kboard-first-real-estate')?></div>
+								<div class="kboard-first-real-estate-search-option-wrap edu-area">
+									<div class="kboard-first-real-estate-search-option-title"><?php echo $directory_en ? 'Choose an area' : '지역 선택'?></div>
 									<div class="kboard-first-real-estate-search-option">
-										<label class="select-label" for="region_name1"><?php echo __('City/Province', 'kboard-first-real-estate')?></label>
+										<label class="select-label" for="region_name1"><?php echo $directory_en ? 'City or province' : '시·도'?></label>
 										<?php $areas=\PSCORE\Directory\regions((int)$board->id); ?><select id="region_name1" name="region_name1" class="region" data-compare="equal" data-type="" data-name="region_name1" data-areas="<?php echo esc_attr(wp_json_encode($areas))?>">
-											<option value=""><?php echo __('Choose City/Province', 'kboard-first-real-estate')?></option>
+											<option value=""><?php echo $directory_en ? 'All areas' : '전체 지역'?></option>
 											<?php foreach(array_keys($areas) as $area):?>
                                                 <option value="<?php echo esc_attr($area)?>"><?php echo esc_html(\PSCORE\Directory\place($area,$directory_en?'en':'ko'))?></option>
                                             <?php endforeach?>
 										</select>
 									</div>
 									<div class="kboard-first-real-estate-search-option">
-										<label class="select-label" for="region_name2"><?php echo __('Province/City/County', 'kboard-first-real-estate')?></label>
-										<select id="region_name2" name="region_name2" class="region" data-compare="equal" data-type="" data-name="region_name2">
-											<option value=""><?php echo __('Choose Province/City/County', 'kboard-first-real-estate')?></option>
+										<label class="select-label" for="region_name2"><?php echo $directory_en ? 'District or county' : '시·군·구'?></label>
+										<select disabled id="region_name2" name="region_name2" class="region" data-compare="equal" data-type="" data-name="region_name2">
+											<option value=""><?php echo $directory_en ? 'Choose a city first' : '시·도 먼저 선택'?></option>
 										</select>
 									</div>
 									<div class="kboard-first-real-estate-search-option">
-										<label class="select-label" for="region_name3"><?php echo __('Town/Township/Neighborhood', 'kboard-first-real-estate')?></label>
-										<select id="region_name3" name="region_name3" class="region" data-compare="equal" data-type="" data-name="region_name3">
-											<option value=""><?php echo __('Choose Town/Township/Neighborhood', 'kboard-first-real-estate')?></option>
+										<label class="select-label" for="region_name3"><?php echo $directory_en ? 'Neighborhood' : '읍·면·동'?></label>
+										<select disabled id="region_name3" name="region_name3" class="region" data-compare="equal" data-type="" data-name="region_name3">
+											<option value=""><?php echo $directory_en ? 'Choose a district first' : '시·군·구 먼저 선택'?></option>
 										</select>
 									</div>
 								</div>
@@ -212,7 +212,7 @@
 						<th class="sex"><?php echo __('Gender', 'kboard-first-real-estate')?></th>
 						<th class="country"><?php echo __('Nationality', 'kboard-first-real-estate')?></th>
 						<th class="subject"><?php echo __('Subject', 'kboard-first-real-estate')?></th>
-						<th class="location"><?php echo __('Region', 'kboard-first-real-estate')?></th>
+						<th class="location"><?php echo esc_html__('Area', 'kboard-first-real-estate')?></th>
 						<th class="apply-btn"></th>
 					</tr>
 					<tbody class="kboard-list"></tbody>
@@ -261,7 +261,7 @@ var first_real_estate_list_lang = {
 <?php
 wp_enqueue_script('jquery-touch-punch');
 wp_enqueue_script('jquery-ui-slider');
-wp_enqueue_script('kboard-first-real-estate-list', "{$skin_path}/list.js", array(), filemtime(__DIR__.'/list.js'), true);
+wp_enqueue_script('kboard-first-real-estate-list', "{$skin_path}/list.js", array('jquery'), filemtime(__DIR__.'/list.js'), true);
 kboard_first_real_estate_enqueue_leaflet($skin_path);
 wp_enqueue_script('kboard-first-real-estate-map', "{$skin_path}/leaflet-map.js", array('jquery', 'kboard-first-real-estate-leaflet-cluster'), filemtime(__DIR__.'/leaflet-map.js'), true);
 ?>

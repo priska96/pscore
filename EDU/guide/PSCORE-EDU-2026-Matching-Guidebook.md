@@ -40,11 +40,15 @@ Sign in with your own WordPress account and open the EDU inbox. If you cannot fi
 
 A **student** opens **Find a Teacher** to look for someone who teaches the subject they need. A **teacher** opens **Find a Student** to find someone they could help.
 
-![Find a Teacher in English. The map and the list show the results for the search area.](assets/15-find-teacher-english.png)
+![Find a Teacher. The open +2 shows two more areas for the first teacher. Usernames and numbers are examples.](assets/15-find-teacher-english.png)
+
+### Read the red numbers
+
+Hover over a red number or tap it. Under **Subject**, **+3** means three more subjects. Under **Area**, **+2** means two more matching areas. The nearest area to the search centre appears first. Clear the filters to check other locations. Count each person once, even if they have several map pins.
 
 ### Walk through a request
 
-1. Search by area and subject. Check the listing’s days, hours and preferences. A nearby marker alone tells you little about suitability.
+1. Search by area and subject. Confirm days, hours and preferences with the person. A nearby marker alone tells you little about suitability.
 2. Choose **Apply for Tutoring** on the intended row. The application opens in a new tab with details from that listing.
 3. If prompted to sign in, return to the listing after login and check that the correct person appears in the form.
 4. Check the details, review the privacy terms and submit the application once.
@@ -92,10 +96,10 @@ After registration, the person waits for an approval email. If they are still wa
 
 ### Check the profile together
 
-1. Open **Matching Management → Profile Management**. Search for the username. If you select **Add a Teacher** or **Add a Student** on a board, you arrive at the same list with the role already selected.
+1. Open **Matching Management → Profile Management**. Search for the username. **Add a Teacher** and **Add a Student** open this list. For a new account, ask an administrator to use **Users → Add New User**.
 2. Check that the account is **Active**. Ask whether the person wants to participate now. Choose **Available for tutoring** only if they agree.
-3. Open **Correct subjects and weekly hours** if changes are needed. Tick the box to replace the previous choices. Include every subject and day they want to keep. Check the start and end time in Korea.
-4. Ask separately whether they agree to show their username, subjects, hours and meeting area on the website. Tick the public listing box only with their permission. Choose a public meeting area together. Keep home addresses private.
+3. Edit **Subjects and weekly hours** directly. Include every subject and day they want to keep. Check the start and end time in Korea.
+4. Ask separately whether they agree to show their username, subjects, hours and meeting area on the website. Tick the public listing box only with their permission. Enter up to four locations under **Preferred Area**. Each recognized area can appear on the map. For students, **Preferred Meeting Place** means the type of venue, such as a café. Keep home addresses private.
 5. Click **Save and sync profile**. Check whether the person now appears on the correct board. For a missing entry, look for details still needed on their profile.
 
 ### Which route should you use?
@@ -106,7 +110,9 @@ After registration, the person waits for an approval email. If they are still wa
 | A public listing | Check consent, subjects, hours and meeting area. The planner can consider the person once their listing appears. |
 | A break or an end to participation | Choose **Temporarily unavailable** or **No longer participating** and save. Check existing lessons separately with both people. |
 
-**Where members give permission.** Teachers and students can opt in when registering or later on **My Page**. Under **Tutoring availability** (수업 참여 여부), just below **Public meeting area** (공공장소), tick “I agree to publish my username, subjects, weekly hours and meeting area on the tutoring board” and save. To withdraw, clear the box on **My Page** and click **Update**. Applying for tutoring alone gives no permission to publish.
+**Where members give permission.** Teachers and students can opt in when registering or later on **My Page**. Under **Tutoring availability** (수업 참여 여부), tick “I agree to publish my username, subjects, weekly hours and meeting area on the tutoring board” and save. To withdraw, clear the box on **My Page** and click **Update**. Applying for tutoring alone gives no permission to publish.
+
+Use **Show this profile on the tutoring board** to change visibility. Confirm the member’s wishes before changing it.
 
 If an account is removed, check any matches marked **Review required** and follow up with the other person.
 
@@ -114,7 +120,7 @@ If an account is removed, check any matches marked **Review required** and follo
 
 Open **Matching Management → [Match planner](https://edu.pscore.org/wp-admin/edit.php?post_type=pscore_matching&page=pscore-pairing)**. You can review suggestions before saving anything.
 
-The planner uses open listings on **Find a Teacher** and **Find a Student**. Each listing gives subjects, days, hours and a location. People without a listing, those marked as matched and those with no free hours are left out. For someone without a listing, see chapter 6.
+The planner uses the closest combination of **Preferred Area** locations. The ≈ symbol marks a district estimate. Confirm travel with both people. The planner uses open listings on **Find a Teacher** and **Find a Student**. Each listing gives subjects, days, hours and a location. People without a listing, those marked as matched and those with no free hours are left out. For someone without a listing, see chapter 6.
 
 ![Match planner. Set the distance, read Suggested teacher, then use Action or Create all suggested drafts.](assets/18-match-planner.png)
 

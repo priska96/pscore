@@ -140,7 +140,7 @@
 			</div>
 		</li>
 		<li class="input-text">
-			<label for="member_student_place"><?php echo __('Preferred Region', 'cosmosfarm-members-registration-main')?></label>
+			<label for="member_student_place"><?php echo __('Preferred Meeting Place', 'cosmosfarm-members-registration-main')?></label>
 			<div class="div_text"><input type="text" name="member_student_place" class="member_student_place" value="<?php echo $member_student_place?>" placeholder="<?php esc_attr_e('e.g. a café, the student’s home, a school or the PSCORE office', 'cosmosfarm-members-registration-main'); ?>"></div>
 		</li>
 		<li class="input-text">

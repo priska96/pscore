@@ -63,6 +63,7 @@ $names=static fn($items)=>implode(', ',array_map(fn($x)=>$subjects[$x]??$x,$item
 <?php foreach ($options as $t=>$edge):
     $parts=[$plan['teachers'][$t]['login'],$names($edge['subjects']),number_format_i18n($edge['km'],1).' km',
         isset($edge['slots'][0]) ? slot_label($edge['slots'][0]) : tr('Agree a time','시간 협의')];
+    if (!empty($edge['areas'][0])) $parts[]=implode(' ↔ ',$edge['areas']);
     if ($edge['review']) $parts[]='⚠ '.implode(', ',array_map(fn($key)=>$labels[$key],$edge['review']));
     $label=implode(' · ',$parts);
 ?>

@@ -4,7 +4,7 @@
 
 **Audience:** IT interns and website administrators  
 **Access:** [EDU WordPress admin](https://edu.pscore.org/wp-admin/) and the EDU FTP account  
-**Document version:** 2.3 — 29 December 2026
+**Document version:** 2.4 — 29 December 2026
 
 ---
 
@@ -553,7 +553,11 @@ Use a private window to test the public experience. Compare the Korean and Engli
 
 ### Account approval and profile synchronization
 
-**Registration.** PSCORE Member Registration supplies the Korean and English forms. WP-Members stores the account. With moderation and administrator notifications enabled, registration requests a message to the applicant and one to the configured administrator. Check the pending message on pages 437 and 4666. Under **Users**, approving one account triggers the standard approval email. A successful mail call does not establish delivery.
+**An authorized PSCORE intern must manually approve every new website registration before the applicant can sign in.** WP-Members handles approval. The registration receipt confirms submission only.
+
+1. Open **Users → All Users**. Search for the applicant and verify the username, email and requested role against the request.
+2. After review, hover over that username and choose **Activate**. If you see **Deactivate**, the account is already active. If neither action appears, ask the administrator to check permissions and moderation.
+3. Verify the active status. Activation triggers an approval email. Handle public listing permission and matching separately.
 
 **Public listing consent.** Registration and **My Page** call `pscore_participation` in the registration plugin’s `template/layout.php` and `template/user-edit-layout.php`. Under **Tutoring availability**, the optional checkbox sets `_edu_public`. Saving a change records the time, actor and choice in `_edu_consent_change`. All profiles use the same visibility setting. Saving without a change leaves the last recorded choice intact.
 
@@ -570,9 +574,7 @@ Use a private window to test the public experience. Compare the Korean and Engli
 
 **Profile checks.** Verify the public link and contact details after saving. Test edits, pausing, reactivation and consent withdrawal with synthetic accounts.
 
-### Optional development copy
-
-See [LOCAL-DEVELOPMENT.md in the PSCORE repository](https://github.com/priska96/pscore/blob/HEAD/LOCAL-DEVELOPMENT.md). Install WordPress in Docker, restore an approved UpdraftPlus backup, verify local URLs and mount the plugin checkout. Keep unique local database credentials and WordPress keys. Disable external delivery before restoring. Daily website work needs only WordPress and FTP access.
+For development and testing instructions, see [Local WordPress development for PSCORE](https://github.com/priska96/pscore/blob/HEAD/LOCAL-DEVELOPMENT.md).
 
 ### 11.3 How the matching algorithm works
 

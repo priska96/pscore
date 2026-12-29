@@ -43,7 +43,7 @@ const label=audience==='IT'?'IT Interns · Development and Maintenance':'EDU Int
    main.append(node);
  }
  const cover=pages[0];cover.className='cover';
- cover.querySelector('header span').textContent='29 December 2026   /   Edition 2.3';
+ cover.querySelector('header span').textContent='29 December 2026   /   Edition 2.4';
  cover.querySelector('main').insertAdjacentHTML('beforeend','<h3>Contents</h3><nav></nav>');
  for(const [id,text,n] of links){
    const a=document.createElement('a');a.href='#'+id;a.textContent=text;

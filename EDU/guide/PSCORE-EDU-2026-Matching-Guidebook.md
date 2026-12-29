@@ -3,7 +3,7 @@
 ## EDU Interns · Tutoring and Matching
 
 **For the team coordinating teachers and students**  
-Edition 2.3 · 29 December 2026
+Edition 2.4 · 29 December 2026
 
 Start with the application inbox if someone has already requested a tutor. Start with the planner if you need to find a suitable person.
 
@@ -25,6 +25,10 @@ If a student needs a teacher and has no candidate yet, start with the directory 
 | Record an agreed pair                | **Manual match** in the planner                                                                |
 | Continue unfinished work             | **Edit drafts** in the planner                                                                 |
 | Change a lesson or close a placement | **Matching Management** → open the existing record                                             |
+
+### New accounts need manual approval
+
+An authorized PSCORE intern must approve each new website registration before the person can sign in. See page 6 for the steps. Approving an account does not book a lesson or give permission to publish a profile.
 
 ### What you need before starting
 
@@ -92,9 +96,11 @@ Use the steps on the next page before making someone visible to the public.
 
 ### Help a new teacher or student get started
 
-**“I saw a blue check mark. Can I sign in?”** The check mark means the registration request was received. Ask the person to choose **Go to home** and wait for the approval email. They do not need to register again.
+**A PSCORE intern must approve each new account manually.** The blue check mark means the request arrived. Ask the applicant to wait for the approval email. They only need to register once.
 
-**“I haven’t received the email.”** Ask them to check their spam folder. If they are still waiting, ask the person responsible for approvals to check their account under **Users**. Check one person at a time. An older account may belong to someone who no longer wants lessons.
+1. If you handle approvals, open **Users → All Users**. Find the applicant and check their username, email and role. If you lack access, refer the request to the intern responsible for approvals.
+2. After review, hover over the username and click **Activate**. This sends the approval email. If you see **Deactivate**, the account is already active. Leave it active.
+3. If the email is missing, ask the applicant to check spam. If it is still missing, contact IT.
 
 ### Check the profile together
 

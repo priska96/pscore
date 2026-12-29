@@ -76,6 +76,7 @@
 		</div>
 
 		<input type="hidden" id="cosmosfarm_members_registration_id" name="user_type" value="<?php echo $user_type?>">
+		<input type="hidden" name="pscore_registration_language" value="<?php echo esc_attr($agreement_lang); ?>">
 		<input name="a" type="hidden" value="register">
 		<input name="wpmem_reg_page" type="hidden" value="<?php echo wp_registration_url()?>">
 	</form>

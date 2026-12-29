@@ -8,6 +8,7 @@ Author: Priska by PSCORE (orig. Cosmosfarm)
 Author URI: https://github.com/priska96
 */
 
+require_once __DIR__.'/registration-emails.php';
 if (is_admin()) require_once __DIR__.'/admin-new-user.php';
 
 define('COSMOSFARM_PSCORE_DIR_PATH', dirname(__FILE__));

@@ -138,6 +138,16 @@ Confirm the expected plugin is active. Edit on a branch, reload and test with sy
 
 Use `docker compose stop` to pause and `docker compose up -d` to resume. Removing volumes discards the restored site. Retire private backup copies and test data under PSCORE’s retention rules.
 
+## 5. Test EDU registration email with Mailpit
+
+The example sandbox above uses port 8090 and discards mail through its mail guard. The following test applies to the EDU setup with Mailpit enabled. A successful mail call in the default sandbox produces no inbox message. Keep the guard in place until an isolated SMTP capture service is configured.
+
+On the configured EDU development site, open [WordPress](http://localhost:8081/) and [Mailpit](http://localhost:8026/). Confirm the local mail override sends only to Mailpit on port 1025 with forwarding disabled. A restored copy needs its own mail configuration. Never upload the local override to production.
+
+1. Register a fictional applicant with a unique address ending in `@example.test`. With moderation and administrator notifications enabled, expect an applicant receipt and an administrator notification.
+2. In **Users → All Users**, choose **Activate** for that test account. Look for a third message confirming approval. Repeat with a second account in the other language. Both the receipt and approval email should follow the registration language, even if the administrator uses a different language. Check the sign-in link and remove the test accounts.
+3. The EDU test setup rewrites all recipients to **it@pscore.org** inside Mailpit. Identify messages by subject. This test cannot verify actual recipient routing, inbox delivery or spam filtering.
+
 ## References
 
 [WordPress Docker image](https://hub.docker.com/_/wordpress) · [Compose networking](https://docs.docker.com/compose/how-tos/networking/) · [WordPress configuration](https://developer.wordpress.org/advanced-administration/wordpress/wp-config/) · [UpdraftPlus backup and migration](https://wordpress.org/plugins/updraftplus/) · [WP-CLI search-replace](https://developer.wordpress.org/cli/commands/search-replace/)

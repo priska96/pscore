@@ -13,17 +13,16 @@ final class Cosmosfarm_Members {
 		add_filter('wpmem_login_form_args', array($this, 'login_form_args'), 10, 2);
 		add_filter('wpmem_login_form_buttons', array($this, 'login_form_buttons'), 10, 2);
 		add_filter('wpmem_register_form_args', array($this, 'register_form_args'), 10, 1);
-		add_filter('wpmem_register_fields_arr', array($this, 'register_fields_arr'), 10, 2);
 		add_filter('wpmem_register_form_rows', array($this, 'register_form_rows'), 10, 2);
 		add_filter('wpmem_login_failed_args', array($this, 'login_failed_args'), 10, 1);
-		add_filter('wpmem_msg_dialog_arr', array($this, 'msg_dialog_arr'), 10, 2);
+		add_filter('wpmem_msg_defaults', array($this, 'msg_dialog_arr'), 10, 2);
 		add_filter('wpmem_restricted_msg', array($this, 'restricted_msg'), 10, 1);
-		add_filter('wpmem_inc_login_inputs', array($this, 'inc_login_inputs'), 10, 1);
+		add_filter('wpmem_login_form_defaults', array($this, 'login_defaults'), 10, 1);
 		add_filter('wpmem_pre_validate_form', array($this, 'pre_validate_form'), 10, 2);
 		add_filter('wpmem_register_data', array($this, 'register_data'), 10, 2);
 		add_filter('wpmem_pwdreset_args', array($this, 'pwdreset_args'), 10, 1);
-		add_filter('wpmem_inc_resetpassword_inputs', array($this, 'inc_resetpassword_inputs'), 10, 1);
-		add_filter('wpmem_default_text_strings', array($this, 'default_text_strings'), 20, 1);
+		add_filter('wpmem_resetpassword_form_defaults', array($this, 'resetpassword_defaults'), 10, 1);
+		add_filter('wpmem_default_text', array($this, 'default_text_strings'), 20, 1);
 		add_filter('login_url', array($this, 'login_url'), 10, 2);
 		add_filter('login_redirect', array($this, 'login_redirect'), 10, 3);
 		add_filter('wpmem_login_redirect', array($this, 'login_redirect'), 10, 1);
@@ -648,16 +647,6 @@ final class Cosmosfarm_Members {
 		return $args;
 	}
 	
-	public function register_fields_arr($rows, $toggle){
-		/*
-		 if(isset($rows['user_email'])){
-		 $rows['user_email'][1] = __('Email', 'cosmosfarm-members');
-		 $rows['user_email']['label'] = __('Email', 'cosmosfarm-members');
-		 }
-		 */
-		return $rows;
-	}
-	
 	public function register_form_rows($rows, $toggle){
 		self::$register_form_page = true;
 		
@@ -891,15 +880,16 @@ final class Cosmosfarm_Members {
 		return $msg;
 	}
 	
-	public function inc_login_inputs($array){
-		global $wpmem;
-		if($array[0]['tag'] == 'log'){
-			$option = get_cosmosfarm_members_option();
-			if($option->allow_email_login){
-				$array[0]['name'] = __( 'Email', 'cosmosfarm-members');
-			}
+	public function login_defaults($args){
+		if (!get_post_type(get_the_ID())) {
+			// WP-Members indexes show_reg by post type, including false on non-post pages.
+			global $wpmem;
+			$wpmem->show_reg[0] ??= 0;
 		}
-		return $array;
+		if (($args['inputs'][0]['tag'] ?? '') === 'log' && get_cosmosfarm_members_option()->allow_email_login) {
+			$args['inputs'][0]['name'] = __('Email', 'cosmosfarm-members');
+		}
+		return $args;
 	}
 	
 	/**
@@ -968,17 +958,12 @@ final class Cosmosfarm_Members {
 		return $args;
 	}
 	
-	public function inc_resetpassword_inputs($array){
-		$option = get_cosmosfarm_members_option();
-		if($option->allow_email_login){
-			foreach($array as $input){
-				if($input['tag'] == 'email'){
-					$new_array[] = $input;
-				}
-			}
-			$array = $new_array;
+	public function resetpassword_defaults($args){
+		if (get_cosmosfarm_members_option()->allow_email_login) {
+			$email = array_filter($args['inputs'], static fn($field) => ($field['tag'] ?? '') === 'email');
+			if ($email) $args['inputs'] = array_values($email);
 		}
-		return $array;
+		return $args;
 	}
 	
 	public function default_text_strings($args){
@@ -1255,7 +1240,7 @@ final class Cosmosfarm_Members {
 				
 				do_action('cosmosfarm_members_pre_user_required', $current_user, $profile_url);
 				
-				$wpmem_fields = apply_filters('wpmem_register_fields_arr', wpmem_fields(), 'user_required');
+				$wpmem_fields = wpmem_fields();
 				
 				$meta_arr = array('username', 'password', 'confirm_password', 'password_confirm');
 				

@@ -324,7 +324,7 @@ function pscore_cosmosfarm_redirect_post_location($location) {
 }
 
 add_filter('wpmem_member_links_args', 'pscore_member_links_args', 10, 1);
-function pscore_member_links_args(){
+function pscore_member_links_args($args){
 	if(!isset($_GET['a'])){
 		?>
 		<script>
@@ -332,13 +332,14 @@ function pscore_member_links_args(){
 		</script>
 		<?php
 	}
+	return $args;
 }
 
 add_filter('cosmosfarm_members_login_redirect_to', 'pscore_cosmosfarm_members_login_redirect_to', 10, 1);
 function pscore_cosmosfarm_members_login_redirect_to($redirect_to){
 	global $post;
 
-	if($post->ID == '4649'){
+	if($post && $post->ID == '4649'){
 		$redirect_to = wp_get_referer();
 	}
 

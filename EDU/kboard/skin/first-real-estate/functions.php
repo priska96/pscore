@@ -99,6 +99,7 @@ if(!function_exists('kboard_first_real_estate_get_gps_list')){
 		if($board_id && $lat && $lng && $action == 'kboard_first_real_estate_get_gps_list'){
 			check_ajax_referer('kboard_first_real_estate_get_gps_list', 'security');
             if (!in_array($board_id,[1,6],true)) wp_die('Invalid board','',400);
+            if (!\PSCORE\Directory\available()) wp_send_json_error('Directory unavailable',503);
 
 
 			$additional_list = array();
@@ -454,7 +455,7 @@ if(!function_exists('kboard_first_real_estate_skin_field')){
 					'field_name' => '국적',
 					'class' => 'kboard-attr-room-type kboard-attr-row-half',
 					'meta_key' => 'member_nation',
-					'row' => \PSCORE\Countries::boardRows(),
+					'row' => \PSCORE\Directory\available() ? \PSCORE\Countries::boardRows() : [],
 					'default_value' => '',
 					'permission' => '',
 					'roles' => array(),

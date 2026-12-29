@@ -135,7 +135,7 @@ class Cosmosfarm_Members_Skin {
 		$option = get_cosmosfarm_members_option();
 		$redirect_to = isset($_REQUEST['redirect_to']) ? $_REQUEST['redirect_to'] : '';
 		
-		if(!$redirect_to && $post->ID == $option->login_page_id){
+		if(!$redirect_to && $post && $post->ID == $option->login_page_id){
 			$redirect_to = home_url();
 		}
 		else if(!$redirect_to){

@@ -4,6 +4,11 @@ use PSCORE\Pairing;
 use PSCORE\Countries;
 defined('ABSPATH') || exit;
 
+function available(): bool {
+    return function_exists('PSCORE\\public_ids') && function_exists('PSCORE\\tr')
+        && class_exists(Pairing::class) && class_exists(Countries::class);
+}
+
 function compact_labels(array $labels, string $description): void {
     echo esc_html($labels[0] ?? '—');
     if (count($labels)<2) return;

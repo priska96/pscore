@@ -1,4 +1,9 @@
-<?php $directory_en=(function_exists('pll_current_language') ? pll_current_language('slug') : substr(get_locale(),0,2))==='en'; ?>
+<?php $directory_en=(function_exists('pll_current_language') ? pll_current_language('slug') : substr(get_locale(),0,2))==='en';
+if (!\PSCORE\Directory\available()) {
+    echo '<p role="status">'.esc_html($directory_en ? 'The tutoring directory is temporarily unavailable.' : '현재 과외 목록을 이용할 수 없습니다.').'</p>';
+    return;
+}
+?>
 <div id="kboard-first-real-estate-list">
 	<?php if(kboard_mod() != 'document'):?>
 	<div class="kboard-first-real-estate-canvas-wrap">
